@@ -1,0 +1,3624 @@
+es-ES-ElviraNeural	hola
+es-ES-ElviraNeural	gracias
+es-ES-ElviraNeural	agua
+es-ES-ElviraNeural	casa
+es-ES-ElviraNeural	amigo
+es-ES-ElviraNeural	comer
+es-ES-ElviraNeural	bueno
+es-ES-ElviraNeural	día
+es-ES-ElviraNeural	familia
+es-ES-ElviraNeural	tiempo
+es-ES-ElviraNeural	trabajar
+es-ES-ElviraNeural	libro
+es-ES-ElviraNeural	mesa
+es-ES-ElviraNeural	gato
+es-ES-ElviraNeural	perro
+es-ES-ElviraNeural	mujer
+es-ES-ElviraNeural	niño
+es-ES-ElviraNeural	hombre
+es-ES-ElviraNeural	escuela
+es-ES-ElviraNeural	coche
+es-ES-ElviraNeural	nervioso
+es-ES-ElviraNeural	vomitar
+es-ES-ElviraNeural	nicaragüense
+es-ES-ElviraNeural	descansar
+es-ES-ElviraNeural	esposo
+es-ES-ElviraNeural	piña
+es-ES-ElviraNeural	lavar
+es-ES-ElviraNeural	armario
+es-ES-ElviraNeural	rodilla
+es-ES-ElviraNeural	silla
+es-ES-ElviraNeural	saltar
+es-ES-ElviraNeural	buenas noches
+es-ES-ElviraNeural	oreja
+es-ES-ElviraNeural	hotel
+es-ES-ElviraNeural	temprano
+es-ES-ElviraNeural	volar
+es-ES-ElviraNeural	alergia
+es-ES-ElviraNeural	lección
+es-ES-ElviraNeural	sala
+es-ES-ElviraNeural	balcón
+es-ES-ElviraNeural	falda
+es-ES-ElviraNeural	oso
+es-ES-ElviraNeural	hasta luego
+es-ES-ElviraNeural	labio
+es-ES-ElviraNeural	hermana
+es-ES-ElviraNeural	gente
+es-ES-ElviraNeural	papa
+es-ES-ElviraNeural	entrar
+es-ES-ElviraNeural	matemáticas
+es-ES-ElviraNeural	biblioteca
+es-ES-ElviraNeural	plancha
+es-ES-ElviraNeural	pizza
+es-ES-ElviraNeural	empleado
+es-ES-ElviraNeural	llave
+es-ES-ElviraNeural	esquina
+es-ES-ElviraNeural	boca
+es-ES-ElviraNeural	sentir
+es-ES-ElviraNeural	instituto
+es-ES-ElviraNeural	tranquilo
+es-ES-ElviraNeural	pared
+es-ES-ElviraNeural	lejos
+es-ES-ElviraNeural	pastilla
+es-ES-ElviraNeural	turista
+es-ES-ElviraNeural	zapato
+es-ES-ElviraNeural	tigre
+es-ES-ElviraNeural	cenar
+es-ES-ElviraNeural	manzana
+es-ES-ElviraNeural	infección
+es-ES-ElviraNeural	vacuna
+es-ES-ElviraNeural	abrigo
+es-ES-ElviraNeural	refresco
+es-ES-ElviraNeural	bol
+es-ES-ElviraNeural	tenis
+es-ES-ElviraNeural	uruguayo
+es-ES-ElviraNeural	estar
+es-ES-ElviraNeural	abuela
+es-ES-ElviraNeural	espalda
+es-ES-ElviraNeural	pastel
+es-ES-ElviraNeural	mercado
+es-ES-ElviraNeural	bañera
+es-ES-ElviraNeural	diente
+es-ES-ElviraNeural	árbol
+es-ES-ElviraNeural	rápido
+es-ES-ElviraNeural	marrón
+es-ES-ElviraNeural	uva
+es-ES-ElviraNeural	fiesta
+es-ES-ElviraNeural	pimiento
+es-ES-ElviraNeural	bufanda
+es-ES-ElviraNeural	cuenta
+es-ES-ElviraNeural	húmedo
+es-ES-ElviraNeural	ventana
+es-ES-ElviraNeural	parada
+es-ES-ElviraNeural	puerta
+es-ES-ElviraNeural	once
+es-ES-ElviraNeural	cielo
+es-ES-ElviraNeural	camiseta
+es-ES-ElviraNeural	perdón
+es-ES-ElviraNeural	fútbol
+es-ES-ElviraNeural	adiós
+es-ES-ElviraNeural	semana
+es-ES-ElviraNeural	vivir
+es-ES-ElviraNeural	despertarse
+es-ES-ElviraNeural	apartamento
+es-ES-ElviraNeural	fresa
+es-ES-ElviraNeural	sorprendido
+es-ES-ElviraNeural	azúcar
+es-ES-ElviraNeural	examen
+es-ES-ElviraNeural	inglés
+es-ES-ElviraNeural	venezolano
+es-ES-ElviraNeural	limón
+es-ES-ElviraNeural	rosa
+es-ES-ElviraNeural	venir
+es-ES-ElviraNeural	resfriado
+es-ES-ElviraNeural	jabón
+es-ES-ElviraNeural	bicicleta
+es-ES-ElviraNeural	nieve
+es-ES-ElviraNeural	microondas
+es-ES-ElviraNeural	bota
+es-ES-ElviraNeural	reserva
+es-ES-ElviraNeural	soleado
+es-ES-ElviraNeural	helado
+es-ES-ElviraNeural	gallina
+es-ES-ElviraNeural	viejo
+es-ES-ElviraNeural	caminar
+es-ES-ElviraNeural	golf
+es-ES-ElviraNeural	dominicano
+es-ES-ElviraNeural	restaurante
+es-ES-ElviraNeural	café con leche
+es-ES-ElviraNeural	mar
+es-ES-ElviraNeural	cinturón
+es-ES-ElviraNeural	jugar
+es-ES-ElviraNeural	argentino
+es-ES-ElviraNeural	recepción
+es-ES-ElviraNeural	esquí
+es-ES-ElviraNeural	frío
+es-ES-ElviraNeural	puerto
+es-ES-ElviraNeural	aquí
+es-ES-ElviraNeural	pequeño
+es-ES-ElviraNeural	fábrica
+es-ES-ElviraNeural	estómago
+es-ES-ElviraNeural	chaqueta
+es-ES-ElviraNeural	gazpacho
+es-ES-ElviraNeural	ratón
+es-ES-ElviraNeural	moto
+es-ES-ElviraNeural	limonada
+es-ES-ElviraNeural	diecinueve
+es-ES-ElviraNeural	tierra
+es-ES-ElviraNeural	buenos días
+es-ES-ElviraNeural	lengua
+es-ES-ElviraNeural	vino
+es-ES-ElviraNeural	monumento
+es-ES-ElviraNeural	cuaderno
+es-ES-ElviraNeural	anoche
+es-ES-ElviraNeural	ahora
+es-ES-ElviraNeural	gallo
+es-ES-ElviraNeural	pelo
+es-ES-ElviraNeural	quince
+es-ES-ElviraNeural	voleibol
+es-ES-ElviraNeural	sándwich mixto
+es-ES-ElviraNeural	ochenta
+es-ES-ElviraNeural	cerebro
+es-ES-ElviraNeural	comprar
+es-ES-ElviraNeural	salud
+es-ES-ElviraNeural	música
+es-ES-ElviraNeural	sandalia
+es-ES-ElviraNeural	fácil
+es-ES-ElviraNeural	comedor
+es-ES-ElviraNeural	fiebre
+es-ES-ElviraNeural	bailar
+es-ES-ElviraNeural	catorce
+es-ES-ElviraNeural	persona
+es-ES-ElviraNeural	pie
+es-ES-ElviraNeural	operar
+es-ES-ElviraNeural	callejón
+es-ES-ElviraNeural	actor
+es-ES-ElviraNeural	luna
+es-ES-ElviraNeural	nevera
+es-ES-ElviraNeural	cine
+es-ES-ElviraNeural	mareo
+es-ES-ElviraNeural	pez
+es-ES-ElviraNeural	año
+es-ES-ElviraNeural	equipaje
+es-ES-ElviraNeural	rojo
+es-ES-ElviraNeural	diecisiete
+es-ES-ElviraNeural	ser
+es-ES-ElviraNeural	edad
+es-ES-ElviraNeural	primo
+es-ES-ElviraNeural	cerveza
+es-ES-ElviraNeural	pintar
+es-ES-ElviraNeural	puertorriqueño
+es-ES-ElviraNeural	cepillo
+es-ES-ElviraNeural	pizarra
+es-ES-ElviraNeural	poder
+es-ES-ElviraNeural	subir
+es-ES-ElviraNeural	mañana
+es-ES-ElviraNeural	amarillo
+es-ES-ElviraNeural	paella
+es-ES-ElviraNeural	tren
+es-ES-ElviraNeural	tomate
+es-ES-ElviraNeural	zanahoria
+es-ES-ElviraNeural	baño
+es-ES-ElviraNeural	sucio
+es-ES-ElviraNeural	sentarse
+es-ES-ElviraNeural	limpio
+es-ES-ElviraNeural	hoy
+es-ES-ElviraNeural	mochila
+es-ES-ElviraNeural	fregar
+es-ES-ElviraNeural	geografía
+es-ES-ElviraNeural	boliviano
+es-ES-ElviraNeural	negro
+es-ES-ElviraNeural	difícil
+es-ES-ElviraNeural	preocupado
+es-ES-ElviraNeural	papel
+es-ES-ElviraNeural	sobre
+es-ES-ElviraNeural	sombrero
+es-ES-ElviraNeural	de
+es-ES-ElviraNeural	pagar
+es-ES-ElviraNeural	niña
+es-ES-ElviraNeural	suéter
+es-ES-ElviraNeural	taza
+es-ES-ElviraNeural	campo
+es-ES-ElviraNeural	peinarse
+es-ES-ElviraNeural	ciencias
+es-ES-ElviraNeural	grande
+es-ES-ElviraNeural	demasiado
+es-ES-ElviraNeural	contento
+es-ES-ElviraNeural	doce
+es-ES-ElviraNeural	pájaro
+es-ES-ElviraNeural	bonito
+es-ES-ElviraNeural	francés
+es-ES-ElviraNeural	metro
+es-ES-ElviraNeural	galleta
+es-ES-ElviraNeural	leer
+es-ES-ElviraNeural	desayuno
+es-ES-ElviraNeural	nunca
+es-ES-ElviraNeural	español
+es-ES-ElviraNeural	violeta
+es-ES-ElviraNeural	cepillo de dientes
+es-ES-ElviraNeural	barato
+es-ES-ElviraNeural	dieciséis
+es-ES-ElviraNeural	azul
+es-ES-ElviraNeural	poner
+es-ES-ElviraNeural	cena
+es-ES-ElviraNeural	visitar
+es-ES-ElviraNeural	naranja
+es-ES-ElviraNeural	dieciocho
+es-ES-ElviraNeural	pasta de dientes
+es-ES-ElviraNeural	cincuenta
+es-ES-ElviraNeural	dormir
+es-ES-ElviraNeural	hija
+es-ES-ElviraNeural	almuerzo
+es-ES-ElviraNeural	oveja
+es-ES-ElviraNeural	vaqueros
+es-ES-ElviraNeural	lavadora
+es-ES-ElviraNeural	cuerpo
+es-ES-ElviraNeural	patatas fritas
+es-ES-ElviraNeural	vivo
+es-ES-ElviraNeural	almorzar
+es-ES-ElviraNeural	luz
+es-ES-ElviraNeural	muerto
+es-ES-ElviraNeural	supermercado
+es-ES-ElviraNeural	salir
+es-ES-ElviraNeural	feliz
+es-ES-ElviraNeural	caer
+es-ES-ElviraNeural	dedo
+es-ES-ElviraNeural	aburrido
+es-ES-ElviraNeural	sándwich
+es-ES-ElviraNeural	ducharse
+es-ES-ElviraNeural	correo electrónico
+es-ES-ElviraNeural	artista
+es-ES-ElviraNeural	bolso
+es-ES-ElviraNeural	ciclismo
+es-ES-ElviraNeural	de nada
+es-ES-ElviraNeural	corazón
+es-ES-ElviraNeural	número de teléfono
+es-ES-ElviraNeural	verde
+es-ES-ElviraNeural	mexicano
+es-ES-ElviraNeural	noventa
+es-ES-ElviraNeural	hacer
+es-ES-ElviraNeural	despejado
+es-ES-ElviraNeural	enojado
+es-ES-ElviraNeural	lo siento
+es-ES-ElviraNeural	lavabo
+es-ES-ElviraNeural	hierba
+es-ES-ElviraNeural	tenedor
+es-ES-ElviraNeural	beber
+es-ES-ElviraNeural	hamburguesa
+es-ES-ElviraNeural	cocinar
+es-ES-ElviraNeural	baloncesto
+es-ES-ElviraNeural	desayunar
+es-ES-ElviraNeural	barco
+es-ES-ElviraNeural	comida
+es-ES-ElviraNeural	nublado
+es-ES-ElviraNeural	tos
+es-ES-ElviraNeural	noche
+es-ES-ElviraNeural	minuto
+es-ES-ElviraNeural	estrella
+es-ES-ElviraNeural	bosque
+es-ES-ElviraNeural	lápiz
+es-ES-ElviraNeural	churro
+es-ES-ElviraNeural	tortilla de patatas
+es-ES-ElviraNeural	tamal
+es-ES-ElviraNeural	maestro
+es-ES-ElviraNeural	padre
+es-ES-ElviraNeural	arte
+es-ES-ElviraNeural	blanco
+es-ES-ElviraNeural	coger
+es-ES-ElviraNeural	alemán
+es-ES-ElviraNeural	dolor
+es-ES-ElviraNeural	mano
+es-ES-ElviraNeural	brazo
+es-ES-ElviraNeural	viento
+es-ES-ElviraNeural	hostal
+es-ES-ElviraNeural	por favor
+es-ES-ElviraNeural	educación física
+es-ES-ElviraNeural	champú
+es-ES-ElviraNeural	¿Cómo estás?
+es-ES-ElviraNeural	enfermero
+es-ES-ElviraNeural	yogur
+es-ES-ElviraNeural	conductor
+es-ES-ElviraNeural	cama
+es-ES-ElviraNeural	lago
+es-ES-ElviraNeural	cerca
+es-ES-ElviraNeural	viaje
+es-ES-ElviraNeural	gripe
+es-ES-ElviraNeural	nieta
+es-ES-ElviraNeural	plátano
+es-ES-ElviraNeural	tocar
+es-ES-ElviraNeural	escribir
+es-ES-ElviraNeural	bien
+es-ES-ElviraNeural	¿Qué tal?
+es-ES-ElviraNeural	usar
+es-ES-ElviraNeural	jamón
+es-ES-ElviraNeural	levantarse
+es-ES-ElviraNeural	triángulo
+es-ES-ElviraNeural	para
+es-ES-ElviraNeural	treinta
+es-ES-ElviraNeural	vecino
+es-ES-ElviraNeural	hablar
+es-ES-ElviraNeural	mucho gusto
+es-ES-ElviraNeural	conejo
+es-ES-ElviraNeural	plaza
+es-ES-ElviraNeural	pierna
+es-ES-ElviraNeural	tarea
+es-ES-ElviraNeural	médico
+es-ES-ElviraNeural	mes
+es-ES-ElviraNeural	estufa
+es-ES-ElviraNeural	espejo
+es-ES-ElviraNeural	colombiano
+es-ES-ElviraNeural	tráfico
+es-ES-ElviraNeural	cuarenta
+es-ES-ElviraNeural	sesenta
+es-ES-ElviraNeural	bajo
+es-ES-ElviraNeural	sal
+es-ES-ElviraNeural	sobrina
+es-ES-ElviraNeural	esposa
+es-ES-ElviraNeural	divorciado
+es-ES-ElviraNeural	dibujar
+es-ES-ElviraNeural	película
+es-ES-ElviraNeural	asustado
+es-ES-ElviraNeural	café
+es-ES-ElviraNeural	setenta
+es-ES-ElviraNeural	camisa
+es-ES-ElviraNeural	reloj
+es-ES-ElviraNeural	taxi
+es-ES-ElviraNeural	avión
+es-ES-ElviraNeural	caro
+es-ES-ElviraNeural	policía
+es-ES-ElviraNeural	pecho
+es-ES-ElviraNeural	piel
+es-ES-ElviraNeural	muy
+es-ES-ElviraNeural	universidad
+es-ES-ElviraNeural	soda
+es-ES-ElviraNeural	mono
+es-ES-ElviraNeural	hoja
+es-ES-ElviraNeural	televisor
+es-ES-ElviraNeural	playa
+es-ES-ElviraNeural	cantar
+es-ES-ElviraNeural	fin de semana
+es-ES-ElviraNeural	alegre
+es-ES-ElviraNeural	teatro
+es-ES-ElviraNeural	menú
+es-ES-ElviraNeural	cara
+es-ES-ElviraNeural	pantalón
+es-ES-ElviraNeural	chileno
+es-ES-ElviraNeural	farmacia
+es-ES-ElviraNeural	a veces
+es-ES-ElviraNeural	italiano
+es-ES-ElviraNeural	toalla
+es-ES-ElviraNeural	plato
+es-ES-ElviraNeural	segundo
+es-ES-ElviraNeural	feo
+es-ES-ElviraNeural	cruce
+es-ES-ElviraNeural	hora
+es-ES-ElviraNeural	por
+es-ES-ElviraNeural	saber
+es-ES-ElviraNeural	cabello
+es-ES-ElviraNeural	tener
+es-ES-ElviraNeural	estudiante
+es-ES-ElviraNeural	en
+es-ES-ElviraNeural	león
+es-ES-ElviraNeural	abogado
+es-ES-ElviraNeural	dulces
+es-ES-ElviraNeural	querer
+es-ES-ElviraNeural	maleta
+es-ES-ElviraNeural	montaña
+es-ES-ElviraNeural	malo
+es-ES-ElviraNeural	ayer
+es-ES-ElviraNeural	paraguayo
+es-ES-ElviraNeural	lluvia
+es-ES-ElviraNeural	bar
+es-ES-ElviraNeural	cabeza
+es-ES-ElviraNeural	ático
+es-ES-ElviraNeural	chocolate
+es-ES-ElviraNeural	techo
+es-ES-ElviraNeural	habitación
+es-ES-ElviraNeural	fuego
+es-ES-ElviraNeural	veinte
+es-ES-ElviraNeural	trece
+es-ES-ElviraNeural	colegio
+es-ES-ElviraNeural	sobrino
+es-ES-ElviraNeural	inteligente
+es-ES-ElviraNeural	caballo
+es-ES-ElviraNeural	enfermo
+es-ES-ElviraNeural	gustar
+es-ES-ElviraNeural	cuchillo
+es-ES-ElviraNeural	calor
+es-ES-ElviraNeural	casado
+es-ES-ElviraNeural	cubano
+es-ES-ElviraNeural	lechuga
+es-ES-ElviraNeural	autobús
+es-ES-ElviraNeural	medianoche
+es-ES-ElviraNeural	excursión
+es-ES-ElviraNeural	dormitorio
+es-ES-ElviraNeural	sol
+es-ES-ElviraNeural	náusea
+es-ES-ElviraNeural	avenida
+es-ES-ElviraNeural	sofá
+es-ES-ElviraNeural	costarricense
+es-ES-ElviraNeural	ensalada
+es-ES-ElviraNeural	ingeniero
+es-ES-ElviraNeural	clase
+es-ES-ElviraNeural	ir
+es-ES-ElviraNeural	soltero
+es-ES-ElviraNeural	cuello
+es-ES-ElviraNeural	cuadrado
+es-ES-ElviraNeural	boleto
+es-ES-ElviraNeural	detergente
+es-ES-ElviraNeural	hermano
+es-ES-ElviraNeural	suelo
+es-ES-ElviraNeural	alfombra
+es-ES-ElviraNeural	siempre
+es-ES-ElviraNeural	bañarse
+es-ES-ElviraNeural	ver
+es-ES-ElviraNeural	despacio
+es-ES-ElviraNeural	vaca
+es-ES-ElviraNeural	camarero
+es-ES-ElviraNeural	joven
+es-ES-ElviraNeural	ducha
+es-ES-ElviraNeural	pronto
+es-ES-ElviraNeural	tarde
+es-ES-ElviraNeural	leche
+es-ES-ElviraNeural	círculo
+es-ES-ElviraNeural	escuchar
+es-ES-ElviraNeural	buenas tardes
+es-ES-ElviraNeural	alto
+es-ES-ElviraNeural	rectángulo
+es-ES-ElviraNeural	nariz
+es-ES-ElviraNeural	limpiar
+es-ES-ElviraNeural	camión
+es-ES-ElviraNeural	pedir
+es-ES-ElviraNeural	calcetín
+es-ES-ElviraNeural	allí
+es-ES-ElviraNeural	mediodía
+es-ES-ElviraNeural	río
+es-ES-ElviraNeural	triste
+es-ES-ElviraNeural	cebolla
+es-ES-ElviraNeural	clínica
+es-ES-ElviraNeural	apellido
+es-ES-ElviraNeural	mapa
+es-ES-ElviraNeural	pasear
+es-ES-ElviraNeural	vaso
+es-ES-ElviraNeural	propina
+es-ES-ElviraNeural	género
+es-ES-ElviraNeural	dirección
+es-ES-ElviraNeural	hijo
+es-ES-ElviraNeural	gorra
+es-ES-ElviraNeural	ambulancia
+es-ES-ElviraNeural	jefe
+es-ES-ElviraNeural	madre
+es-ES-ElviraNeural	nuevo
+es-ES-ElviraNeural	con
+es-ES-ElviraNeural	volver
+es-ES-ElviraNeural	tormenta
+es-ES-ElviraNeural	abuelo
+es-ES-ElviraNeural	jugo
+es-ES-ElviraNeural	cuchara
+es-ES-ElviraNeural	ojo
+es-ES-ElviraNeural	uña
+es-ES-ElviraNeural	correr
+es-ES-ElviraNeural	flor
+es-ES-ElviraNeural	nombre
+es-ES-ElviraNeural	compañero
+es-ES-ElviraNeural	viajar
+es-ES-ElviraNeural	recordar
+es-ES-ElviraNeural	empezar
+es-ES-ElviraNeural	deporte
+es-ES-ElviraNeural	cocina
+es-ES-ElviraNeural	aeropuerto
+es-ES-ElviraNeural	cansado
+es-ES-ElviraNeural	reunión
+es-ES-ElviraNeural	oficina
+es-ES-ElviraNeural	cumpleaños
+es-ES-ElviraNeural	paisaje
+es-ES-ElviraNeural	costumbre
+es-ES-ElviraNeural	ciudad
+es-ES-ElviraNeural	calle
+es-ES-ElviraNeural	tienda
+es-ES-ElviraNeural	dinero
+es-ES-ElviraNeural	banco
+es-ES-ElviraNeural	museo
+es-ES-ElviraNeural	hospital
+es-ES-ElviraNeural	parque
+es-ES-ElviraNeural	unidad
+es-ES-ElviraNeural	cortina
+es-ES-ElviraNeural	juego de mesa
+es-ES-ElviraNeural	pegamento
+es-ES-ElviraNeural	empanada
+es-ES-ElviraNeural	ganga
+es-ES-ElviraNeural	frontera
+es-ES-ElviraNeural	biología
+es-ES-ElviraNeural	pronunciación
+es-ES-ElviraNeural	duda
+es-ES-ElviraNeural	patatas bravas
+es-ES-ElviraNeural	fregona
+es-ES-ElviraNeural	pronóstico
+es-ES-ElviraNeural	semanal
+es-ES-ElviraNeural	comunicar
+es-ES-ElviraNeural	hipótesis
+es-ES-ElviraNeural	paquete
+es-ES-ElviraNeural	lenteja
+es-ES-ElviraNeural	ginebra
+es-ES-ElviraNeural	líquido
+es-ES-ElviraNeural	amorcito
+es-ES-ElviraNeural	mitad
+es-ES-ElviraNeural	enlace
+es-ES-ElviraNeural	título
+es-ES-ElviraNeural	ciruela
+es-ES-ElviraNeural	aceituna
+es-ES-ElviraNeural	pensar
+es-ES-ElviraNeural	aperitivo
+es-ES-ElviraNeural	Día de Reyes
+es-ES-ElviraNeural	asma
+es-ES-ElviraNeural	jamón ibérico
+es-ES-ElviraNeural	euro
+es-ES-ElviraNeural	conocimiento
+es-ES-ElviraNeural	a la derecha
+es-ES-ElviraNeural	televisión
+es-ES-ElviraNeural	neumonía
+es-ES-ElviraNeural	óvalo
+es-ES-ElviraNeural	sordo
+es-ES-ElviraNeural	adelante
+es-ES-ElviraNeural	agricultor
+es-ES-ElviraNeural	cuñado
+es-ES-ElviraNeural	camisón
+es-ES-ElviraNeural	paloma
+es-ES-ElviraNeural	enfadado
+es-ES-ElviraNeural	Oceanía
+es-ES-ElviraNeural	cono
+es-ES-ElviraNeural	feliz cumpleaños
+es-ES-ElviraNeural	bañador
+es-ES-ElviraNeural	itinerario
+es-ES-ElviraNeural	buscar
+es-ES-ElviraNeural	perdido
+es-ES-ElviraNeural	rabo de toro
+es-ES-ElviraNeural	idioma
+es-ES-ElviraNeural	frambuesa
+es-ES-ElviraNeural	ocasión
+es-ES-ElviraNeural	este
+es-ES-ElviraNeural	ensordecedor
+es-ES-ElviraNeural	billete
+es-ES-ElviraNeural	lavavajillas
+es-ES-ElviraNeural	harina
+es-ES-ElviraNeural	quiosco
+es-ES-ElviraNeural	sustantivo
+es-ES-ElviraNeural	empatar
+es-ES-ElviraNeural	zorro
+es-ES-ElviraNeural	fotocopiadora
+es-ES-ElviraNeural	estantería
+es-ES-ElviraNeural	terraza
+es-ES-ElviraNeural	solo
+es-ES-ElviraNeural	hueso
+es-ES-ElviraNeural	subordinado
+es-ES-ElviraNeural	tintorería
+es-ES-ElviraNeural	trompeta
+es-ES-ElviraNeural	videojuegos
+es-ES-ElviraNeural	prueba
+es-ES-ElviraNeural	secador de pelo
+es-ES-ElviraNeural	uniforme
+es-ES-ElviraNeural	merienda
+es-ES-ElviraNeural	suegro
+es-ES-ElviraNeural	novecientos
+es-ES-ElviraNeural	sacerdote
+es-ES-ElviraNeural	Día del Padre
+es-ES-ElviraNeural	teléfono móvil
+es-ES-ElviraNeural	física
+es-ES-ElviraNeural	centro
+es-ES-ElviraNeural	duro de oído
+es-ES-ElviraNeural	secretario
+es-ES-ElviraNeural	desde
+es-ES-ElviraNeural	hasta pronto
+es-ES-ElviraNeural	probablemente
+es-ES-ElviraNeural	Fallas
+es-ES-ElviraNeural	hornear
+es-ES-ElviraNeural	decidir
+es-ES-ElviraNeural	aprobar
+es-ES-ElviraNeural	tsunami
+es-ES-ElviraNeural	trama
+es-ES-ElviraNeural	brillante
+es-ES-ElviraNeural	atlas
+es-ES-ElviraNeural	arquitecto
+es-ES-ElviraNeural	croqueta
+es-ES-ElviraNeural	curvo
+es-ES-ElviraNeural	ligero
+es-ES-ElviraNeural	salsa
+es-ES-ElviraNeural	computadora
+es-ES-ElviraNeural	gastar
+es-ES-ElviraNeural	cucharada
+es-ES-ElviraNeural	plano
+es-ES-ElviraNeural	tráiler
+es-ES-ElviraNeural	América del Sur
+es-ES-ElviraNeural	responsable
+es-ES-ElviraNeural	cereal
+es-ES-ElviraNeural	guía
+es-ES-ElviraNeural	nuera
+es-ES-ElviraNeural	gris
+es-ES-ElviraNeural	banquero
+es-ES-ElviraNeural	helada
+es-ES-ElviraNeural	felicidades
+es-ES-ElviraNeural	mezclar
+es-ES-ElviraNeural	qué pasa
+es-ES-ElviraNeural	Día de la Madre
+es-ES-ElviraNeural	canción
+es-ES-ElviraNeural	sur
+es-ES-ElviraNeural	portátil
+es-ES-ElviraNeural	ganar
+es-ES-ElviraNeural	rock
+es-ES-ElviraNeural	ballet
+es-ES-ElviraNeural	moderno
+es-ES-ElviraNeural	whisky
+es-ES-ElviraNeural	pasado
+es-ES-ElviraNeural	guapo
+es-ES-ElviraNeural	batido
+es-ES-ElviraNeural	patinaje
+es-ES-ElviraNeural	relámpago
+es-ES-ElviraNeural	favorito
+es-ES-ElviraNeural	pomada
+es-ES-ElviraNeural	clásico
+es-ES-ElviraNeural	empresario
+es-ES-ElviraNeural	entrevista
+es-ES-ElviraNeural	ajedrez
+es-ES-ElviraNeural	bastante
+es-ES-ElviraNeural	neblina
+es-ES-ElviraNeural	trueno
+es-ES-ElviraNeural	querido
+es-ES-ElviraNeural	puente
+es-ES-ElviraNeural	analgésico
+es-ES-ElviraNeural	músico
+es-ES-ElviraNeural	cascada
+es-ES-ElviraNeural	reportaje
+es-ES-ElviraNeural	horario
+es-ES-ElviraNeural	veterinario
+es-ES-ElviraNeural	guardar
+es-ES-ElviraNeural	llamar
+es-ES-ElviraNeural	pádel
+es-ES-ElviraNeural	instalar
+es-ES-ElviraNeural	beige
+es-ES-ElviraNeural	sandía
+es-ES-ElviraNeural	seguir
+es-ES-ElviraNeural	pistacho
+es-ES-ElviraNeural	boxeo
+es-ES-ElviraNeural	película de terror
+es-ES-ElviraNeural	merendar
+es-ES-ElviraNeural	porción
+es-ES-ElviraNeural	perfume
+es-ES-ElviraNeural	curar
+es-ES-ElviraNeural	fotógrafo
+es-ES-ElviraNeural	cómoda
+es-ES-ElviraNeural	a tiempo parcial
+es-ES-ElviraNeural	panadería
+es-ES-ElviraNeural	sinagoga
+es-ES-ElviraNeural	montón
+es-ES-ElviraNeural	capítulo
+es-ES-ElviraNeural	cocido
+es-ES-ElviraNeural	bate
+es-ES-ElviraNeural	bulevar
+es-ES-ElviraNeural	mandil
+es-ES-ElviraNeural	estanco
+es-ES-ElviraNeural	Día de los Muertos
+es-ES-ElviraNeural	ropería
+es-ES-ElviraNeural	arena
+es-ES-ElviraNeural	serio
+es-ES-ElviraNeural	moretón
+es-ES-ElviraNeural	novela
+es-ES-ElviraNeural	celebración
+es-ES-ElviraNeural	estrecho
+es-ES-ElviraNeural	quinientos
+es-ES-ElviraNeural	odiar
+es-ES-ElviraNeural	electricidad
+es-ES-ElviraNeural	terminal
+es-ES-ElviraNeural	instrumento
+es-ES-ElviraNeural	superficial
+es-ES-ElviraNeural	tercero
+es-ES-ElviraNeural	blog
+es-ES-ElviraNeural	sexto
+es-ES-ElviraNeural	ballena
+es-ES-ElviraNeural	vinagre
+es-ES-ElviraNeural	fotografía
+es-ES-ElviraNeural	ajo
+es-ES-ElviraNeural	acuerdo
+es-ES-ElviraNeural	carnicería
+es-ES-ElviraNeural	tratamiento
+es-ES-ElviraNeural	seiscientos
+es-ES-ElviraNeural	carpintero
+es-ES-ElviraNeural	farmacéutico
+es-ES-ElviraNeural	recepcionista
+es-ES-ElviraNeural	paramédico
+es-ES-ElviraNeural	béisbol
+es-ES-ElviraNeural	prometida
+es-ES-ElviraNeural	rápidamente
+es-ES-ElviraNeural	sabor
+es-ES-ElviraNeural	consulta
+es-ES-ElviraNeural	contar
+es-ES-ElviraNeural	escena
+es-ES-ElviraNeural	trozo
+es-ES-ElviraNeural	dialecto
+es-ES-ElviraNeural	pino
+es-ES-ElviraNeural	hijastro
+es-ES-ElviraNeural	todo
+es-ES-ElviraNeural	creativo
+es-ES-ElviraNeural	recogedor
+es-ES-ElviraNeural	berenjena
+es-ES-ElviraNeural	literatura
+es-ES-ElviraNeural	apretado
+es-ES-ElviraNeural	carta
+es-ES-ElviraNeural	deletrear
+es-ES-ElviraNeural	ceja
+es-ES-ElviraNeural	búho
+es-ES-ElviraNeural	frutería
+es-ES-ElviraNeural	acuarela
+es-ES-ElviraNeural	tour
+es-ES-ElviraNeural	décimo
+es-ES-ElviraNeural	deprimido
+es-ES-ElviraNeural	temperatura
+es-ES-ElviraNeural	batidora
+es-ES-ElviraNeural	claro
+es-ES-ElviraNeural	memoria
+es-ES-ElviraNeural	caja
+es-ES-ElviraNeural	laboratorio
+es-ES-ElviraNeural	palabra
+es-ES-ElviraNeural	lechería
+es-ES-ElviraNeural	escáner
+es-ES-ElviraNeural	explicar
+es-ES-ElviraNeural	pelar
+es-ES-ElviraNeural	conectar
+es-ES-ElviraNeural	película de acción
+es-ES-ElviraNeural	gratis
+es-ES-ElviraNeural	al lado de
+es-ES-ElviraNeural	frase
+es-ES-ElviraNeural	peso
+es-ES-ElviraNeural	colar
+es-ES-ElviraNeural	golfo
+es-ES-ElviraNeural	estresado
+es-ES-ElviraNeural	festival
+es-ES-ElviraNeural	América del Norte
+es-ES-ElviraNeural	centro de salud
+es-ES-ElviraNeural	tomar el sol
+es-ES-ElviraNeural	mandar
+es-ES-ElviraNeural	casco
+es-ES-ElviraNeural	basura
+es-ES-ElviraNeural	multilingüe
+es-ES-ElviraNeural	oficina de correos
+es-ES-ElviraNeural	operación
+es-ES-ElviraNeural	tormenta eléctrica
+es-ES-ElviraNeural	vacación
+es-ES-ElviraNeural	suave
+es-ES-ElviraNeural	película de guerra
+es-ES-ElviraNeural	cansancio
+es-ES-ElviraNeural	guitarra
+es-ES-ElviraNeural	a menudo
+es-ES-ElviraNeural	lloviznar
+es-ES-ElviraNeural	ejercicio
+es-ES-ElviraNeural	tempestad
+es-ES-ElviraNeural	Asia
+es-ES-ElviraNeural	conocer
+es-ES-ElviraNeural	llegar
+es-ES-ElviraNeural	experimento
+es-ES-ElviraNeural	ascensor
+es-ES-ElviraNeural	especialista
+es-ES-ElviraNeural	especie
+es-ES-ElviraNeural	desfile
+es-ES-ElviraNeural	hervir
+es-ES-ElviraNeural	senderismo
+es-ES-ElviraNeural	valiente
+es-ES-ElviraNeural	me gusta
+es-ES-ElviraNeural	publicación
+es-ES-ElviraNeural	cuento
+es-ES-ElviraNeural	setecientos
+es-ES-ElviraNeural	hemisferio sur
+es-ES-ElviraNeural	violín
+es-ES-ElviraNeural	burro
+es-ES-ElviraNeural	sartén
+es-ES-ElviraNeural	inyección
+es-ES-ElviraNeural	terminar
+es-ES-ElviraNeural	creer
+es-ES-ElviraNeural	albóndiga
+es-ES-ElviraNeural	vestir
+es-ES-ElviraNeural	diccionario
+es-ES-ElviraNeural	gordo
+es-ES-ElviraNeural	hígado
+es-ES-ElviraNeural	nos
+es-ES-ElviraNeural	calzoncillo
+es-ES-ElviraNeural	precio
+es-ES-ElviraNeural	esfera
+es-ES-ElviraNeural	tortuga
+es-ES-ElviraNeural	pasa
+es-ES-ElviraNeural	difícilmente
+es-ES-ElviraNeural	garaje
+es-ES-ElviraNeural	la
+es-ES-ElviraNeural	droguería
+es-ES-ElviraNeural	impresora
+es-ES-ElviraNeural	las
+es-ES-ElviraNeural	diabetes
+es-ES-ElviraNeural	tarjeta
+es-ES-ElviraNeural	elefante
+es-ES-ElviraNeural	grapadora
+es-ES-ElviraNeural	soso
+es-ES-ElviraNeural	canela
+es-ES-ElviraNeural	mango
+es-ES-ElviraNeural	inundación
+es-ES-ElviraNeural	pasillo
+es-ES-ElviraNeural	argumento
+es-ES-ElviraNeural	largo
+es-ES-ElviraNeural	continente
+es-ES-ElviraNeural	ansioso
+es-ES-ElviraNeural	diagnóstico
+es-ES-ElviraNeural	muñeca
+es-ES-ElviraNeural	humo
+es-ES-ElviraNeural	litro
+es-ES-ElviraNeural	explorar
+es-ES-ElviraNeural	informal
+es-ES-ElviraNeural	lata
+es-ES-ElviraNeural	cita
+es-ES-ElviraNeural	paciente
+es-ES-ElviraNeural	chocolate caliente
+es-ES-ElviraNeural	liso
+es-ES-ElviraNeural	química
+es-ES-ElviraNeural	pingüino
+es-ES-ElviraNeural	primero
+es-ES-ElviraNeural	fontanero
+es-ES-ElviraNeural	idea
+es-ES-ElviraNeural	añadir
+es-ES-ElviraNeural	marinar
+es-ES-ElviraNeural	cómodo
+es-ES-ElviraNeural	responder
+es-ES-ElviraNeural	gerente
+es-ES-ElviraNeural	visado
+es-ES-ElviraNeural	aparcamiento
+es-ES-ElviraNeural	artículo
+es-ES-ElviraNeural	garganta
+es-ES-ElviraNeural	castaña
+es-ES-ElviraNeural	trabajador
+es-ES-ElviraNeural	melodía
+es-ES-ElviraNeural	aceite
+es-ES-ElviraNeural	cambio
+es-ES-ElviraNeural	cojín
+es-ES-ElviraNeural	calculadora
+es-ES-ElviraNeural	publicar
+es-ES-ElviraNeural	te
+es-ES-ElviraNeural	mililitro
+es-ES-ElviraNeural	melón
+es-ES-ElviraNeural	tijeras
+es-ES-ElviraNeural	sala de espera
+es-ES-ElviraNeural	hábitat
+es-ES-ElviraNeural	científico
+es-ES-ElviraNeural	quinto
+es-ES-ElviraNeural	atletismo
+es-ES-ElviraNeural	microscopio
+es-ES-ElviraNeural	organismo
+es-ES-ElviraNeural	selva
+es-ES-ElviraNeural	revisión
+es-ES-ElviraNeural	rebanada
+es-ES-ElviraNeural	documental
+es-ES-ElviraNeural	considerar
+es-ES-ElviraNeural	encantar
+es-ES-ElviraNeural	vendedor
+es-ES-ElviraNeural	niebla
+es-ES-ElviraNeural	túnel
+es-ES-ElviraNeural	preguntar
+es-ES-ElviraNeural	escabeche
+es-ES-ElviraNeural	normalmente
+es-ES-ElviraNeural	decimal
+es-ES-ElviraNeural	medio
+es-ES-ElviraNeural	iglesia
+es-ES-ElviraNeural	Fiesta de las Luces
+es-ES-ElviraNeural	frecuentemente
+es-ES-ElviraNeural	carnaval
+es-ES-ElviraNeural	pelota
+es-ES-ElviraNeural	texto
+es-ES-ElviraNeural	espinaca
+es-ES-ElviraNeural	los
+es-ES-ElviraNeural	impermeable
+es-ES-ElviraNeural	séptimo
+es-ES-ElviraNeural	pegajoso
+es-ES-ElviraNeural	actualizar
+es-ES-ElviraNeural	documento
+es-ES-ElviraNeural	durazno
+es-ES-ElviraNeural	preparar
+es-ES-ElviraNeural	noveno
+es-ES-ElviraNeural	villa
+es-ES-ElviraNeural	mucho
+es-ES-ElviraNeural	maquillar
+es-ES-ElviraNeural	partido
+es-ES-ElviraNeural	tableta
+es-ES-ElviraNeural	competir
+es-ES-ElviraNeural	regla
+es-ES-ElviraNeural	antes
+es-ES-ElviraNeural	probar
+es-ES-ElviraNeural	deportivo
+es-ES-ElviraNeural	delgado
+es-ES-ElviraNeural	destino
+es-ES-ElviraNeural	después
+es-ES-ElviraNeural	codo
+es-ES-ElviraNeural	maní
+es-ES-ElviraNeural	foro de discusión
+es-ES-ElviraNeural	sequía
+es-ES-ElviraNeural	pijama
+es-ES-ElviraNeural	galería
+es-ES-ElviraNeural	entender
+es-ES-ElviraNeural	casi
+es-ES-ElviraNeural	receta
+es-ES-ElviraNeural	esbelto
+es-ES-ElviraNeural	tronco
+es-ES-ElviraNeural	Navidad
+es-ES-ElviraNeural	futuro
+es-ES-ElviraNeural	frijol
+es-ES-ElviraNeural	pop
+es-ES-ElviraNeural	vocabulario
+es-ES-ElviraNeural	portero
+es-ES-ElviraNeural	Día de Acción de Gracias
+es-ES-ElviraNeural	fractura
+es-ES-ElviraNeural	periódico
+es-ES-ElviraNeural	perrito caliente
+es-ES-ElviraNeural	sazonar
+es-ES-ElviraNeural	apagado
+es-ES-ElviraNeural	recto
+es-ES-ElviraNeural	valle
+es-ES-ElviraNeural	página
+es-ES-ElviraNeural	cáncer
+es-ES-ElviraNeural	personaje
+es-ES-ElviraNeural	simpático
+es-ES-ElviraNeural	picar
+es-ES-ElviraNeural	almendra
+es-ES-ElviraNeural	nata
+es-ES-ElviraNeural	cirujano
+es-ES-ElviraNeural	semáforo
+es-ES-ElviraNeural	huracán
+es-ES-ElviraNeural	reacción
+es-ES-ElviraNeural	infusión
+es-ES-ElviraNeural	bodega
+es-ES-ElviraNeural	mensual
+es-ES-ElviraNeural	pescadería
+es-ES-ElviraNeural	ortografía
+es-ES-ElviraNeural	recibir
+es-ES-ElviraNeural	entumecido
+es-ES-ElviraNeural	lobo
+es-ES-ElviraNeural	fecha
+es-ES-ElviraNeural	efectivo
+es-ES-ElviraNeural	cliente
+es-ES-ElviraNeural	aguacate
+es-ES-ElviraNeural	mullido
+es-ES-ElviraNeural	colina
+es-ES-ElviraNeural	sudadera
+es-ES-ElviraNeural	escoba
+es-ES-ElviraNeural	damasco
+es-ES-ElviraNeural	Europa
+es-ES-ElviraNeural	reciclaje
+es-ES-ElviraNeural	chorizo
+es-ES-ElviraNeural	rugoso
+es-ES-ElviraNeural	olvidar
+es-ES-ElviraNeural	licor
+es-ES-ElviraNeural	juguetería
+es-ES-ElviraNeural	precioso
+es-ES-ElviraNeural	filosofía
+es-ES-ElviraNeural	fabada asturiana
+es-ES-ElviraNeural	psicólogo
+es-ES-ElviraNeural	confitería
+es-ES-ElviraNeural	suficiente
+es-ES-ElviraNeural	equipo
+es-ES-ElviraNeural	crucero
+es-ES-ElviraNeural	página web
+es-ES-ElviraNeural	becario
+es-ES-ElviraNeural	cuarto
+es-ES-ElviraNeural	Polo Sur
+es-ES-ElviraNeural	vender
+es-ES-ElviraNeural	barrio
+es-ES-ElviraNeural	generoso
+es-ES-ElviraNeural	atractivo
+es-ES-ElviraNeural	molécula
+es-ES-ElviraNeural	tragedia
+es-ES-ElviraNeural	ciervo
+es-ES-ElviraNeural	media
+es-ES-ElviraNeural	perejil
+es-ES-ElviraNeural	obra
+es-ES-ElviraNeural	contraseña
+es-ES-ElviraNeural	adjetivo
+es-ES-ElviraNeural	Día de Todos los Santos
+es-ES-ElviraNeural	mensaje
+es-ES-ElviraNeural	águila
+es-ES-ElviraNeural	copiar
+es-ES-ElviraNeural	joyería
+es-ES-ElviraNeural	devolución
+es-ES-ElviraNeural	coco
+es-ES-ElviraNeural	puñado
+es-ES-ElviraNeural	miel
+es-ES-ElviraNeural	panza
+es-ES-ElviraNeural	orquesta
+es-ES-ElviraNeural	relajar
+es-ES-ElviraNeural	fuente
+es-ES-ElviraNeural	atención
+es-ES-ElviraNeural	cereza
+es-ES-ElviraNeural	avalancha
+es-ES-ElviraNeural	animación
+es-ES-ElviraNeural	Año Nuevo
+es-ES-ElviraNeural	pantorrilla
+es-ES-ElviraNeural	diminuto
+es-ES-ElviraNeural	descargar
+es-ES-ElviraNeural	cuatrocientos
+es-ES-ElviraNeural	crayón
+es-ES-ElviraNeural	piñata
+es-ES-ElviraNeural	cuñada
+es-ES-ElviraNeural	aspiradora
+es-ES-ElviraNeural	billar
+es-ES-ElviraNeural	imprimir
+es-ES-ElviraNeural	mayoría
+es-ES-ElviraNeural	trescientos
+es-ES-ElviraNeural	rama
+es-ES-ElviraNeural	sangre
+es-ES-ElviraNeural	cancha
+es-ES-ElviraNeural	mezquita
+es-ES-ElviraNeural	capital
+es-ES-ElviraNeural	poesía
+es-ES-ElviraNeural	hongo
+es-ES-ElviraNeural	apestoso
+es-ES-ElviraNeural	romántico
+es-ES-ElviraNeural	ventisca
+es-ES-ElviraNeural	seguramente
+es-ES-ElviraNeural	aventura
+es-ES-ElviraNeural	barrer
+es-ES-ElviraNeural	calamar
+es-ES-ElviraNeural	hemisferio norte
+es-ES-ElviraNeural	canal
+es-ES-ElviraNeural	elegante
+es-ES-ElviraNeural	libra
+es-ES-ElviraNeural	periodista
+es-ES-ElviraNeural	estar de acuerdo
+es-ES-ElviraNeural	Semana Santa
+es-ES-ElviraNeural	diarrea
+es-ES-ElviraNeural	pescar
+es-ES-ElviraNeural	trapecio
+es-ES-ElviraNeural	exactamente
+es-ES-ElviraNeural	África
+es-ES-ElviraNeural	muslo
+es-ES-ElviraNeural	jazz
+es-ES-ElviraNeural	batería
+es-ES-ElviraNeural	yoga
+es-ES-ElviraNeural	suegra
+es-ES-ElviraNeural	áspero
+es-ES-ElviraNeural	tarjeta de embarque
+es-ES-ElviraNeural	danza
+es-ES-ElviraNeural	ciego
+es-ES-ElviraNeural	biografía
+es-ES-ElviraNeural	supervisor
+es-ES-ElviraNeural	diario
+es-ES-ElviraNeural	prometido
+es-ES-ElviraNeural	migraña
+es-ES-ElviraNeural	flamenco
+es-ES-ElviraNeural	poco
+es-ES-ElviraNeural	antónimo
+es-ES-ElviraNeural	pegar
+es-ES-ElviraNeural	adverbio
+es-ES-ElviraNeural	boutique
+es-ES-ElviraNeural	órgano
+es-ES-ElviraNeural	granizo
+es-ES-ElviraNeural	compromiso
+es-ES-ElviraNeural	sólido
+es-ES-ElviraNeural	higo
+es-ES-ElviraNeural	metro cuadrado
+es-ES-ElviraNeural	apetitoso
+es-ES-ElviraNeural	ventilador
+es-ES-ElviraNeural	olor
+es-ES-ElviraNeural	cubo
+es-ES-ElviraNeural	recibo
+es-ES-ElviraNeural	revista
+es-ES-ElviraNeural	aprender
+es-ES-ElviraNeural	kilogramo
+es-ES-ElviraNeural	terremoto
+es-ES-ElviraNeural	botella
+es-ES-ElviraNeural	tostar
+es-ES-ElviraNeural	amante
+es-ES-ElviraNeural	olla
+es-ES-ElviraNeural	saxofón
+es-ES-ElviraNeural	ir de compras
+es-ES-ElviraNeural	armónica
+es-ES-ElviraNeural	piano
+es-ES-ElviraNeural	noticias
+es-ES-ElviraNeural	Janucá
+es-ES-ElviraNeural	quizás
+es-ES-ElviraNeural	radio
+es-ES-ElviraNeural	yerno
+es-ES-ElviraNeural	traje
+es-ES-ElviraNeural	pato
+es-ES-ElviraNeural	hockey sobre hielo
+es-ES-ElviraNeural	pera
+es-ES-ElviraNeural	tobillo
+es-ES-ElviraNeural	calendario
+es-ES-ElviraNeural	talón
+es-ES-ElviraNeural	gusto
+es-ES-ElviraNeural	durante
+es-ES-ElviraNeural	Día de los Inocentes
+es-ES-ElviraNeural	enorme
+es-ES-ElviraNeural	cuídate
+es-ES-ElviraNeural	comedia
+es-ES-ElviraNeural	gimnasia
+es-ES-ElviraNeural	karate
+es-ES-ElviraNeural	botones
+es-ES-ElviraNeural	papaya
+es-ES-ElviraNeural	significado
+es-ES-ElviraNeural	amor
+es-ES-ElviraNeural	cómo te va
+es-ES-ElviraNeural	confeti
+es-ES-ElviraNeural	clip de papel
+es-ES-ElviraNeural	ardilla
+es-ES-ElviraNeural	barbero
+es-ES-ElviraNeural	a tiempo completo
+es-ES-ElviraNeural	ensayo
+es-ES-ElviraNeural	calabaza
+es-ES-ElviraNeural	lo
+es-ES-ElviraNeural	electricista
+es-ES-ElviraNeural	rayo
+es-ES-ElviraNeural	asar
+es-ES-ElviraNeural	raqueta
+es-ES-ElviraNeural	isla
+es-ES-ElviraNeural	estuche
+es-ES-ElviraNeural	tejer
+es-ES-ElviraNeural	guion
+es-ES-ElviraNeural	país
+es-ES-ElviraNeural	hacer turismo
+es-ES-ElviraNeural	escapada
+es-ES-ElviraNeural	escultura
+es-ES-ElviraNeural	década
+es-ES-ElviraNeural	Antártida
+es-ES-ElviraNeural	ochocientos
+es-ES-ElviraNeural	ola de calor
+es-ES-ElviraNeural	riñón
+es-ES-ElviraNeural	madrastra
+es-ES-ElviraNeural	padrastro
+es-ES-ElviraNeural	ahumado
+es-ES-ElviraNeural	creatividad
+es-ES-ElviraNeural	champán
+es-ES-ElviraNeural	asistente
+es-ES-ElviraNeural	pensión
+es-ES-ElviraNeural	pimentón
+es-ES-ElviraNeural	Polo Norte
+es-ES-ElviraNeural	torneo
+es-ES-ElviraNeural	Halloween
+es-ES-ElviraNeural	ópera
+es-ES-ElviraNeural	pintura
+es-ES-ElviraNeural	nadar
+es-ES-ElviraNeural	traducir
+es-ES-ElviraNeural	bilingüe
+es-ES-ElviraNeural	pediatra
+es-ES-ElviraNeural	grueso
+es-ES-ElviraNeural	profundo
+es-ES-ElviraNeural	plateado
+es-ES-ElviraNeural	programa
+es-ES-ElviraNeural	átomo
+es-ES-ElviraNeural	arbusto
+es-ES-ElviraNeural	octavo
+es-ES-ElviraNeural	banderillas
+es-ES-ElviraNeural	centro comercial
+es-ES-ElviraNeural	rotulador
+es-ES-ElviraNeural	antibiótico
+es-ES-ElviraNeural	Pascua
+es-ES-ElviraNeural	acostar
+es-ES-ElviraNeural	turno
+es-ES-ElviraNeural	dorado
+es-ES-ElviraNeural	nevada
+es-ES-ElviraNeural	monitor
+es-ES-ElviraNeural	contaminación
+es-ES-ElviraNeural	mascarilla
+es-ES-ElviraNeural	corte
+es-ES-ElviraNeural	ecosistema
+es-ES-ElviraNeural	amable
+es-ES-ElviraNeural	Martes de Carnaval
+es-ES-ElviraNeural	drama
+es-ES-ElviraNeural	desierto
+es-ES-ElviraNeural	sinónimo
+es-ES-ElviraNeural	moneda
+es-ES-ElviraNeural	elegir
+es-ES-ElviraNeural	opinión
+es-ES-ElviraNeural	lucha
+es-ES-ElviraNeural	presente
+es-ES-ElviraNeural	pantalla
+es-ES-ElviraNeural	desinstalar
+es-ES-ElviraNeural	afeitar
+es-ES-ElviraNeural	gas
+es-ES-ElviraNeural	sala de urgencias
+es-ES-ElviraNeural	zumbido
+es-ES-ElviraNeural	acera
+es-ES-ElviraNeural	centímetro
+es-ES-ElviraNeural	raíz
+es-ES-ElviraNeural	brisa
+es-ES-ElviraNeural	pestaña
+es-ES-ElviraNeural	librería
+es-ES-ElviraNeural	escritorio
+es-ES-ElviraNeural	rap
+es-ES-ElviraNeural	moler
+es-ES-ElviraNeural	regular
+es-ES-ElviraNeural	música clásica
+es-ES-ElviraNeural	pesado
+es-ES-ElviraNeural	espectáculo
+es-ES-ElviraNeural	pareja
+es-ES-ElviraNeural	puntiagudo
+es-ES-ElviraNeural	verdulería
+es-ES-ElviraNeural	celoso
+es-ES-ElviraNeural	descuento
+es-ES-ElviraNeural	dentista
+es-ES-ElviraNeural	comisaría de policía
+es-ES-ElviraNeural	lámpara
+es-ES-ElviraNeural	cantante
+es-ES-ElviraNeural	de repente
+es-ES-ElviraNeural	letra
+es-ES-ElviraNeural	maíz
+es-ES-ElviraNeural	claramente
+es-ES-ElviraNeural	momento
+es-ES-ElviraNeural	solitario
+es-ES-ElviraNeural	cerdo
+es-ES-ElviraNeural	edredón
+es-ES-ElviraNeural	usado
+es-ES-ElviraNeural	nos vemos
+es-ES-ElviraNeural	hedor
+es-ES-ElviraNeural	mayonesa
+es-ES-ElviraNeural	reprobar
+es-ES-ElviraNeural	todavía
+es-ES-ElviraNeural	ciencia ficción
+es-ES-ElviraNeural	proyecto
+es-ES-ElviraNeural	tensiómetro
+es-ES-ElviraNeural	carro
+es-ES-ElviraNeural	hermoso
+es-ES-ElviraNeural	preferir
+es-ES-ElviraNeural	acampar
+es-ES-ElviraNeural	oscuro
+es-ES-ElviraNeural	cazar
+es-ES-ElviraNeural	arcilla
+es-ES-ElviraNeural	red
+es-ES-ElviraNeural	tirita
+es-ES-ElviraNeural	hasta
+es-ES-ElviraNeural	mecánico
+es-ES-ElviraNeural	corto
+es-ES-ElviraNeural	confundido
+es-ES-ElviraNeural	informática
+es-ES-ElviraNeural	fácilmente
+es-ES-ElviraNeural	comprender
+es-ES-ElviraNeural	gramático
+es-ES-ElviraNeural	conversación
+es-ES-ElviraNeural	patinar
+es-ES-ElviraNeural	dólar
+es-ES-ElviraNeural	contestar
+es-ES-ElviraNeural	radiografía
+es-ES-ElviraNeural	teclado
+es-ES-ElviraNeural	tornado
+es-ES-ElviraNeural	investigación
+es-ES-ElviraNeural	duro
+es-ES-ElviraNeural	doscientos
+es-ES-ElviraNeural	anticuado
+es-ES-ElviraNeural	hasta mañana
+es-ES-ElviraNeural	verbo
+es-ES-ElviraNeural	silencioso
+es-ES-ElviraNeural	siglo
+es-ES-ElviraNeural	intestino
+es-ES-ElviraNeural	tarro
+es-ES-ElviraNeural	concierto
+es-ES-ElviraNeural	imaginación
+es-ES-ElviraNeural	edición
+es-ES-ElviraNeural	ancho
+es-ES-ElviraNeural	director
+es-ES-ElviraNeural	sala de operaciones
+es-ES-ElviraNeural	anual
+es-ES-ElviraNeural	opinar
+es-ES-ElviraNeural	recuerdo
+es-ES-ElviraNeural	rebajas
+es-ES-ElviraNeural	herida
+es-ES-ElviraNeural	retrato
+es-ES-ElviraNeural	ruidoso
+es-ES-ElviraNeural	frustrado
+es-ES-ElviraNeural	estadio
+es-ES-ElviraNeural	nuez
+es-ES-ElviraNeural	inteligencia
+es-ES-ElviraNeural	grado
+es-ES-ElviraNeural	kilómetro
+es-ES-ElviraNeural	disfrutar
+es-ES-ElviraNeural	arándano
+es-ES-ElviraNeural	redondo
+es-ES-ElviraNeural	obviamente
+es-ES-ElviraNeural	residuos
+es-ES-ElviraNeural	planchar
+es-ES-ElviraNeural	rombo
+es-ES-ElviraNeural	granada
+es-ES-ElviraNeural	borrar
+es-ES-ElviraNeural	borrador
+es-ES-ElviraNeural	esperar
+es-ES-ElviraNeural	humedad
+es-ES-ElviraNeural	blusa
+es-ES-ElviraNeural	Día de la Independencia
+es-ES-ElviraNeural	polo
+es-ES-ElviraNeural	carpeta
+es-ES-ElviraNeural	ya
+es-ES-ElviraNeural	pirámide
+es-ES-ElviraNeural	cocinero
+es-ES-ElviraNeural	pollo al ajillo
+es-ES-ElviraNeural	pulmón
+es-ES-ElviraNeural	congestión
+es-ES-ElviraNeural	fantástico
+es-ES-ElviraNeural	me
+es-ES-ElviraNeural	perder
+es-ES-ElviraNeural	norte
+es-ES-ElviraNeural	cabina telefónica
+es-ES-ElviraNeural	anteayer
+es-ES-ElviraNeural	gramo
+es-ES-ElviraNeural	feliz aniversario
+es-ES-ElviraNeural	oeste
+es-ES-ElviraNeural	enfrente
+es-ES-ElviraNeural	freír
+es-ES-ElviraNeural	millón
+es-ES-ElviraNeural	waterpolo
+es-ES-ElviraNeural	leyenda
+es-ES-ElviraNeural	suero
+es-ES-ElviraNeural	acento
+es-ES-ElviraNeural	teoría
+es-ES-ElviraNeural	venda
+es-ES-ElviraNeural	zapatería
+es-ES-ElviraNeural	alma gemela
+es-ES-ElviraNeural	flaco
+es-ES-ElviraNeural	tampoco
+es-ES-ElviraNeural	jarabe
+es-ES-ElviraNeural	a la izquierda
+es-ES-ElviraNeural	celular
+es-ES-ElviraNeural	termómetro
+es-ES-ElviraNeural	sin embargo
+es-ES-ElviraNeural	a pesar de
+es-ES-ElviraNeural	superar
+es-ES-ElviraNeural	lograr
+es-ES-ElviraNeural	sospechar
+es-ES-ElviraNeural	actitud
+es-ES-ElviraNeural	con respecto a
+es-ES-ElviraNeural	exigir
+es-ES-ElviraNeural	disponible
+es-ES-ElviraNeural	fomentar
+es-ES-ElviraNeural	imprescindible
+es-ES-ElviraNeural	plantear
+es-ES-ElviraNeural	decisión
+es-ES-ElviraNeural	objetivo
+es-ES-ElviraNeural	ventaja
+es-ES-ElviraNeural	desventaja
+es-ES-ElviraNeural	consecuencia
+es-ES-ElviraNeural	propuesta
+es-ES-ElviraNeural	obstáculo
+es-ES-ElviraNeural	informe
+es-ES-ElviraNeural	solución
+es-ES-ElviraNeural	manada
+es-ES-ElviraNeural	pala
+es-ES-ElviraNeural	dificultad
+es-ES-ElviraNeural	doctorado
+es-ES-ElviraNeural	tractor
+es-ES-ElviraNeural	delegar
+es-ES-ElviraNeural	maleza
+es-ES-ElviraNeural	ateísmo
+es-ES-ElviraNeural	perno
+es-ES-ElviraNeural	sótano
+es-ES-ElviraNeural	sentencia
+es-ES-ElviraNeural	jurisprudencia
+es-ES-ElviraNeural	estado
+es-ES-ElviraNeural	debatir
+es-ES-ElviraNeural	atornillar
+es-ES-ElviraNeural	colaborar
+es-ES-ElviraNeural	compañía
+es-ES-ElviraNeural	interés
+es-ES-ElviraNeural	acusar
+es-ES-ElviraNeural	bautizar
+es-ES-ElviraNeural	plantar
+es-ES-ElviraNeural	misil
+es-ES-ElviraNeural	zona comercial
+es-ES-ElviraNeural	ingenioso
+es-ES-ElviraNeural	imaginar
+es-ES-ElviraNeural	guardería
+es-ES-ElviraNeural	ciudadela
+es-ES-ElviraNeural	mamífero
+es-ES-ElviraNeural	rendir
+es-ES-ElviraNeural	libertad
+es-ES-ElviraNeural	templo
+es-ES-ElviraNeural	hipoteca
+es-ES-ElviraNeural	sembrar
+es-ES-ElviraNeural	Edad Media
+es-ES-ElviraNeural	producir
+es-ES-ElviraNeural	invadir
+es-ES-ElviraNeural	negar
+es-ES-ElviraNeural	trofeo
+es-ES-ElviraNeural	rallador
+es-ES-ElviraNeural	pedagogía
+es-ES-ElviraNeural	despedir
+es-ES-ElviraNeural	ceremonia
+es-ES-ElviraNeural	desarrollo
+es-ES-ElviraNeural	cortar
+es-ES-ElviraNeural	diurno
+es-ES-ElviraNeural	oferta
+es-ES-ElviraNeural	imposible
+es-ES-ElviraNeural	puesto
+es-ES-ElviraNeural	inmigración
+es-ES-ElviraNeural	terreno
+es-ES-ElviraNeural	negociar
+es-ES-ElviraNeural	persuadir
+es-ES-ElviraNeural	evaluar
+es-ES-ElviraNeural	viudo
+es-ES-ElviraNeural	barniz
+es-ES-ElviraNeural	bullicio
+es-ES-ElviraNeural	reutilizar
+es-ES-ElviraNeural	separado
+es-ES-ElviraNeural	discapacidad
+es-ES-ElviraNeural	factura
+es-ES-ElviraNeural	alto el fuego
+es-ES-ElviraNeural	depredador
+es-ES-ElviraNeural	arrestar
+es-ES-ElviraNeural	desafío
+es-ES-ElviraNeural	crédito
+es-ES-ElviraNeural	problema
+es-ES-ElviraNeural	voluntariado
+es-ES-ElviraNeural	ganancia
+es-ES-ElviraNeural	nido
+es-ES-ElviraNeural	especialización
+es-ES-ElviraNeural	empresa
+es-ES-ElviraNeural	premio
+es-ES-ElviraNeural	aspecto
+es-ES-ElviraNeural	desempleado
+es-ES-ElviraNeural	creyente
+es-ES-ElviraNeural	tornillo
+es-ES-ElviraNeural	guerra civil
+es-ES-ElviraNeural	troncal
+es-ES-ElviraNeural	comisario
+es-ES-ElviraNeural	gruñón
+es-ES-ElviraNeural	deforestación
+es-ES-ElviraNeural	complicación
+es-ES-ElviraNeural	robot de cocina
+es-ES-ElviraNeural	entusiasta
+es-ES-ElviraNeural	meta
+es-ES-ElviraNeural	construir
+es-ES-ElviraNeural	habilidad
+es-ES-ElviraNeural	biotecnología
+es-ES-ElviraNeural	abonar
+es-ES-ElviraNeural	ciencias políticas
+es-ES-ElviraNeural	manifestación
+es-ES-ElviraNeural	ensamblar
+es-ES-ElviraNeural	atracar
+es-ES-ElviraNeural	mazo
+es-ES-ElviraNeural	optativo
+es-ES-ElviraNeural	arroyo
+es-ES-ElviraNeural	ascender
+es-ES-ElviraNeural	Renacimiento
+es-ES-ElviraNeural	sabana
+es-ES-ElviraNeural	acusado
+es-ES-ElviraNeural	deducir
+es-ES-ElviraNeural	castillo
+es-ES-ElviraNeural	moqueta
+es-ES-ElviraNeural	refugiado
+es-ES-ElviraNeural	dinastía
+es-ES-ElviraNeural	roedor
+es-ES-ElviraNeural	ciudadanía
+es-ES-ElviraNeural	inseguro
+es-ES-ElviraNeural	arma
+es-ES-ElviraNeural	humanidades
+es-ES-ElviraNeural	reciclar
+es-ES-ElviraNeural	demandante
+es-ES-ElviraNeural	fortaleza
+es-ES-ElviraNeural	taburete
+es-ES-ElviraNeural	gobierno
+es-ES-ElviraNeural	salario
+es-ES-ElviraNeural	escurridor
+es-ES-ElviraNeural	presentar
+es-ES-ElviraNeural	discriminación
+es-ES-ElviraNeural	acoso
+es-ES-ElviraNeural	conservar
+es-ES-ElviraNeural	energía eólica
+es-ES-ElviraNeural	fijar
+es-ES-ElviraNeural	puntual
+es-ES-ElviraNeural	tregua
+es-ES-ElviraNeural	sacacorchos
+es-ES-ElviraNeural	servicio público
+es-ES-ElviraNeural	comunión
+es-ES-ElviraNeural	pradera
+es-ES-ElviraNeural	hibernación
+es-ES-ElviraNeural	delincuencia
+es-ES-ElviraNeural	currículum
+es-ES-ElviraNeural	apropiado
+es-ES-ElviraNeural	molino
+es-ES-ElviraNeural	felpudo
+es-ES-ElviraNeural	defender
+es-ES-ElviraNeural	tumba
+es-ES-ElviraNeural	sociedad
+es-ES-ElviraNeural	estereotipo
+es-ES-ElviraNeural	etiqueta
+es-ES-ElviraNeural	desanimado
+es-ES-ElviraNeural	educado
+es-ES-ElviraNeural	plaga
+es-ES-ElviraNeural	hazaña
+es-ES-ElviraNeural	irrespetuoso
+es-ES-ElviraNeural	año lectivo
+es-ES-ElviraNeural	confiable
+es-ES-ElviraNeural	rastrillo
+es-ES-ElviraNeural	presentación
+es-ES-ElviraNeural	extinción
+es-ES-ElviraNeural	merodear
+es-ES-ElviraNeural	cambio climático
+es-ES-ElviraNeural	silo
+es-ES-ElviraNeural	combustible fósil
+es-ES-ElviraNeural	fabricar
+es-ES-ElviraNeural	ciudadano
+es-ES-ElviraNeural	formal
+es-ES-ElviraNeural	primate
+es-ES-ElviraNeural	motivado
+es-ES-ElviraNeural	hindú
+es-ES-ElviraNeural	cuidado
+es-ES-ElviraNeural	abrelatas
+es-ES-ElviraNeural	chalet
+es-ES-ElviraNeural	alcanzar
+es-ES-ElviraNeural	concluir
+es-ES-ElviraNeural	departamento
+es-ES-ElviraNeural	católico
+es-ES-ElviraNeural	camuflar
+es-ES-ElviraNeural	fe
+es-ES-ElviraNeural	condenar
+es-ES-ElviraNeural	perchero
+es-ES-ElviraNeural	taladrar
+es-ES-ElviraNeural	ecológico
+es-ES-ElviraNeural	lijar
+es-ES-ElviraNeural	inversión
+es-ES-ElviraNeural	fracaso
+es-ES-ElviraNeural	doctrina
+es-ES-ElviraNeural	votar
+es-ES-ElviraNeural	ayuntamiento
+es-ES-ElviraNeural	minoría
+es-ES-ElviraNeural	dudar
+es-ES-ElviraNeural	derecho
+es-ES-ElviraNeural	dictadura
+es-ES-ElviraNeural	monasterio
+es-ES-ElviraNeural	internado
+es-ES-ElviraNeural	luchar
+es-ES-ElviraNeural	error
+es-ES-ElviraNeural	ayuda humanitaria
+es-ES-ElviraNeural	artes plásticas
+es-ES-ElviraNeural	contabilidad
+es-ES-ElviraNeural	afueras
+es-ES-ElviraNeural	sociable
+es-ES-ElviraNeural	triunfar
+es-ES-ElviraNeural	pueblo
+es-ES-ElviraNeural	igualdad
+es-ES-ElviraNeural	época
+es-ES-ElviraNeural	frustración
+es-ES-ElviraNeural	psicología
+es-ES-ElviraNeural	comandante
+es-ES-ElviraNeural	efecto invernadero
+es-ES-ElviraNeural	beneficencia
+es-ES-ElviraNeural	soledad
+es-ES-ElviraNeural	maleducado
+es-ES-ElviraNeural	facultad
+es-ES-ElviraNeural	emigración
+es-ES-ElviraNeural	derrotado
+es-ES-ElviraNeural	clavo
+es-ES-ElviraNeural	urbano
+es-ES-ElviraNeural	presa
+es-ES-ElviraNeural	terco
+es-ES-ElviraNeural	militar
+es-ES-ElviraNeural	plazo
+es-ES-ElviraNeural	máster
+es-ES-ElviraNeural	ofensivo
+es-ES-ElviraNeural	inapropiado
+es-ES-ElviraNeural	musulmán
+es-ES-ElviraNeural	superpoblación
+es-ES-ElviraNeural	tabú
+es-ES-ElviraNeural	zona residencial
+es-ES-ElviraNeural	sierra
+es-ES-ElviraNeural	préstamo
+es-ES-ElviraNeural	exigente
+es-ES-ElviraNeural	amenazar
+es-ES-ElviraNeural	resumir
+es-ES-ElviraNeural	vida nocturna
+es-ES-ElviraNeural	ministro
+es-ES-ElviraNeural	sillón
+es-ES-ElviraNeural	exitoso
+es-ES-ElviraNeural	victoria
+es-ES-ElviraNeural	fertilizante
+es-ES-ElviraNeural	charca
+es-ES-ElviraNeural	pesticida
+es-ES-ElviraNeural	equivocar
+es-ES-ElviraNeural	inclinar
+es-ES-ElviraNeural	paz
+es-ES-ElviraNeural	energía nuclear
+es-ES-ElviraNeural	cueva
+es-ES-ElviraNeural	granja
+es-ES-ElviraNeural	ahorro
+es-ES-ElviraNeural	testigo
+es-ES-ElviraNeural	tocador
+es-ES-ElviraNeural	azada
+es-ES-ElviraNeural	pobreza
+es-ES-ElviraNeural	mellizo
+es-ES-ElviraNeural	Edad Moderna
+es-ES-ElviraNeural	frustrante
+es-ES-ElviraNeural	corrupción
+es-ES-ElviraNeural	ejército
+es-ES-ElviraNeural	lindo
+es-ES-ElviraNeural	bandada
+es-ES-ElviraNeural	zoología
+es-ES-ElviraNeural	príncipe
+es-ES-ElviraNeural	fiable
+es-ES-ElviraNeural	proteger
+es-ES-ElviraNeural	aparear
+es-ES-ElviraNeural	bomba
+es-ES-ElviraNeural	ladrón
+es-ES-ElviraNeural	flequillo
+es-ES-ElviraNeural	presupuesto
+es-ES-ElviraNeural	aldea
+es-ES-ElviraNeural	inocente
+es-ES-ElviraNeural	alcalde
+es-ES-ElviraNeural	fracasar
+es-ES-ElviraNeural	mesita de noche
+es-ES-ElviraNeural	rezar
+es-ES-ElviraNeural	fiscal
+es-ES-ElviraNeural	renunciar
+es-ES-ElviraNeural	madera
+es-ES-ElviraNeural	combate
+es-ES-ElviraNeural	migración
+es-ES-ElviraNeural	colonización
+es-ES-ElviraNeural	llave inglesa
+es-ES-ElviraNeural	antropología
+es-ES-ElviraNeural	justicia
+es-ES-ElviraNeural	chimenea
+es-ES-ElviraNeural	huelga
+es-ES-ElviraNeural	persiana
+es-ES-ElviraNeural	comunidad
+es-ES-ElviraNeural	convento
+es-ES-ElviraNeural	cuestionar
+es-ES-ElviraNeural	judaico
+es-ES-ElviraNeural	indeciso
+es-ES-ElviraNeural	ganadería
+es-ES-ElviraNeural	contratar
+es-ES-ElviraNeural	agricultura
+es-ES-ElviraNeural	juez
+es-ES-ElviraNeural	omnívoro
+es-ES-ElviraNeural	figura
+es-ES-ElviraNeural	población
+es-ES-ElviraNeural	promoción
+es-ES-ElviraNeural	apodo
+es-ES-ElviraNeural	trabajo infantil
+es-ES-ElviraNeural	sostenibilidad
+es-ES-ElviraNeural	destornillador
+es-ES-ElviraNeural	demanda
+es-ES-ElviraNeural	asesinar
+es-ES-ElviraNeural	plagio
+es-ES-ElviraNeural	catedrático
+es-ES-ElviraNeural	solicitud de empleo
+es-ES-ElviraNeural	nivel
+es-ES-ElviraNeural	estudio
+es-ES-ElviraNeural	transfobia
+es-ES-ElviraNeural	sexismo
+es-ES-ElviraNeural	evidencia
+es-ES-ElviraNeural	cristianismo
+es-ES-ElviraNeural	estado civil
+es-ES-ElviraNeural	inútil
+es-ES-ElviraNeural	taladradora
+es-ES-ElviraNeural	ayunar
+es-ES-ElviraNeural	geología
+es-ES-ElviraNeural	respetar
+es-ES-ElviraNeural	palacio
+es-ES-ElviraNeural	cortijo
+es-ES-ElviraNeural	salvación
+es-ES-ElviraNeural	situación laboral
+es-ES-ElviraNeural	energía renovable
+es-ES-ElviraNeural	cultivo
+es-ES-ElviraNeural	desempleo
+es-ES-ElviraNeural	embajada
+es-ES-ElviraNeural	robar
+es-ES-ElviraNeural	progreso
+es-ES-ElviraNeural	propósito
+es-ES-ElviraNeural	reptil
+es-ES-ElviraNeural	emocionado
+es-ES-ElviraNeural	público
+es-ES-ElviraNeural	dar la mano
+es-ES-ElviraNeural	confesar
+es-ES-ElviraNeural	dúplex
+es-ES-ElviraNeural	tetera
+es-ES-ElviraNeural	discutir
+es-ES-ElviraNeural	tolerante
+es-ES-ElviraNeural	extranjero
+es-ES-ElviraNeural	violencia doméstica
+es-ES-ElviraNeural	tutor
+es-ES-ElviraNeural	cacerola
+es-ES-ElviraNeural	mejorar
+es-ES-ElviraNeural	llanura
+es-ES-ElviraNeural	bendecir
+es-ES-ElviraNeural	reto
+es-ES-ElviraNeural	cordillera
+es-ES-ElviraNeural	biodiversidad
+es-ES-ElviraNeural	establo
+es-ES-ElviraNeural	licenciatura
+es-ES-ElviraNeural	ganado
+es-ES-ElviraNeural	lingüística
+es-ES-ElviraNeural	cortesía
+es-ES-ElviraNeural	colador
+es-ES-ElviraNeural	constitución
+es-ES-ElviraNeural	agresor
+es-ES-ElviraNeural	conseguir
+es-ES-ElviraNeural	racismo
+es-ES-ElviraNeural	carterista
+es-ES-ElviraNeural	soldado
+es-ES-ElviraNeural	catedral
+es-ES-ElviraNeural	panel solar
+es-ES-ElviraNeural	rascacielos
+es-ES-ElviraNeural	ilusionado
+es-ES-ElviraNeural	labrar
+es-ES-ElviraNeural	avanzar
+es-ES-ElviraNeural	entrevistar
+es-ES-ElviraNeural	sendero
+es-ES-ElviraNeural	botánica
+es-ES-ElviraNeural	agenda
+es-ES-ElviraNeural	nostálgico
+es-ES-ElviraNeural	guerra mundial
+es-ES-ElviraNeural	obligatorio
+es-ES-ElviraNeural	energía limpia
+es-ES-ElviraNeural	astronomía
+es-ES-ElviraNeural	cosechar
+es-ES-ElviraNeural	batalla
+es-ES-ElviraNeural	elección
+es-ES-ElviraNeural	protestante
+es-ES-ElviraNeural	emperador
+es-ES-ElviraNeural	ingeniería
+es-ES-ElviraNeural	activista
+es-ES-ElviraNeural	tuerca
+es-ES-ElviraNeural	rito
+es-ES-ElviraNeural	conquistador
+es-ES-ElviraNeural	razonar
+es-ES-ElviraNeural	orden
+es-ES-ElviraNeural	nocturno
+es-ES-ElviraNeural	semestre
+es-ES-ElviraNeural	multar
+es-ES-ElviraNeural	cárcel
+es-ES-ElviraNeural	ordeñar
+es-ES-ElviraNeural	cercanías
+es-ES-ElviraNeural	contrato
+es-ES-ElviraNeural	martillo
+es-ES-ElviraNeural	importar
+es-ES-ElviraNeural	distribuir
+es-ES-ElviraNeural	secuestrar
+es-ES-ElviraNeural	democracia
+es-ES-ElviraNeural	comportar
+es-ES-ElviraNeural	respetuoso
+es-ES-ElviraNeural	contradecir
+es-ES-ElviraNeural	medicina
+es-ES-ElviraNeural	privado
+es-ES-ElviraNeural	islam
+es-ES-ElviraNeural	masada
+es-ES-ElviraNeural	juicio
+es-ES-ElviraNeural	prado
+es-ES-ElviraNeural	abierto
+es-ES-ElviraNeural	agradecido
+es-ES-ElviraNeural	enemigo
+es-ES-ElviraNeural	clavar
+es-ES-ElviraNeural	exportar
+es-ES-ElviraNeural	reducir
+es-ES-ElviraNeural	territorio
+es-ES-ElviraNeural	estiércol
+es-ES-ElviraNeural	anidar
+es-ES-ElviraNeural	especie en peligro en
+es-ES-ElviraNeural	oportunidad
+es-ES-ElviraNeural	suponer
+es-ES-ElviraNeural	vitrina
+es-ES-ElviraNeural	petición
+es-ES-ElviraNeural	parlamento
+es-ES-ElviraNeural	prehistoria
+es-ES-ElviraNeural	ambicioso
+es-ES-ElviraNeural	granero
+es-ES-ElviraNeural	pérdida
+es-ES-ElviraNeural	herbívoro
+es-ES-ElviraNeural	milagro
+es-ES-ElviraNeural	afirmar
+es-ES-ElviraNeural	dirigir
+es-ES-ElviraNeural	esfuerzo
+es-ES-ElviraNeural	odontología
+es-ES-ElviraNeural	economía
+es-ES-ElviraNeural	gasto
+es-ES-ElviraNeural	emperatriz
+es-ES-ElviraNeural	ajetreado
+es-ES-ElviraNeural	nota
+es-ES-ElviraNeural	impuesto
+es-ES-ElviraNeural	tendedero
+es-ES-ElviraNeural	genética
+es-ES-ElviraNeural	general
+es-ES-ElviraNeural	alicate
+es-ES-ElviraNeural	herejía
+es-ES-ElviraNeural	princesa
+es-ES-ElviraNeural	viuda
+es-ES-ElviraNeural	pecado
+es-ES-ElviraNeural	vegetación
+es-ES-ElviraNeural	presidente
+es-ES-ElviraNeural	arado
+es-ES-ElviraNeural	poblado
+es-ES-ElviraNeural	revés
+es-ES-ElviraNeural	espiar
+es-ES-ElviraNeural	ciencias sociales
+es-ES-ElviraNeural	detención
+es-ES-ElviraNeural	atacar
+es-ES-ElviraNeural	aglomerado
+es-ES-ElviraNeural	energía solar
+es-ES-ElviraNeural	estiloso
+es-ES-ElviraNeural	carnívoro
+es-ES-ElviraNeural	homofobia
+es-ES-ElviraNeural	huerto
+es-ES-ElviraNeural	desarrollado
+es-ES-ElviraNeural	argumentar
+es-ES-ElviraNeural	arreglado
+es-ES-ElviraNeural	crisis
+es-ES-ElviraNeural	desaliñado
+es-ES-ElviraNeural	retoño
+es-ES-ElviraNeural	resolver
+es-ES-ElviraNeural	estadística
+es-ES-ElviraNeural	veterinaria
+es-ES-ElviraNeural	calentamiento global
+es-ES-ElviraNeural	convencer
+es-ES-ElviraNeural	testimonio
+es-ES-ElviraNeural	contemporáneo
+es-ES-ElviraNeural	tabla de cortar
+es-ES-ElviraNeural	rural
+es-ES-ElviraNeural	finca
+es-ES-ElviraNeural	regar
+es-ES-ElviraNeural	invasión
+es-ES-ElviraNeural	peinado
+es-ES-ElviraNeural	muestra
+es-ES-ElviraNeural	agredir
+es-ES-ElviraNeural	mansión
+es-ES-ElviraNeural	variable
+es-ES-ElviraNeural	datos
+es-ES-ElviraNeural	telescopio
+es-ES-ElviraNeural	probeta
+es-ES-ElviraNeural	lupa
+es-ES-ElviraNeural	balanza
+es-ES-ElviraNeural	válido
+es-ES-ElviraNeural	exactitud
+es-ES-ElviraNeural	refutar
+es-ES-ElviraNeural	demostrar
+es-ES-ElviraNeural	descubrir
+es-ES-ElviraNeural	medir
+es-ES-ElviraNeural	comprobar
+es-ES-ElviraNeural	confirmar
+es-ES-ElviraNeural	predecir
+es-ES-ElviraNeural	reportero
+es-ES-ElviraNeural	corresponsal
+es-ES-ElviraNeural	editor
+es-ES-ElviraNeural	presentador
+es-ES-ElviraNeural	locutor
+es-ES-ElviraNeural	redactor
+es-ES-ElviraNeural	prensa
+es-ES-ElviraNeural	titular
+es-ES-ElviraNeural	publicidad
+es-ES-ElviraNeural	noticia
+es-ES-ElviraNeural	crónica
+es-ES-ElviraNeural	portada
+es-ES-ElviraNeural	columna
+es-ES-ElviraNeural	imparcialidad
+es-ES-ElviraNeural	noticias de última hora
+es-ES-ElviraNeural	libertad de prensa
+es-ES-ElviraNeural	censura
+es-ES-ElviraNeural	veracidad
+es-ES-ElviraNeural	desinformación
+es-ES-ElviraNeural	anunciar
+es-ES-ElviraNeural	escándalo
+es-ES-ElviraNeural	transmitir
+es-ES-ElviraNeural	viralizar
+es-ES-ElviraNeural	transporte público
+es-ES-ElviraNeural	reportar
+es-ES-ElviraNeural	tranvía
+es-ES-ElviraNeural	furgoneta
+es-ES-ElviraNeural	ferry
+es-ES-ElviraNeural	andén
+es-ES-ElviraNeural	caravana
+es-ES-ElviraNeural	carretera
+es-ES-ElviraNeural	vía
+es-ES-ElviraNeural	autopista
+es-ES-ElviraNeural	embarcadero
+es-ES-ElviraNeural	gasolinera
+es-ES-ElviraNeural	rotonda
+es-ES-ElviraNeural	peaje
+es-ES-ElviraNeural	autovía
+es-ES-ElviraNeural	atasco
+es-ES-ElviraNeural	retraso
+es-ES-ElviraNeural	aterrizar
+es-ES-ElviraNeural	despegar
+es-ES-ElviraNeural	piloto
+es-ES-ElviraNeural	maquinista
+es-ES-ElviraNeural	azafato
+es-ES-ElviraNeural	capitán
+es-ES-ElviraNeural	taxista
+es-ES-ElviraNeural	peatón
+es-ES-ElviraNeural	acelerador
+es-ES-ElviraNeural	freno
+es-ES-ElviraNeural	pasajero
+es-ES-ElviraNeural	embrague
+es-ES-ElviraNeural	faro
+es-ES-ElviraNeural	matrícula
+es-ES-ElviraNeural	volante
+es-ES-ElviraNeural	intermitente
+es-ES-ElviraNeural	neumático
+es-ES-ElviraNeural	parabrisas
+es-ES-ElviraNeural	asiento
+es-ES-ElviraNeural	maletero
+es-ES-ElviraNeural	claxon
+es-ES-ElviraNeural	cinturón de seguridad
+es-ES-ElviraNeural	rueda
+es-ES-ElviraNeural	gasolina
+es-ES-ElviraNeural	palanca de cambios
+es-ES-ElviraNeural	parachoques
+es-ES-ElviraNeural	licencia de conducir
+es-ES-ElviraNeural	paso de peatones
+es-ES-ElviraNeural	señal de stop
+es-ES-ElviraNeural	derecho de paso
+es-ES-ElviraNeural	frenar
+es-ES-ElviraNeural	acelerar
+es-ES-ElviraNeural	aparcar
+es-ES-ElviraNeural	girar
+es-ES-ElviraNeural	adelantar
+es-ES-ElviraNeural	retroceder
+es-ES-ElviraNeural	cámara web
+es-ES-ElviraNeural	señalizar
+es-ES-ElviraNeural	disco duro
+es-ES-ElviraNeural	pendrive
+es-ES-ElviraNeural	cable
+es-ES-ElviraNeural	router
+es-ES-ElviraNeural	cargador
+es-ES-ElviraNeural	teclear
+es-ES-ElviraNeural	encender
+es-ES-ElviraNeural	clicar
+es-ES-ElviraNeural	apagar
+es-ES-ElviraNeural	reiniciar
+es-ES-ElviraNeural	navegador
+es-ES-ElviraNeural	nube
+es-ES-ElviraNeural	archivo
+es-ES-ElviraNeural	virus
+es-ES-ElviraNeural	hoja de cálculo
+es-ES-ElviraNeural	versión
+es-ES-ElviraNeural	sistema operativo
+es-ES-ElviraNeural	nombre de usuario
+es-ES-ElviraNeural	videollamada
+es-ES-ElviraNeural	bloquear
+es-ES-ElviraNeural	señal
+es-ES-ElviraNeural	etiquetar
+es-ES-ElviraNeural	perfil
+es-ES-ElviraNeural	administrador
+es-ES-ElviraNeural	feed
+es-ES-ElviraNeural	seguidor
+es-ES-ElviraNeural	mensaje directo
+es-ES-ElviraNeural	suscriptor
+es-ES-ElviraNeural	bloguero
+es-ES-ElviraNeural	iniciar sesión
+es-ES-ElviraNeural	cerrar sesión
+es-ES-ElviraNeural	influenciador
+es-ES-ElviraNeural	ciberacoso
+es-ES-ElviraNeural	meme
+es-ES-ElviraNeural	emoji
+es-ES-ElviraNeural	ser tendencia
+es-ES-ElviraNeural	palma
+es-ES-ElviraNeural	dedo medio
+es-ES-ElviraNeural	dedo índice
+es-ES-ElviraNeural	pulgar
+es-ES-ElviraNeural	dedo meñique
+es-ES-ElviraNeural	esqueleto
+es-ES-ElviraNeural	dedo anular
+es-ES-ElviraNeural	mandíbula
+es-ES-ElviraNeural	cintura
+es-ES-ElviraNeural	vejiga
+es-ES-ElviraNeural	cadera
+es-ES-ElviraNeural	sistema nervioso
+es-ES-ElviraNeural	sistema respiratorio
+es-ES-ElviraNeural	arteria
+es-ES-ElviraNeural	vena
+es-ES-ElviraNeural	respirar
+es-ES-ElviraNeural	masticar
+es-ES-ElviraNeural	tragar
+es-ES-ElviraNeural	digerir
+es-ES-ElviraNeural	bostezar
+es-ES-ElviraNeural	sudar
+es-ES-ElviraNeural	estirar
+es-ES-ElviraNeural	latir
+es-ES-ElviraNeural	vértigo
+es-ES-ElviraNeural	inflamación
+es-ES-ElviraNeural	esguince
+es-ES-ElviraNeural	torcedura
+es-ES-ElviraNeural	quemadura
+es-ES-ElviraNeural	erupción
+es-ES-ElviraNeural	presión arterial
+es-ES-ElviraNeural	anemia
+es-ES-ElviraNeural	hipertensión
+es-ES-ElviraNeural	ginecólogo
+es-ES-ElviraNeural	dermatólogo
+es-ES-ElviraNeural	cardiólogo
+es-ES-ElviraNeural	oncólogo
+es-ES-ElviraNeural	neurólogo
+es-ES-ElviraNeural	oftalmólogo
+es-ES-ElviraNeural	análisis de sangre
+es-ES-ElviraNeural	punto
+es-ES-ElviraNeural	anestesia
+es-ES-ElviraNeural	hinchado
+es-ES-ElviraNeural	marear
+es-ES-ElviraNeural	desmayar
+es-ES-ElviraNeural	recuperar
+es-ES-ElviraNeural	vacunar
+es-ES-ElviraNeural	estornudar
+es-ES-ElviraNeural	jersey
+es-ES-ElviraNeural	chaleco
+es-ES-ElviraNeural	gabardina
+es-ES-ElviraNeural	rebeca
+es-ES-ElviraNeural	braga
+es-ES-ElviraNeural	cazadora
+es-ES-ElviraNeural	tacones
+es-ES-ElviraNeural	lino
+es-ES-ElviraNeural	poliéster
+es-ES-ElviraNeural	encaje
+es-ES-ElviraNeural	pana
+es-ES-ElviraNeural	franela
+es-ES-ElviraNeural	holgado
+es-ES-ElviraNeural	ajustado
+es-ES-ElviraNeural	quedar
+es-ES-ElviraNeural	arreglar
+es-ES-ElviraNeural	crema
+es-ES-ElviraNeural	aseo
+es-ES-ElviraNeural	piel seca
+es-ES-ElviraNeural	piel grasa
+es-ES-ElviraNeural	grano
+es-ES-ElviraNeural	acné
+es-ES-ElviraNeural	protector solar
+es-ES-ElviraNeural	cortauñas
+es-ES-ElviraNeural	piel mixta
+es-ES-ElviraNeural	desodorante
+es-ES-ElviraNeural	hilo dental
+es-ES-ElviraNeural	caries
+es-ES-ElviraNeural	colutorio
+es-ES-ElviraNeural	flemón
+es-ES-ElviraNeural	palillo
+es-ES-ElviraNeural	empaste
+es-ES-ElviraNeural	placa
+es-ES-ElviraNeural	sarro
+es-ES-ElviraNeural	encía
+es-ES-ElviraNeural	salón de belleza
+es-ES-ElviraNeural	peluquería
+es-ES-ElviraNeural	manicura
+es-ES-ElviraNeural	depilar
+es-ES-ElviraNeural	pedicura
+es-ES-ElviraNeural	exfoliación
+es-ES-ElviraNeural	masaje
+es-ES-ElviraNeural	aromaterapia
+es-ES-ElviraNeural	teñir
+es-ES-ElviraNeural	corte de pelo
+es-ES-ElviraNeural	decoloración
+es-ES-ElviraNeural	laca
+es-ES-ElviraNeural	limpieza facial
+es-ES-ElviraNeural	barbería
+es-ES-ElviraNeural	navaja
+es-ES-ElviraNeural	tupé
+es-ES-ElviraNeural	pinzas
+es-ES-ElviraNeural	lima
+es-ES-ElviraNeural	maquinilla de afeitar
+es-ES-ElviraNeural	patilla
+es-ES-ElviraNeural	base
+es-ES-ElviraNeural	maquillaje
+es-ES-ElviraNeural	recortar
+es-ES-ElviraNeural	rímel
+es-ES-ElviraNeural	hidratar
+es-ES-ElviraNeural	delineador
+es-ES-ElviraNeural	rizador de pestañas
+es-ES-ElviraNeural	iluminador
+es-ES-ElviraNeural	bronceador
+es-ES-ElviraNeural	rubor
+es-ES-ElviraNeural	brillo
+es-ES-ElviraNeural	sombra de ojos
+es-ES-ElviraNeural	pintalabios
+es-ES-ElviraNeural	corrector
+es-ES-ElviraNeural	brocha
+es-ES-ElviraNeural	desmaquillar
+es-ES-ElviraNeural	loción
+es-ES-ElviraNeural	tónico facial
+es-ES-ElviraNeural	esmalte de uñas
+es-ES-ElviraNeural	lácteo
+es-ES-ElviraNeural	legumbre
+es-ES-ElviraNeural	comida rápida
+es-ES-ElviraNeural	caloría
+es-ES-ElviraNeural	comida casera
+es-ES-ElviraNeural	proteína
+es-ES-ElviraNeural	grasa
+es-ES-ElviraNeural	carbohidrato
+es-ES-ElviraNeural	vitamina
+es-ES-ElviraNeural	mineral
+es-ES-ElviraNeural	vegetariano
+es-ES-ElviraNeural	vegano
+es-ES-ElviraNeural	fibra
+es-ES-ElviraNeural	colesterol
+es-ES-ElviraNeural	picante
+es-ES-ElviraNeural	insípido
+es-ES-ElviraNeural	amargo
+es-ES-ElviraNeural	transgénico
+es-ES-ElviraNeural	tierno
+es-ES-ElviraNeural	agrio
+es-ES-ElviraNeural	grasiento
+es-ES-ElviraNeural	salado
+es-ES-ElviraNeural	saludable
+es-ES-ElviraNeural	nutritivo
+es-ES-ElviraNeural	congelar
+es-ES-ElviraNeural	caducar
+es-ES-ElviraNeural	ternera
+es-ES-ElviraNeural	pavo
+es-ES-ElviraNeural	carne de res
+es-ES-ElviraNeural	descongelar
+es-ES-ElviraNeural	faisán
+es-ES-ElviraNeural	perdiz
+es-ES-ElviraNeural	cordero
+es-ES-ElviraNeural	bistec
+es-ES-ElviraNeural	salchicha
+es-ES-ElviraNeural	embutido
+es-ES-ElviraNeural	chuleta
+es-ES-ElviraNeural	codorniz
+es-ES-ElviraNeural	lomo
+es-ES-ElviraNeural	churrasco
+es-ES-ElviraNeural	costilla
+es-ES-ElviraNeural	morcilla
+es-ES-ElviraNeural	cecina
+es-ES-ElviraNeural	salami
+es-ES-ElviraNeural	butifarra
+es-ES-ElviraNeural	salchichón
+es-ES-ElviraNeural	pechuga
+es-ES-ElviraNeural	tocino
+es-ES-ElviraNeural	alitas de pollo
+es-ES-ElviraNeural	exposición
+es-ES-ElviraNeural	pincel
+es-ES-ElviraNeural	perspectiva
+es-ES-ElviraNeural	lienzo
+es-ES-ElviraNeural	paleta
+es-ES-ElviraNeural	bodegón
+es-ES-ElviraNeural	instalación
+es-ES-ElviraNeural	obra maestra
+es-ES-ElviraNeural	grabado
+es-ES-ElviraNeural	escenografía
+es-ES-ElviraNeural	vestuario
+es-ES-ElviraNeural	largometraje
+es-ES-ElviraNeural	cortometraje
+es-ES-ElviraNeural	doblado
+es-ES-ElviraNeural	protagonista
+es-ES-ElviraNeural	banda sonora
+es-ES-ElviraNeural	subtítulo
+es-ES-ElviraNeural	antagonista
+es-ES-ElviraNeural	blues
+es-ES-ElviraNeural	reguetón
+es-ES-ElviraNeural	música electrónica
+es-ES-ElviraNeural	merengue
+es-ES-ElviraNeural	ritmo
+es-ES-ElviraNeural	armonía
+es-ES-ElviraNeural	heavy metal
+es-ES-ElviraNeural	compás
+es-ES-ElviraNeural	tempo
+es-ES-ElviraNeural	tono
+es-ES-ElviraNeural	agudo
+es-ES-ElviraNeural	grave
+es-ES-ElviraNeural	acordeón
+es-ES-ElviraNeural	volumen
+es-ES-ElviraNeural	micrófono
+es-ES-ElviraNeural	maraca
+es-ES-ElviraNeural	banda
+es-ES-ElviraNeural	amplificador
+es-ES-ElviraNeural	coro
+es-ES-ElviraNeural	compositor
+es-ES-ElviraNeural	componer
+es-ES-ElviraNeural	solista
+es-ES-ElviraNeural	grabar
+es-ES-ElviraNeural	ensayar
+es-ES-ElviraNeural	rasguear
+es-ES-ElviraNeural	álbum
+es-ES-ElviraNeural	ejecutar
+es-ES-ElviraNeural	metáfora
+es-ES-ElviraNeural	lista de reproducción
+es-ES-ElviraNeural	lírico
+es-ES-ElviraNeural	clímax
+es-ES-ElviraNeural	narrativo
+es-ES-ElviraNeural	desenlace
+es-ES-ElviraNeural	best seller
+es-ES-ElviraNeural	relato
+es-ES-ElviraNeural	memorias
+es-ES-ElviraNeural	narrador
+es-ES-ElviraNeural	giro argumental
+es-ES-ElviraNeural	prosa
+es-ES-ElviraNeural	epílogo
+es-ES-ElviraNeural	verso
+es-ES-ElviraNeural	prólogo
+es-ES-ElviraNeural	dramaturgo
+es-ES-ElviraNeural	autor
+es-ES-ElviraNeural	rimar
+es-ES-ElviraNeural	novelista
+es-ES-ElviraNeural	crítico
+es-ES-ElviraNeural	graduación
+es-ES-ElviraNeural	editar
+es-ES-ElviraNeural	despedida de soltero
+es-ES-ElviraNeural	banquete
+es-ES-ElviraNeural	anfitrión
+es-ES-ElviraNeural	vela
+es-ES-ElviraNeural	fuegos artificiales
+es-ES-ElviraNeural	serpentina
+es-ES-ElviraNeural	decoración
+es-ES-ElviraNeural	pista de baile
+es-ES-ElviraNeural	brindis
+es-ES-ElviraNeural	DJ
+es-ES-ElviraNeural	celebrar
+es-ES-ElviraNeural	disfraz
+es-ES-ElviraNeural	festejar
+es-ES-ElviraNeural	organizar
+es-ES-ElviraNeural	regalar
+es-ES-ElviraNeural	felicitar
+es-ES-ElviraNeural	reunir
+es-ES-ElviraNeural	envolver
+es-ES-ElviraNeural	cometa
+es-ES-ElviraNeural	tobogán
+es-ES-ElviraNeural	columpio
+es-ES-ElviraNeural	cuerda de saltar
+es-ES-ElviraNeural	rayuela
+es-ES-ElviraNeural	escondite
+es-ES-ElviraNeural	cochecito
+es-ES-ElviraNeural	patinete
+es-ES-ElviraNeural	plastilina
+es-ES-ElviraNeural	bloque de construcción
+es-ES-ElviraNeural	rompecabezas
+es-ES-ElviraNeural	damas
+es-ES-ElviraNeural	tablero
+es-ES-ElviraNeural	baraja
+es-ES-ElviraNeural	dados
+es-ES-ElviraNeural	ficha
+es-ES-ElviraNeural	repartir
+es-ES-ElviraNeural	barajar
+es-ES-ElviraNeural	apostar
+es-ES-ElviraNeural	hacer trampa
+es-ES-ElviraNeural	jugador
+es-ES-ElviraNeural	patineta
+es-ES-ElviraNeural	campeón
+es-ES-ElviraNeural	entrenador
+es-ES-ElviraNeural	árbitro
+es-ES-ElviraNeural	delantero
+es-ES-ElviraNeural	falta
+es-ES-ElviraNeural	centrocampista
+es-ES-ElviraNeural	fuera de juego
+es-ES-ElviraNeural	portería
+es-ES-ElviraNeural	tiro libre
+es-ES-ElviraNeural	penalti
+es-ES-ElviraNeural	prórroga
+es-ES-ElviraNeural	aficionado
+es-ES-ElviraNeural	espectador
+es-ES-ElviraNeural	medalla
+es-ES-ElviraNeural	récord
+es-ES-ElviraNeural	taclear
+es-ES-ElviraNeural	pasar
+es-ES-ElviraNeural	lanzar
+es-ES-ElviraNeural	onza
+es-ES-ElviraNeural	chutar
+es-ES-ElviraNeural	driblar
+es-ES-ElviraNeural	galón
+es-ES-ElviraNeural	pulgada
+es-ES-ElviraNeural	ninguno
+es-ES-ElviraNeural	yarda
+es-ES-ElviraNeural	nada
+es-ES-ElviraNeural	cualquier
+es-ES-ElviraNeural	cada
+es-ES-ElviraNeural	algunos
+es-ES-ElviraNeural	otro
+es-ES-ElviraNeural	par
+es-ES-ElviraNeural	totalidad
+es-ES-ElviraNeural	determinados
+es-ES-ElviraNeural	loncha
+es-ES-ElviraNeural	rodaja
+es-ES-ElviraNeural	apenas
+es-ES-ElviraNeural	aproximadamente
+es-ES-ElviraNeural	abundante
+es-ES-ElviraNeural	escaso
+es-ES-ElviraNeural	numeroso
+es-ES-ElviraNeural	incontable
+es-ES-ElviraNeural	aumentar
+es-ES-ElviraNeural	incrementar
+es-ES-ElviraNeural	disminuir
+es-ES-ElviraNeural	conllevar
+es-ES-ElviraNeural	suscitar
+es-ES-ElviraNeural	matizar
+es-ES-ElviraNeural	ámbito
+es-ES-ElviraNeural	abordar
+es-ES-ElviraNeural	controvertido
+es-ES-ElviraNeural	desencadenar
+es-ES-ElviraNeural	prescindir
+es-ES-ElviraNeural	vislumbrar
+es-ES-ElviraNeural	atenuar
+es-ES-ElviraNeural	enfoque
+es-ES-ElviraNeural	propiciar
+es-ES-ElviraNeural	denotar
+es-ES-ElviraNeural	trasfondo
+es-ES-ElviraNeural	incertidumbre
+es-ES-ElviraNeural	repercusión
+es-ES-ElviraNeural	sesgo
+es-ES-ElviraNeural	matiz
+es-ES-ElviraNeural	premisa
+es-ES-ElviraNeural	rigor
+es-ES-ElviraNeural	obeso
+es-ES-ElviraNeural	caucásico
+es-ES-ElviraNeural	regordete
+es-ES-ElviraNeural	atlético
+es-ES-ElviraNeural	chicano
+es-ES-ElviraNeural	afroamericano
+es-ES-ElviraNeural	latinoamericano
+es-ES-ElviraNeural	asustadizo
+es-ES-ElviraNeural	amoroso
+es-ES-ElviraNeural	divertido
+es-ES-ElviraNeural	callado
+es-ES-ElviraNeural	amistoso
+es-ES-ElviraNeural	leal
+es-ES-ElviraNeural	ordenado
+es-ES-ElviraNeural	desordenado
+es-ES-ElviraNeural	atrevido
+es-ES-ElviraNeural	tosco
+es-ES-ElviraNeural	precavido
+es-ES-ElviraNeural	cortés
+es-ES-ElviraNeural	sensiblero
+es-ES-ElviraNeural	cínico
+es-ES-ElviraNeural	cálido
+es-ES-ElviraNeural	soberbio
+es-ES-ElviraNeural	bullicioso
+es-ES-ElviraNeural	creído
+es-ES-ElviraNeural	hippy
+es-ES-ElviraNeural	iniciativa
+es-ES-ElviraNeural	proactivo
+es-ES-ElviraNeural	punki
+es-ES-ElviraNeural	resolutivo
+es-ES-ElviraNeural	flexible
+es-ES-ElviraNeural	astuto
+es-ES-ElviraNeural	analítico
+es-ES-ElviraNeural	meticuloso
+es-ES-ElviraNeural	pragmático
+es-ES-ElviraNeural	perspicaz
+es-ES-ElviraNeural	perseverante
+es-ES-ElviraNeural	hábil
+es-ES-ElviraNeural	versátil
+es-ES-ElviraNeural	resiliente
+es-ES-ElviraNeural	resuelto
+es-ES-ElviraNeural	persuasivo
+es-ES-ElviraNeural	comunicativo
+es-ES-ElviraNeural	elocuente
+es-ES-ElviraNeural	cualificado
+es-ES-ElviraNeural	emprendedor
+es-ES-ElviraNeural	progresista
+es-ES-ElviraNeural	adaptabilidad
+es-ES-ElviraNeural	inteligencia emocional
+es-ES-ElviraNeural	multifunción
+es-ES-ElviraNeural	don de gentes
+es-ES-ElviraNeural	dominio
+es-ES-ElviraNeural	competencia
+es-ES-ElviraNeural	indignado
+es-ES-ElviraNeural	paralizado
+es-ES-ElviraNeural	exasperado
+es-ES-ElviraNeural	despectivo
+es-ES-ElviraNeural	conmocionado
+es-ES-ElviraNeural	intranquilo
+es-ES-ElviraNeural	regocijado
+es-ES-ElviraNeural	horrorizado
+es-ES-ElviraNeural	temeroso
+es-ES-ElviraNeural	impactado
+es-ES-ElviraNeural	tenso
+es-ES-ElviraNeural	agotado
+es-ES-ElviraNeural	avergonzado
+es-ES-ElviraNeural	agobiado
+es-ES-ElviraNeural	perturbador
+es-ES-ElviraNeural	harto
+es-ES-ElviraNeural	asqueado
+es-ES-ElviraNeural	pena
+es-ES-ElviraNeural	asco
+es-ES-ElviraNeural	desprecio
+es-ES-ElviraNeural	estupor
+es-ES-ElviraNeural	ira
+es-ES-ElviraNeural	ansiedad
+es-ES-ElviraNeural	asombro
+es-ES-ElviraNeural	exaltación
+es-ES-ElviraNeural	noviazgo
+es-ES-ElviraNeural	matrimonio civil
+es-ES-ElviraNeural	matrimonio religioso
+es-ES-ElviraNeural	casamiento
+es-ES-ElviraNeural	amor platónico
+es-ES-ElviraNeural	atracción
+es-ES-ElviraNeural	relación a distancia
+es-ES-ElviraNeural	afecto
+es-ES-ElviraNeural	cariño
+es-ES-ElviraNeural	pasión
+es-ES-ElviraNeural	ternura
+es-ES-ElviraNeural	deseo
+es-ES-ElviraNeural	apego
+es-ES-ElviraNeural	flechazo
+es-ES-ElviraNeural	fidelidad
+es-ES-ElviraNeural	intimidad
+es-ES-ElviraNeural	apasionado
+es-ES-ElviraNeural	conquistar
+es-ES-ElviraNeural	cohabitar
+es-ES-ElviraNeural	cortejar
+es-ES-ElviraNeural	seducir
+es-ES-ElviraNeural	ruptura
+es-ES-ElviraNeural	infiel
+es-ES-ElviraNeural	reconciliación
+es-ES-ElviraNeural	separación
+es-ES-ElviraNeural	desamor
+es-ES-ElviraNeural	desengaño amoroso
+es-ES-ElviraNeural	traición
+es-ES-ElviraNeural	ex marido
+es-ES-ElviraNeural	infidelidad
+es-ES-ElviraNeural	ex mujer
+es-ES-ElviraNeural	desconfianza
+es-ES-ElviraNeural	engañar
+es-ES-ElviraNeural	romper con alguien
+es-ES-ElviraNeural	distanciar
+es-ES-ElviraNeural	echar de menos
+es-ES-ElviraNeural	alejar
+es-ES-ElviraNeural	elástico
+es-ES-ElviraNeural	chic
+es-ES-ElviraNeural	acampanado
+es-ES-ElviraNeural	plisado
+es-ES-ElviraNeural	en boga
+es-ES-ElviraNeural	estampado
+es-ES-ElviraNeural	de cuadros
+es-ES-ElviraNeural	a la medida
+es-ES-ElviraNeural	floral
+es-ES-ElviraNeural	en onda
+es-ES-ElviraNeural	entallado
+es-ES-ElviraNeural	sin mangas
+es-ES-ElviraNeural	chillar
+es-ES-ElviraNeural	casar
+es-ES-ElviraNeural	albornoz
+es-ES-ElviraNeural	lencería
+es-ES-ElviraNeural	pijama mono
+es-ES-ElviraNeural	delantal
+es-ES-ElviraNeural	poncho
+es-ES-ElviraNeural	bolsillo
+es-ES-ElviraNeural	sobretodo
+es-ES-ElviraNeural	botón
+es-ES-ElviraNeural	lazo
+es-ES-ElviraNeural	liderazgo
+es-ES-ElviraNeural	entidad
+es-ES-ElviraNeural	consejo
+es-ES-ElviraNeural	cargo
+es-ES-ElviraNeural	encargado
+es-ES-ElviraNeural	dueño
+es-ES-ElviraNeural	bancarrota
+es-ES-ElviraNeural	comercio
+es-ES-ElviraNeural	lema
+es-ES-ElviraNeural	experiencia
+es-ES-ElviraNeural	cobrar
+es-ES-ElviraNeural	aprendiz
+es-ES-ElviraNeural	experto
+es-ES-ElviraNeural	carrera
+es-ES-ElviraNeural	baja
+es-ES-ElviraNeural	oficio
+es-ES-ElviraNeural	almacén
+es-ES-ElviraNeural	entrega
+es-ES-ElviraNeural	logística
+es-ES-ElviraNeural	valla
+es-ES-ElviraNeural	jardín trasero
+es-ES-ElviraNeural	cabaña
+es-ES-ElviraNeural	césped
+es-ES-ElviraNeural	recibidor
+es-ES-ElviraNeural	porche
+es-ES-ElviraNeural	cuarto de los niños
+es-ES-ElviraNeural	despensa
+es-ES-ElviraNeural	aire acondicionado
+es-ES-ElviraNeural	litera
+es-ES-ElviraNeural	calefacción
+es-ES-ElviraNeural	cuna
+es-ES-ElviraNeural	coqueta
+es-ES-ElviraNeural	mesa de centro
+es-ES-ElviraNeural	empapelado
+es-ES-ElviraNeural	bombilla
+es-ES-ElviraNeural	mesilla
+es-ES-ElviraNeural	araña
+es-ES-ElviraNeural	despertador
+es-ES-ElviraNeural	colcha
+es-ES-ElviraNeural	jarrón
+es-ES-ElviraNeural	bote
+es-ES-ElviraNeural	pelador
+es-ES-ElviraNeural	gatear
+es-ES-ElviraNeural	empujar
+es-ES-ElviraNeural	tirar
+es-ES-ElviraNeural	espumadera
+es-ES-ElviraNeural	tambalearse
+es-ES-ElviraNeural	arrodillarse
+es-ES-ElviraNeural	arrastrar
+es-ES-ElviraNeural	agacharse
+es-ES-ElviraNeural	tumbar
+es-ES-ElviraNeural	incorporarse
+es-ES-ElviraNeural	agarrar
+es-ES-ElviraNeural	encoger
+es-ES-ElviraNeural	tropezar
+es-ES-ElviraNeural	deslizar
+es-ES-ElviraNeural	resbalar
+es-ES-ElviraNeural	cojear
+es-ES-ElviraNeural	temblar
+es-ES-ElviraNeural	gesticular
+es-ES-ElviraNeural	sentado
+es-ES-ElviraNeural	de pie
+es-ES-ElviraNeural	tiritar
+es-ES-ElviraNeural	acostado
+es-ES-ElviraNeural	rígido
+es-ES-ElviraNeural	fuerza
+es-ES-ElviraNeural	resistencia
+es-ES-ElviraNeural	halterofilia
+es-ES-ElviraNeural	estiramiento
+es-ES-ElviraNeural	musculación
+es-ES-ElviraNeural	mancuerna
+es-ES-ElviraNeural	disco de pesa
+es-ES-ElviraNeural	cinta de correr
+es-ES-ElviraNeural	elíptica
+es-ES-ElviraNeural	máquina de remo
+es-ES-ElviraNeural	colchoneta
+es-ES-ElviraNeural	bicicleta estática
+es-ES-ElviraNeural	culturista
+es-ES-ElviraNeural	abdominal
+es-ES-ElviraNeural	glúteo
+es-ES-ElviraNeural	cuádriceps
+es-ES-ElviraNeural	isquiotibial
+es-ES-ElviraNeural	gemelo
+es-ES-ElviraNeural	tríceps
+es-ES-ElviraNeural	bíceps
+es-ES-ElviraNeural	deltoides
+es-ES-ElviraNeural	pectoral
+es-ES-ElviraNeural	calentar
+es-ES-ElviraNeural	ejercicio cardiovascular
+es-ES-ElviraNeural	repetición
+es-ES-ElviraNeural	serie
+es-ES-ElviraNeural	entrenar
+es-ES-ElviraNeural	hacer flexiones
+es-ES-ElviraNeural	vencer
+es-ES-ElviraNeural	trotar
+es-ES-ElviraNeural	encestar
+es-ES-ElviraNeural	eliminar
+es-ES-ElviraNeural	noquear
+es-ES-ElviraNeural	despejar
+es-ES-ElviraNeural	copa
+es-ES-ElviraNeural	clasificación
+es-ES-ElviraNeural	concursante
+es-ES-ElviraNeural	marcador
+es-ES-ElviraNeural	vuelta
+es-ES-ElviraNeural	alineación
+es-ES-ElviraNeural	round
+es-ES-ElviraNeural	entretiempo
+es-ES-ElviraNeural	campeonato
+es-ES-ElviraNeural	aparato
+es-ES-ElviraNeural	palo de golf
+es-ES-ElviraNeural	barra de equilibrio
+es-ES-ElviraNeural	remo
+es-ES-ElviraNeural	aerolínea
+es-ES-ElviraNeural	guante
+es-ES-ElviraNeural	canoa
+es-ES-ElviraNeural	primera clase
+es-ES-ElviraNeural	equipaje de mano
+es-ES-ElviraNeural	clase turista
+es-ES-ElviraNeural	agencia de viajes
+es-ES-ElviraNeural	asiento de pasillo
+es-ES-ElviraNeural	tripulación
+es-ES-ElviraNeural	auxiliar de vuelo
+es-ES-ElviraNeural	asiento de ventanilla
+es-ES-ElviraNeural	sala de embarque
+es-ES-ElviraNeural	desembarcar
+es-ES-ElviraNeural	puerta de embarque
+es-ES-ElviraNeural	llegada
+es-ES-ElviraNeural	reclamo de equipaje
+es-ES-ElviraNeural	despegue
+es-ES-ElviraNeural	ida
+es-ES-ElviraNeural	boleto de ida y vuelta
+es-ES-ElviraNeural	boleto de ida
+es-ES-ElviraNeural	mochilero
+es-ES-ElviraNeural	viaje por carretera
+es-ES-ElviraNeural	aduana
+es-ES-ElviraNeural	recorrer
+es-ES-ElviraNeural	habitación libre
+es-ES-ElviraNeural	completo
+es-ES-ElviraNeural	posada
+es-ES-ElviraNeural	centro vacacional
+es-ES-ElviraNeural	servicio a la habitación
+es-ES-ElviraNeural	hospedaje
+es-ES-ElviraNeural	pintoresco
+es-ES-ElviraNeural	alojamiento y desayuno
+es-ES-ElviraNeural	acogedor
+es-ES-ElviraNeural	decadente
+es-ES-ElviraNeural	próspero
+es-ES-ElviraNeural	cargado
+es-ES-ElviraNeural	apacible
+es-ES-ElviraNeural	íntimo
+es-ES-ElviraNeural	vibrante
+es-ES-ElviraNeural	imponente
+es-ES-ElviraNeural	deteriorado
+es-ES-ElviraNeural	abarrotado
+es-ES-ElviraNeural	amplio
+es-ES-ElviraNeural	cosmopolita
+es-ES-ElviraNeural	encantador
+es-ES-ElviraNeural	inhóspito
+es-ES-ElviraNeural	desolado
+es-ES-ElviraNeural	luminoso
+es-ES-ElviraNeural	lujoso
+es-ES-ElviraNeural	carril
+es-ES-ElviraNeural	ruta
+es-ES-ElviraNeural	paso elevado
+es-ES-ElviraNeural	paso subterráneo
+es-ES-ElviraNeural	casa rodante
+es-ES-ElviraNeural	área de servicio
+es-ES-ElviraNeural	furgón
+es-ES-ElviraNeural	remolcador
+es-ES-ElviraNeural	carruaje
+es-ES-ElviraNeural	remolque
+es-ES-ElviraNeural	accidente
+es-ES-ElviraNeural	paseo en coche
+es-ES-ElviraNeural	colisionar
+es-ES-ElviraNeural	atropellar
+es-ES-ElviraNeural	vuelo directo
+es-ES-ElviraNeural	escala
+es-ES-ElviraNeural	velamen
+es-ES-ElviraNeural	encallar
+es-ES-ElviraNeural	vagón
+es-ES-ElviraNeural	ferrocarril
+es-ES-ElviraNeural	expreso
+es-ES-ElviraNeural	descarrilar
+es-ES-ElviraNeural	desplazar
+es-ES-ElviraNeural	cliquear
+es-ES-ElviraNeural	reinicializar
+es-ES-ElviraNeural	hackear
+es-ES-ElviraNeural	guglear
+es-ES-ElviraNeural	bug
+es-ES-ElviraNeural	PIN
+es-ES-ElviraNeural	interfaz
+es-ES-ElviraNeural	cookie
+es-ES-ElviraNeural	inteligencia artificial
+es-ES-ElviraNeural	servidor
+es-ES-ElviraNeural	wifi
+es-ES-ElviraNeural	consola
+es-ES-ElviraNeural	sitio web
+es-ES-ElviraNeural	pantalla táctil
+es-ES-ElviraNeural	base de datos
+es-ES-ElviraNeural	virtual
+es-ES-ElviraNeural	inalámbrico
+es-ES-ElviraNeural	corteza
+es-ES-ElviraNeural	polen
+es-ES-ElviraNeural	mata
+es-ES-ElviraNeural	musgo
+es-ES-ElviraNeural	hiedra
+es-ES-ElviraNeural	bambú
+es-ES-ElviraNeural	polinización
+es-ES-ElviraNeural	savia
+es-ES-ElviraNeural	pétalo
+es-ES-ElviraNeural	capullo
+es-ES-ElviraNeural	cascarilla
+es-ES-ElviraNeural	espina
+es-ES-ElviraNeural	manantial
+es-ES-ElviraNeural	mala hierba
+es-ES-ElviraNeural	diente de león
+es-ES-ElviraNeural	autóctono
+es-ES-ElviraNeural	estanque
+es-ES-ElviraNeural	ribera
+es-ES-ElviraNeural	arrecife
+es-ES-ElviraNeural	fauna
+es-ES-ElviraNeural	amanecer
+es-ES-ElviraNeural	lacio
+es-ES-ElviraNeural	flora
+es-ES-ElviraNeural	ocaso
+es-ES-ElviraNeural	jaula
+es-ES-ElviraNeural	ladrido
+es-ES-ElviraNeural	correa
+es-ES-ElviraNeural	miau
+es-ES-ElviraNeural	acariciar
+es-ES-ElviraNeural	ronronear
+es-ES-ElviraNeural	abatir
+es-ES-ElviraNeural	domar
+es-ES-ElviraNeural	castrar
+es-ES-ElviraNeural	capar
+es-ES-ElviraNeural	esterilizar
+es-ES-ElviraNeural	morder
+es-ES-ElviraNeural	posar
+es-ES-ElviraNeural	galopar
+es-ES-ElviraNeural	dar de comer a
+es-ES-ElviraNeural	erizar
+es-ES-ElviraNeural	rabioso
+es-ES-ElviraNeural	feroz
+es-ES-ElviraNeural	salvaje
+es-ES-ElviraNeural	dócil
+es-ES-ElviraNeural	fiero
+es-ES-ElviraNeural	manso
+es-ES-ElviraNeural	domesticado
+es-ES-ElviraNeural	canino
+es-ES-ElviraNeural	felino
+es-ES-ElviraNeural	chaparrón
+es-ES-ElviraNeural	chubasco
+es-ES-ElviraNeural	diluvio
+es-ES-ElviraNeural	ráfaga
+es-ES-ElviraNeural	ciclón
+es-ES-ElviraNeural	monzón
+es-ES-ElviraNeural	cellisca
+es-ES-ElviraNeural	alud
+es-ES-ElviraNeural	calina
+es-ES-ElviraNeural	rocío
+es-ES-ElviraNeural	escarcha
+es-ES-ElviraNeural	copo de nieve
+es-ES-ElviraNeural	arco iris
+es-ES-ElviraNeural	escampar
+es-ES-ElviraNeural	fresco
+es-ES-ElviraNeural	cubierto
+es-ES-ElviraNeural	calmado
+es-ES-ElviraNeural	bochornoso
+es-ES-ElviraNeural	brumoso
+es-ES-ElviraNeural	gélido
+es-ES-ElviraNeural	biosfera
+es-ES-ElviraNeural	fresquito
+es-ES-ElviraNeural	recurso natural
+es-ES-ElviraNeural	desarrollo sostenible
+es-ES-ElviraNeural	reforestación
+es-ES-ElviraNeural	bosque lluvioso
+es-ES-ElviraNeural	acuífero
+es-ES-ElviraNeural	conservación
+es-ES-ElviraNeural	preservación
+es-ES-ElviraNeural	cadena alimentaria
+es-ES-ElviraNeural	vertedero
+es-ES-ElviraNeural	compost
+es-ES-ElviraNeural	aguas residuales
+es-ES-ElviraNeural	derrame de petróleo
+es-ES-ElviraNeural	huella de carbono
+es-ES-ElviraNeural	metal pesado
+es-ES-ElviraNeural	catástrofe
+es-ES-ElviraNeural	hidrocarburo
+es-ES-ElviraNeural	emanación
+es-ES-ElviraNeural	incendio forestal
+es-ES-ElviraNeural	lluvia ácida
+es-ES-ElviraNeural	erosionar
+es-ES-ElviraNeural	purificar
+es-ES-ElviraNeural	viciado
+es-ES-ElviraNeural	neutrón
+es-ES-ElviraNeural	contaminante
+es-ES-ElviraNeural	protón
+es-ES-ElviraNeural	elemento
+es-ES-ElviraNeural	electrón
+es-ES-ElviraNeural	oxígeno
+es-ES-ElviraNeural	nitrógeno
+es-ES-ElviraNeural	carbono
+es-ES-ElviraNeural	hidrógeno
+es-ES-ElviraNeural	fósforo
+es-ES-ElviraNeural	ácido
+es-ES-ElviraNeural	reproducir
+es-ES-ElviraNeural	azufre
+es-ES-ElviraNeural	núcleo
+es-ES-ElviraNeural	heredar
+es-ES-ElviraNeural	genético
+es-ES-ElviraNeural	evolucionar
+es-ES-ElviraNeural	ADN
+es-ES-ElviraNeural	anfibio
+es-ES-ElviraNeural	velocidad
+es-ES-ElviraNeural	partícula
+es-ES-ElviraNeural	clonación
+es-ES-ElviraNeural	masa
+es-ES-ElviraNeural	congelación
+es-ES-ElviraNeural	térmico
+es-ES-ElviraNeural	derretimiento
+es-ES-ElviraNeural	evaporación
+es-ES-ElviraNeural	condensación
+es-ES-ElviraNeural	álgebra
+es-ES-ElviraNeural	aritmética
+es-ES-ElviraNeural	trigonometría
+es-ES-ElviraNeural	fracción
+es-ES-ElviraNeural	cálculo
+es-ES-ElviraNeural	sumar
+es-ES-ElviraNeural	restar
+es-ES-ElviraNeural	dividir
+es-ES-ElviraNeural	multiplicar
+es-ES-ElviraNeural	ecuación
+es-ES-ElviraNeural	cifra
+es-ES-ElviraNeural	potencia
+es-ES-ElviraNeural	incógnita
+es-ES-ElviraNeural	número par
+es-ES-ElviraNeural	número impar
+es-ES-ElviraNeural	número entero
+es-ES-ElviraNeural	número natural
+es-ES-ElviraNeural	geometría
+es-ES-ElviraNeural	número primo
+es-ES-ElviraNeural	ángulo
+es-ES-ElviraNeural	obtuso
+es-ES-ElviraNeural	circunferencia
+es-ES-ElviraNeural	diámetro
+es-ES-ElviraNeural	área
+es-ES-ElviraNeural	perímetro
+es-ES-ElviraNeural	mediana
+es-ES-ElviraNeural	galaxia
+es-ES-ElviraNeural	planeta
+es-ES-ElviraNeural	astronauta
+es-ES-ElviraNeural	constelación
+es-ES-ElviraNeural	asteroide
+es-ES-ElviraNeural	satélite
+es-ES-ElviraNeural	atmósfera
+es-ES-ElviraNeural	órbita
+es-ES-ElviraNeural	gravedad
+es-ES-ElviraNeural	eclipse
+es-ES-ElviraNeural	cohete
+es-ES-ElviraNeural	Plutón
+es-ES-ElviraNeural	Neptuno
+es-ES-ElviraNeural	Urano
+es-ES-ElviraNeural	Saturno
+es-ES-ElviraNeural	Júpiter
+es-ES-ElviraNeural	Venus
+es-ES-ElviraNeural	Marte
+es-ES-ElviraNeural	Mercurio
+es-ES-ElviraNeural	paro cardíaco
+es-ES-ElviraNeural	infarto
+es-ES-ElviraNeural	hemorragia
+es-ES-ElviraNeural	gonorrea
+es-ES-ElviraNeural	cistitis
+es-ES-ElviraNeural	varicela
+es-ES-ElviraNeural	artritis
+es-ES-ElviraNeural	hepatitis
+es-ES-ElviraNeural	leucemia
+es-ES-ElviraNeural	VIH
+es-ES-ElviraNeural	epilepsia
+es-ES-ElviraNeural	espasmo
+es-ES-ElviraNeural	SIDA
+es-ES-ElviraNeural	crónico
+es-ES-ElviraNeural	RCP
+es-ES-ElviraNeural	unidad de cuidados intensivos
+es-ES-ElviraNeural	inconsciente
+es-ES-ElviraNeural	reanimar
+es-ES-ElviraNeural	alérgeno
+es-ES-ElviraNeural	antídoto
+es-ES-ElviraNeural	yeso
+es-ES-ElviraNeural	inflamado
+es-ES-ElviraNeural	terapeuta
+es-ES-ElviraNeural	terapia
+es-ES-ElviraNeural	psicoterapia
+es-ES-ElviraNeural	meditación
+es-ES-ElviraNeural	conciencia plena
+es-ES-ElviraNeural	bienestar
+es-ES-ElviraNeural	autoestima
+es-ES-ElviraNeural	vulnerabilidad
+es-ES-ElviraNeural	obsesión
+es-ES-ElviraNeural	compulsión
+es-ES-ElviraNeural	trauma
+es-ES-ElviraNeural	depresión
+es-ES-ElviraNeural	agotamiento
+es-ES-ElviraNeural	apatía
+es-ES-ElviraNeural	duelo
+es-ES-ElviraNeural	insomnio
+es-ES-ElviraNeural	fobia
+es-ES-ElviraNeural	ataque de pánico
+es-ES-ElviraNeural	crisis nerviosa
+es-ES-ElviraNeural	trastorno bipolar
+es-ES-ElviraNeural	trastorno alimentario
+es-ES-ElviraNeural	macronutriente
+es-ES-ElviraNeural	micronutriente
+es-ES-ElviraNeural	valor nutritivo
+es-ES-ElviraNeural	trastorno obsesivo-compulsivo
+es-ES-ElviraNeural	grasa saturada
+es-ES-ElviraNeural	calcio
+es-ES-ElviraNeural	grasa insaturada
+es-ES-ElviraNeural	grasa trans
+es-ES-ElviraNeural	sodio
+es-ES-ElviraNeural	aditivo
+es-ES-ElviraNeural	antioxidante
+es-ES-ElviraNeural	potasio
+es-ES-ElviraNeural	colorante
+es-ES-ElviraNeural	procesado
+es-ES-ElviraNeural	edulcorante
+es-ES-ElviraNeural	orgánico
+es-ES-ElviraNeural	conservante
+es-ES-ElviraNeural	desnutrición
+es-ES-ElviraNeural	flexitariano
+es-ES-ElviraNeural	suplemento nutricional
+es-ES-ElviraNeural	nutrir
+es-ES-ElviraNeural	droga
+es-ES-ElviraNeural	tabaco
+es-ES-ElviraNeural	nicotina
+es-ES-ElviraNeural	estupefaciente
+es-ES-ElviraNeural	adicto
+es-ES-ElviraNeural	drogadicción
+es-ES-ElviraNeural	toxicomanía
+es-ES-ElviraNeural	alcoholismo
+es-ES-ElviraNeural	tabaquismo
+es-ES-ElviraNeural	ludopatía
+es-ES-ElviraNeural	sobredosis
+es-ES-ElviraNeural	abstinencia
+es-ES-ElviraNeural	recaída
+es-ES-ElviraNeural	rehabilitación
+es-ES-ElviraNeural	Alcohólicos Anónimos
+es-ES-ElviraNeural	grupo de apoyo
+es-ES-ElviraNeural	desintoxicación
+es-ES-ElviraNeural	abusar
+es-ES-ElviraNeural	enganchar
+es-ES-ElviraNeural	alucinar
+es-ES-ElviraNeural	profeta
+es-ES-ElviraNeural	Jesucristo
+es-ES-ElviraNeural	cardenal
+es-ES-ElviraNeural	pastor
+es-ES-ElviraNeural	apóstol
+es-ES-ElviraNeural	monje
+es-ES-ElviraNeural	monja
+es-ES-ElviraNeural	rabino
+es-ES-ElviraNeural	imán
+es-ES-ElviraNeural	chamán
+es-ES-ElviraNeural	ídolo
+es-ES-ElviraNeural	fiel
+es-ES-ElviraNeural	pecador
+es-ES-ElviraNeural	confesión
+es-ES-ElviraNeural	salmo
+es-ES-ElviraNeural	misa
+es-ES-ElviraNeural	gospel
+es-ES-ElviraNeural	oración
+es-ES-ElviraNeural	infierno
+es-ES-ElviraNeural	cruz
+es-ES-ElviraNeural	misticismo
+es-ES-ElviraNeural	piadoso
+es-ES-ElviraNeural	santo
+es-ES-ElviraNeural	veneración
+es-ES-ElviraNeural	pagano
+es-ES-ElviraNeural	concejo
+es-ES-ElviraNeural	gabinete
+es-ES-ElviraNeural	consejero
+es-ES-ElviraNeural	canciller
+es-ES-ElviraNeural	primer ministro
+es-ES-ElviraNeural	senador
+es-ES-ElviraNeural	político
+es-ES-ElviraNeural	disputado
+es-ES-ElviraNeural	junta
+es-ES-ElviraNeural	autoritario
+es-ES-ElviraNeural	comunista
+es-ES-ElviraNeural	fascista
+es-ES-ElviraNeural	republicano
+es-ES-ElviraNeural	democrático
+es-ES-ElviraNeural	conservador
+es-ES-ElviraNeural	liberal
+es-ES-ElviraNeural	internacional
+es-ES-ElviraNeural	abdicar
+es-ES-ElviraNeural	lobby
+es-ES-ElviraNeural	objeción
+es-ES-ElviraNeural	forense
+es-ES-ElviraNeural	demostración
+es-ES-ElviraNeural	denunciar
+es-ES-ElviraNeural	fianza
+es-ES-ElviraNeural	anular
+es-ES-ElviraNeural	inculpar
+es-ES-ElviraNeural	palacio de justicia
+es-ES-ElviraNeural	vista
+es-ES-ElviraNeural	apelación
+es-ES-ElviraNeural	indulto
+es-ES-ElviraNeural	jurar
+es-ES-ElviraNeural	absolver
+es-ES-ElviraNeural	prohibición
+es-ES-ElviraNeural	delito
+es-ES-ElviraNeural	contención
+es-ES-ElviraNeural	enjuiciar
+es-ES-ElviraNeural	pena de muerte
+es-ES-ElviraNeural	procesar
+es-ES-ElviraNeural	cadena perpetua
+es-ES-ElviraNeural	normativa
+es-ES-ElviraNeural	estatuto
+es-ES-ElviraNeural	reglamento
+es-ES-ElviraNeural	legislación
+es-ES-ElviraNeural	política
+es-ES-ElviraNeural	supervisión
+es-ES-ElviraNeural	protocolo
+es-ES-ElviraNeural	directriz
+es-ES-ElviraNeural	vigilancia
+es-ES-ElviraNeural	expulsión
+es-ES-ElviraNeural	inspección
+es-ES-ElviraNeural	auditoría
+es-ES-ElviraNeural	vinculante
+es-ES-ElviraNeural	incumplir
+es-ES-ElviraNeural	suspensión
+es-ES-ElviraNeural	cumplir
+es-ES-ElviraNeural	acatar
+es-ES-ElviraNeural	imponer
+es-ES-ElviraNeural	fiscalizar
+es-ES-ElviraNeural	castigar
+es-ES-ElviraNeural	recompensar
+es-ES-ElviraNeural	autodisciplina
+es-ES-ElviraNeural	rutina
+es-ES-ElviraNeural	constancia
+es-ES-ElviraNeural	autocontrol
+es-ES-ElviraNeural	riguroso
+es-ES-ElviraNeural	metódico
+es-ES-ElviraNeural	delinquir
+es-ES-ElviraNeural	cometer
+es-ES-ElviraNeural	violar
+es-ES-ElviraNeural	hurtar
+es-ES-ElviraNeural	chantajear
+es-ES-ElviraNeural	violentar
+es-ES-ElviraNeural	falsificar
+es-ES-ElviraNeural	matar
+es-ES-ElviraNeural	sobornar
+es-ES-ElviraNeural	raptar
+es-ES-ElviraNeural	homicidio
+es-ES-ElviraNeural	fraude
+es-ES-ElviraNeural	estafa
+es-ES-ElviraNeural	contrabando
+es-ES-ElviraNeural	narcotráfico
+es-ES-ElviraNeural	trata
+es-ES-ElviraNeural	pandilla
+es-ES-ElviraNeural	vandalismo
+es-ES-ElviraNeural	camello
+es-ES-ElviraNeural	cómplice
+es-ES-ElviraNeural	inflación
+es-ES-ElviraNeural	recesión
+es-ES-ElviraNeural	valor
+es-ES-ElviraNeural	bolsa de valores
+es-ES-ElviraNeural	deflación
+es-ES-ElviraNeural	cédula
+es-ES-ElviraNeural	invertir
+es-ES-ElviraNeural	acción
+es-ES-ElviraNeural	fideicomiso
+es-ES-ElviraNeural	activo
+es-ES-ElviraNeural	propiedad
+es-ES-ElviraNeural	consumidor
+es-ES-ElviraNeural	globalización
+es-ES-ElviraNeural	mercado laboral
+es-ES-ElviraNeural	déficit
+es-ES-ElviraNeural	superávit
+es-ES-ElviraNeural	tasa de desempleo
+es-ES-ElviraNeural	empobrecer
+es-ES-ElviraNeural	cuenta corriente
+es-ES-ElviraNeural	ingreso
+es-ES-ElviraNeural	cuenta de ahorro
+es-ES-ElviraNeural	anticipo
+es-ES-ElviraNeural	cajero automático
+es-ES-ElviraNeural	depósito
+es-ES-ElviraNeural	transacción
+es-ES-ElviraNeural	tarjeta de débito
+es-ES-ElviraNeural	tarjeta de crédito
+es-ES-ElviraNeural	bono
+es-ES-ElviraNeural	tarjeta de regalo
+es-ES-ElviraNeural	cuota
+es-ES-ElviraNeural	tarifa
+es-ES-ElviraNeural	fondo
+es-ES-ElviraNeural	IVA
+es-ES-ElviraNeural	alcabala
+es-ES-ElviraNeural	reembolsar
+es-ES-ElviraNeural	asequible
+es-ES-ElviraNeural	ahorrar
+es-ES-ElviraNeural	deber
+es-ES-ElviraNeural	costar
+es-ES-ElviraNeural	empeñar
+es-ES-ElviraNeural	símil
+es-ES-ElviraNeural	hipérbole
+es-ES-ElviraNeural	onomatopeya
+es-ES-ElviraNeural	personificación
+es-ES-ElviraNeural	ironía
+es-ES-ElviraNeural	aliteración
+es-ES-ElviraNeural	traductor
+es-ES-ElviraNeural	relato corto
+es-ES-ElviraNeural	sátira
+es-ES-ElviraNeural	tragicomedia
+es-ES-ElviraNeural	realismo mágico
+es-ES-ElviraNeural	manga
+es-ES-ElviraNeural	autoayuda
+es-ES-ElviraNeural	resumen
+es-ES-ElviraNeural	tebeo
+es-ES-ElviraNeural	bibliografía
+es-ES-ElviraNeural	comprensión
+es-ES-ElviraNeural	nota al pie de página
+es-ES-ElviraNeural	suspense
+es-ES-ElviraNeural	héroe
+es-ES-ElviraNeural	bocadillo
+es-ES-ElviraNeural	heroína
+es-ES-ElviraNeural	antihéroe
+es-ES-ElviraNeural	villano
+es-ES-ElviraNeural	precuela
+es-ES-ElviraNeural	saga
+es-ES-ElviraNeural	secuela
+es-ES-ElviraNeural	conseja
+es-ES-ElviraNeural	mitología
+es-ES-ElviraNeural	ciberpunk
+es-ES-ElviraNeural	magia
+es-ES-ElviraNeural	profecía
+es-ES-ElviraNeural	zombi
+es-ES-ElviraNeural	monstruo
+es-ES-ElviraNeural	vampiro
+es-ES-ElviraNeural	duende
+es-ES-ElviraNeural	hombre lobo
+es-ES-ElviraNeural	mago
+es-ES-ElviraNeural	elfo
+es-ES-ElviraNeural	enano
+es-ES-ElviraNeural	dragón
+es-ES-ElviraNeural	orco
+es-ES-ElviraNeural	extraterrestre
+es-ES-ElviraNeural	fantasma
+es-ES-ElviraNeural	espectro
+es-ES-ElviraNeural	karma
+es-ES-ElviraNeural	viaje en el tiempo
+es-ES-ElviraNeural	augurio
+es-ES-ElviraNeural	brujería
+es-ES-ElviraNeural	aquelarre
+es-ES-ElviraNeural	hechicería
+es-ES-ElviraNeural	presagio
+es-ES-ElviraNeural	talismán
+es-ES-ElviraNeural	cartomancia
+es-ES-ElviraNeural	astrología
+es-ES-ElviraNeural	horóscopo
+es-ES-ElviraNeural	quiromancia
+es-ES-ElviraNeural	tarot
+es-ES-ElviraNeural	espiritismo
+es-ES-ElviraNeural	mal de ojo
+es-ES-ElviraNeural	conjuro
+es-ES-ElviraNeural	maldición
+es-ES-ElviraNeural	embrujo
+es-ES-ElviraNeural	poltergeist
+es-ES-ElviraNeural	encantamiento
+es-ES-ElviraNeural	médium
+es-ES-ElviraNeural	vidente
+es-ES-ElviraNeural	embrujar
+es-ES-ElviraNeural	paranormal
+es-ES-ElviraNeural	invocar
+es-ES-ElviraNeural	sobrenatural
+es-ES-ElviraNeural	claridad
+es-ES-ElviraNeural	oscuridad
+es-ES-ElviraNeural	opacidad
+es-ES-ElviraNeural	penumbra
+es-ES-ElviraNeural	transparencia
+es-ES-ElviraNeural	silueta
+es-ES-ElviraNeural	panorama
+es-ES-ElviraNeural	contraste
+es-ES-ElviraNeural	resplandor
+es-ES-ElviraNeural	borroso
+es-ES-ElviraNeural	deslumbrar
+es-ES-ElviraNeural	llamativo
+es-ES-ElviraNeural	eco
+es-ES-ElviraNeural	acústica
+es-ES-ElviraNeural	resonancia
+es-ES-ElviraNeural	cacofonía
+es-ES-ElviraNeural	tintineo
+es-ES-ElviraNeural	chirriar
+es-ES-ElviraNeural	rugido
+es-ES-ElviraNeural	zumbar
+es-ES-ElviraNeural	crujir
+es-ES-ElviraNeural	murmurar
+es-ES-ElviraNeural	retumbar
+es-ES-ElviraNeural	estridente
+es-ES-ElviraNeural	estruendoso
+es-ES-ElviraNeural	paladar
+es-ES-ElviraNeural	degustación
+es-ES-ElviraNeural	regusto
+es-ES-ElviraNeural	degustar
+es-ES-ElviraNeural	empalagoso
+es-ES-ElviraNeural	especiado
+es-ES-ElviraNeural	catar
+es-ES-ElviraNeural	astringente
+es-ES-ElviraNeural	umami
+es-ES-ElviraNeural	avinagrado
+es-ES-ElviraNeural	agridulce
+es-ES-ElviraNeural	aroma
+es-ES-ElviraNeural	fragancia
+es-ES-ElviraNeural	olfato
+es-ES-ElviraNeural	tufo
+es-ES-ElviraNeural	acre
+es-ES-ElviraNeural	rancio
+es-ES-ElviraNeural	aromático
+es-ES-ElviraNeural	maloliente
+es-ES-ElviraNeural	pútrido
+es-ES-ElviraNeural	fétido
+es-ES-ElviraNeural	oler
+es-ES-ElviraNeural	aventurero
+es-ES-ElviraNeural	imprudencia
+es-ES-ElviraNeural	osadía
+es-ES-ElviraNeural	arriesgar
+es-ES-ElviraNeural	rescatar
+es-ES-ElviraNeural	atreverse
+es-ES-ElviraNeural	osar
+es-ES-ElviraNeural	precario
+es-ES-ElviraNeural	poner en peligro
+es-ES-ElviraNeural	razón
+es-ES-ElviraNeural	intrépido
+es-ES-ElviraNeural	fundamento
+es-ES-ElviraNeural	motivo
+es-ES-ElviraNeural	resultado
+es-ES-ElviraNeural	originar
+es-ES-ElviraNeural	influir
+es-ES-ElviraNeural	conducir
+es-ES-ElviraNeural	provocar
+es-ES-ElviraNeural	causar
+es-ES-ElviraNeural	ocasionar
+es-ES-ElviraNeural	generar
+es-ES-ElviraNeural	facilitar
+es-ES-ElviraNeural	favorecer
+es-ES-ElviraNeural	iniciar
+es-ES-ElviraNeural	posibilitar
+es-ES-ElviraNeural	acarrear
+es-ES-ElviraNeural	derivar
+es-ES-ElviraNeural	desatar
+es-ES-ElviraNeural	impedir
+es-ES-ElviraNeural	evitar
+es-ES-ElviraNeural	gracias a
+es-ES-ElviraNeural	dificultar
+es-ES-ElviraNeural	debido a
+es-ES-ElviraNeural	en vista de
+es-ES-ElviraNeural	así que
+es-ES-ElviraNeural	por lo tanto
+es-ES-ElviraNeural	en consecuencia
+es-ES-ElviraNeural	valoración
+es-ES-ElviraNeural	criterio
+es-ES-ElviraNeural	apreciación
+es-ES-ElviraNeural	calidad
+es-ES-ElviraNeural	suficiencia
+es-ES-ElviraNeural	importancia
+es-ES-ElviraNeural	eficiencia
+es-ES-ElviraNeural	relevancia
+es-ES-ElviraNeural	pertinencia
+es-ES-ElviraNeural	elogio
+es-ES-ElviraNeural	útil
+es-ES-ElviraNeural	adecuado
+es-ES-ElviraNeural	valorar
+es-ES-ElviraNeural	comparar
+es-ES-ElviraNeural	juzgar
+es-ES-ElviraNeural	revisar
+es-ES-ElviraNeural	alabar
+es-ES-ElviraNeural	optar
+es-ES-ElviraNeural	invalidar
+es-ES-ElviraNeural	escoger
+es-ES-ElviraNeural	decantarse
+es-ES-ElviraNeural	priorizar
+es-ES-ElviraNeural	seleccionar
+es-ES-ElviraNeural	apetecer
+es-ES-ElviraNeural	predilección
+es-ES-ElviraNeural	despreciar
+es-ES-ElviraNeural	ponderación
+es-ES-ElviraNeural	aborrecer
+es-ES-ElviraNeural	repugnar
+es-ES-ElviraNeural	desdeñar
+es-ES-ElviraNeural	menospreciar
+es-ES-ElviraNeural	descartar
+es-ES-ElviraNeural	desestimar
+es-ES-ElviraNeural	rechazo
+es-ES-ElviraNeural	repulsión
+es-ES-ElviraNeural	aversión
+es-ES-ElviraNeural	asqueroso
+es-ES-ElviraNeural	insufrible
+es-ES-ElviraNeural	antipático
+es-ES-ElviraNeural	insoportable
+es-ES-ElviraNeural	convencido
+es-ES-ElviraNeural	seguro
+es-ES-ElviraNeural	convicción
+es-ES-ElviraNeural	confianza
+es-ES-ElviraNeural	sostener
+es-ES-ElviraNeural	presuponer
+es-ES-ElviraNeural	impresión
+es-ES-ElviraNeural	dar por hecho
+es-ES-ElviraNeural	escepticismo
+es-ES-ElviraNeural	dudoso
+es-ES-ElviraNeural	vacilar
+es-ES-ElviraNeural	desconfiar
+es-ES-ElviraNeural	incierto
+es-ES-ElviraNeural	tal vez
+es-ES-ElviraNeural	a lo mejor
+es-ES-ElviraNeural	por supuesto
+es-ES-ElviraNeural	sin duda
+es-ES-ElviraNeural	desde luego
+es-ES-ElviraNeural	ilusión
+es-ES-ElviraNeural	aspiración
+es-ES-ElviraNeural	expectativa
+es-ES-ElviraNeural	esperanza
+es-ES-ElviraNeural	ilusionar
+es-ES-ElviraNeural	alentador
+es-ES-ElviraNeural	desear
+es-ES-ElviraNeural	anheloso
+es-ES-ElviraNeural	desesperación
+es-ES-ElviraNeural	fatalidad
+es-ES-ElviraNeural	desaliento
+es-ES-ElviraNeural	angustia
+es-ES-ElviraNeural	desesperanza
+es-ES-ElviraNeural	desilusionar
+es-ES-ElviraNeural	desalentador
+es-ES-ElviraNeural	desconsuelo
+es-ES-ElviraNeural	desanimar
+es-ES-ElviraNeural	sombrío
+es-ES-ElviraNeural	modificar
+es-ES-ElviraNeural	alterar
+es-ES-ElviraNeural	transformar
+es-ES-ElviraNeural	variar
+es-ES-ElviraNeural	convertir
+es-ES-ElviraNeural	reformar
+es-ES-ElviraNeural	mutar
+es-ES-ElviraNeural	adaptar
+es-ES-ElviraNeural	yo soy
+es-ES-ElviraNeural	yo estoy
+es-ES-ElviraNeural	sustituir
+es-ES-ElviraNeural	tú estás
+es-ES-ElviraNeural	él es
+es-ES-ElviraNeural	él está
+es-ES-ElviraNeural	tú eres
+es-ES-ElviraNeural	ella es
+es-ES-ElviraNeural	ella está
+es-ES-ElviraNeural	usted es
+es-ES-ElviraNeural	usted está
+es-ES-ElviraNeural	nosotros somos
+es-ES-ElviraNeural	nosotros estamos
+es-ES-ElviraNeural	nosotras somos
+es-ES-ElviraNeural	nosotras estamos
+es-ES-ElviraNeural	vosotros sois
+es-ES-ElviraNeural	ellos son
+es-ES-ElviraNeural	vosotros estáis
+es-ES-ElviraNeural	ellos están
+es-ES-ElviraNeural	ellas están
+es-ES-ElviraNeural	ustedes son
+es-ES-ElviraNeural	ellas son
+es-ES-ElviraNeural	uno
+es-ES-ElviraNeural	ustedes están
+es-ES-ElviraNeural	tres
+es-ES-ElviraNeural	cuatro
+es-ES-ElviraNeural	dos
+es-ES-ElviraNeural	seis
+es-ES-ElviraNeural	cinco
+es-ES-ElviraNeural	siete
+es-ES-ElviraNeural	ocho
+es-ES-ElviraNeural	nueve
+es-ES-ElviraNeural	diez
+es-ES-ElviraNeural	mil
+es-ES-ElviraNeural	cien
+es-ES-ElviraNeural	qué
+es-ES-ElviraNeural	quién
+es-ES-ElviraNeural	dónde
+es-ES-ElviraNeural	cuándo
+es-ES-ElviraNeural	por qué
+es-ES-ElviraNeural	cómo
+es-ES-ElviraNeural	cuál
+es-ES-ElviraNeural	lunes
+es-ES-ElviraNeural	cuánto
+es-ES-ElviraNeural	martes
+es-ES-ElviraNeural	miércoles
+es-ES-ElviraNeural	jueves
+es-ES-ElviraNeural	viernes
+es-ES-ElviraNeural	sábado
+es-ES-ElviraNeural	domingo
+es-ES-ElviraNeural	enero
+es-ES-ElviraNeural	febrero
+es-ES-ElviraNeural	marzo
+es-ES-ElviraNeural	abril
+es-ES-ElviraNeural	mayo
+es-ES-ElviraNeural	junio
+es-ES-ElviraNeural	septiembre
+es-ES-ElviraNeural	julio
+es-ES-ElviraNeural	agosto
+es-ES-ElviraNeural	noviembre
+es-ES-ElviraNeural	octubre
+es-ES-ElviraNeural	primavera
+es-ES-ElviraNeural	otoño
+es-ES-ElviraNeural	verano
+es-ES-ElviraNeural	diciembre
+es-ES-ElviraNeural	invierno
+es-ES-ElviraNeural	estación
+es-ES-ElviraNeural	arroz
+es-ES-ElviraNeural	pollo
+es-ES-ElviraNeural	pan
+es-ES-ElviraNeural	fruta
+es-ES-ElviraNeural	carne
+es-ES-ElviraNeural	verdura
+es-ES-ElviraNeural	pescado
+es-ES-ElviraNeural	huevo
+es-ES-ElviraNeural	sopa
+es-ES-ElviraNeural	queso
+es-ES-ElviraNeural	postre
+es-ES-ElviraNeural	México
+es-ES-ElviraNeural	España
+es-ES-ElviraNeural	Argentina
+es-ES-ElviraNeural	Perú
+es-ES-ElviraNeural	Colombia
+es-ES-ElviraNeural	Chile
+es-ES-ElviraNeural	Cuba
+es-ES-ElviraNeural	Ecuador
+es-ES-ElviraNeural	Venezuela
+es-ES-ElviraNeural	Guatemala
+es-ES-ElviraNeural	Estados Unidos
+es-ES-ElviraNeural	Francia
+es-ES-ElviraNeural	español / española
+es-ES-ElviraNeural	mexicano / mexicana
+es-ES-ElviraNeural	colombiano / colombiana
+es-ES-ElviraNeural	argentino / argentina
+es-ES-ElviraNeural	peruano / peruana
+es-ES-ElviraNeural	chileno / chilena
+es-ES-ElviraNeural	venezolano / venezolana
+es-ES-ElviraNeural	cubano / cubana
+es-ES-ElviraNeural	ecuatoriano / ecuatoriana
+es-ES-ElviraNeural	guatemalteco / guatemalteca
+es-ES-ElviraNeural	francés / francesa
+es-ES-ElviraNeural	estadounidense
+es-ES-ElviraNeural	Taiwán
+es-ES-ElviraNeural	China
+es-ES-ElviraNeural	taiwanés / taiwanesa
+es-ES-ElviraNeural	Japón
+es-ES-ElviraNeural	chino / china
+es-ES-ElviraNeural	coreano / coreana
+es-ES-ElviraNeural	Corea del Sur
+es-ES-ElviraNeural	japonés / japonesa
+es-ES-ElviraNeural	Filipinas
+es-ES-ElviraNeural	Australia
+es-ES-ElviraNeural	filipino / filipina
+es-ES-ElviraNeural	Turquía
+es-ES-ElviraNeural	Israel
+es-ES-ElviraNeural	israelí
+es-ES-ElviraNeural	turco / turca
+es-ES-ElviraNeural	australiano / australiana
+es-ES-ElviraNeural	saudí
+es-ES-ElviraNeural	Alemania
+es-ES-ElviraNeural	Arabia Saudí
+es-ES-ElviraNeural	alemán / alemana
+es-ES-ElviraNeural	Italia
+es-ES-ElviraNeural	italiano / italiana
+es-ES-ElviraNeural	Portugal
+es-ES-ElviraNeural	Reino Unido
+es-ES-ElviraNeural	portugués / portuguesa
+es-ES-ElviraNeural	británico / británica
+es-ES-ElviraNeural	Inglaterra
+es-ES-ElviraNeural	inglés / inglesa
+es-ES-ElviraNeural	Bélgica
+es-ES-ElviraNeural	belga
+es-ES-ElviraNeural	Suiza
+es-ES-ElviraNeural	Suecia
+es-ES-ElviraNeural	suizo / suiza
+es-ES-ElviraNeural	Grecia
+es-ES-ElviraNeural	griego / griega
+es-ES-ElviraNeural	sueco / sueca
+es-ES-ElviraNeural	Rusia
+es-ES-ElviraNeural	Ucrania
+es-ES-ElviraNeural	ruso / rusa
+es-ES-ElviraNeural	Canadá
+es-ES-ElviraNeural	ucraniano / ucraniana
+es-ES-ElviraNeural	canadiense
+es-ES-ElviraNeural	Honduras
+es-ES-ElviraNeural	hondureño / hondureña
+es-ES-ElviraNeural	El Salvador
+es-ES-ElviraNeural	Nicaragua
+es-ES-ElviraNeural	salvadoreño / salvadoreña
+es-ES-ElviraNeural	Costa Rica
+es-ES-ElviraNeural	Panamá
+es-ES-ElviraNeural	República Dominicana
+es-ES-ElviraNeural	panameño / panameña
+es-ES-ElviraNeural	dominicano / dominicana
+es-ES-ElviraNeural	Puerto Rico
+es-ES-ElviraNeural	Bolivia
+es-ES-ElviraNeural	puertorriqueño / puertorriqueña
+es-ES-ElviraNeural	Paraguay
+es-ES-ElviraNeural	boliviano / boliviana
+es-ES-ElviraNeural	Uruguay
+es-ES-ElviraNeural	paraguayo / paraguaya
+es-ES-ElviraNeural	Brasil
+es-ES-ElviraNeural	uruguayo / uruguaya
+es-ES-ElviraNeural	brasileño / brasileña
+es-ES-ElviraNeural	Marruecos
+es-ES-ElviraNeural	Egipto
+es-ES-ElviraNeural	egipcio / egipcia
+es-ES-ElviraNeural	marroquí
+es-ES-ElviraNeural	Argelia
+es-ES-ElviraNeural	argelino / argelina
+es-ES-ElviraNeural	Nigeria
+es-ES-ElviraNeural	historia
+es-ES-ElviraNeural	guerra
+es-ES-ElviraNeural	nigeriano / nigeriana
+es-ES-ElviraNeural	imperio
+es-ES-ElviraNeural	revolución
+es-ES-ElviraNeural	rey
+es-ES-ElviraNeural	independencia
+es-ES-ElviraNeural	reina
+es-ES-ElviraNeural	civilización
+es-ES-ElviraNeural	tratado
+es-ES-ElviraNeural	conquista
+es-ES-ElviraNeural	monarquía
+es-ES-ElviraNeural	colonia
+es-ES-ElviraNeural	joder
+es-ES-ElviraNeural	mierda
+es-ES-ElviraNeural	maldita sea
+es-ES-ElviraNeural	hostia
+es-ES-ElviraNeural	cabrón/a
+es-ES-ElviraNeural	tío / tía
+es-ES-ElviraNeural	guay
+es-ES-ElviraNeural	rollo
+es-ES-ElviraNeural	pasta
+es-ES-ElviraNeural	chulo/a
+es-ES-ElviraNeural	curro
+es-ES-ElviraNeural	hijo de puta
+es-ES-ElviraNeural	coño
+es-ES-ElviraNeural	teléfono
+es-ES-ElviraNeural	móvil
+es-ES-ElviraNeural	ordenador
+es-ES-ElviraNeural	aplicación
+es-ES-ElviraNeural	app
+es-ES-ElviraNeural	smartphone
+es-ES-ElviraNeural	usuario
+es-ES-ElviraNeural	red social
+es-ES-ElviraNeural	redes sociales
+es-ES-ElviraNeural	comentar
+es-ES-ElviraNeural	compartir
+es-ES-ElviraNeural	internet
+es-ES-ElviraNeural	conexión
+es-ES-ElviraNeural	almacenamiento
+es-ES-ElviraNeural	adjuntar
+es-ES-ElviraNeural	copia de seguridad
+es-ES-ElviraNeural	algoritmo
+es-ES-ElviraNeural	pirata informático
+es-ES-ElviraNeural	realidad virtual
+es-ES-ElviraNeural	realidad aumentada
+es-ES-ElviraNeural	código QR
+es-ES-ElviraNeural	huella dactilar
+es-ES-ElviraNeural	reconocimiento facial
+es-ES-ElviraNeural	videojuego
+es-ES-ElviraNeural	notificación
+es-ES-ElviraNeural	suscribirse
+es-ES-ElviraNeural	mensaje de texto
+es-ES-ElviraNeural	software
+es-ES-ElviraNeural	hardware
+es-ES-ElviraNeural	memoria USB
+es-ES-ElviraNeural	buscador
+es-ES-ElviraNeural	motor de búsqueda
+es-ES-ElviraNeural	webcam
+es-ES-ElviraNeural	gigabyte
+es-ES-ElviraNeural	streaming
+es-ES-ElviraNeural	robot
+es-ES-ElviraNeural	transmitir en directo
+es-ES-ElviraNeural	bluetooth
+es-ES-ElviraNeural	auriculares
+es-ES-ElviraNeural	altavoz inteligente
+es-ES-ElviraNeural	asistente virtual
+es-ES-ElviraNeural	compatible
+es-ES-ElviraNeural	multitarea
+es-ES-ElviraNeural	obsoleto
+es-ES-ElviraNeural	chatear
+es-ES-ElviraNeural	grupo de chat
+es-ES-ElviraNeural	emoticono
+es-ES-ElviraNeural	pago móvil
+es-ES-ElviraNeural	geolocalización
+es-ES-ElviraNeural	billetera digital
+es-ES-ElviraNeural	Nochevieja
+es-ES-ElviraNeural	Nochebuena
+es-ES-ElviraNeural	reiniciar el sistema
+es-ES-ElviraNeural	Reyes Magos
+es-ES-ElviraNeural	feria
+es-ES-ElviraNeural	villancico
+es-ES-ElviraNeural	romería
+es-ES-ElviraNeural	procesión
+es-ES-ElviraNeural	Papá Noel
+es-ES-ElviraNeural	árbol de Navidad
+es-ES-ElviraNeural	regalo
+es-ES-ElviraNeural	tradición
+es-ES-ElviraNeural	día festivo
+es-ES-ElviraNeural	festividad
+es-ES-ElviraNeural	fiesta nacional
+es-ES-ElviraNeural	calendario lunar
+es-ES-ElviraNeural	Festival de los Faroles
+es-ES-ElviraNeural	Año Nuevo Chino
+es-ES-ElviraNeural	Año Nuevo Lunar
+es-ES-ElviraNeural	Festival del Bote del Dragón
+es-ES-ElviraNeural	Festival del Medio Otoño
+es-ES-ElviraNeural	linterna
+es-ES-ElviraNeural	farol
+es-ES-ElviraNeural	luna llena
+es-ES-ElviraNeural	danza del león
+es-ES-ElviraNeural	petardo
+es-ES-ElviraNeural	danza del dragón
+es-ES-ElviraNeural	pastel de luna
+es-ES-ElviraNeural	sobre rojo
+es-ES-ElviraNeural	bola de arroz
+es-ES-ElviraNeural	zongzi
+es-ES-ElviraNeural	signo del zodiaco chino
+es-ES-ElviraNeural	incienso
+es-ES-ElviraNeural	horóscopo chino
+es-ES-ElviraNeural	ofrenda
+es-ES-ElviraNeural	antepasado
+es-ES-ElviraNeural	reunión familiar
+es-ES-ElviraNeural	ancestro
+es-ES-ElviraNeural	cena familiar
+es-ES-ElviraNeural	cultura
+es-ES-ElviraNeural	tradicional
+es-ES-ElviraNeural	aniversario
+es-ES-ElviraNeural	boda
+es-ES-ElviraNeural	templo taoísta
+es-ES-ElviraNeural	peregrinación
+es-ES-ElviraNeural	paseo de linternas
+es-ES-ElviraNeural	San Valentín
+es-ES-ElviraNeural	ofrenda de incienso
+es-ES-ElviraNeural	ritual
+es-ES-ElviraNeural	quema de papel moneda
+es-ES-ElviraNeural	dinero espiritual
+es-ES-ElviraNeural	barco de dragón
+es-ES-ElviraNeural	lavarse
+es-ES-ElviraNeural	competencia de botes
+es-ES-ElviraNeural	vestirse
+es-ES-ElviraNeural	afeitarse
+es-ES-ElviraNeural	ponerse
+es-ES-ElviraNeural	quitarse
+es-ES-ElviraNeural	acostarse
+es-ES-ElviraNeural	maquillarse
+es-ES-ElviraNeural	llamarse
+es-ES-ElviraNeural	divertirse
+es-ES-ElviraNeural	relajarse
+es-ES-ElviraNeural	vestido
+es-ES-ElviraNeural	despierto
+es-ES-ElviraNeural	levantado
+es-ES-ElviraNeural	tumbado
+es-ES-ElviraNeural	ocupado
+es-ES-ElviraNeural	agachado
+es-ES-ElviraNeural	cerrado
+es-ES-ElviraNeural	concentrado
