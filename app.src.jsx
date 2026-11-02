@@ -628,6 +628,12 @@ const POINTS_FULL_WEEK_BONUS = 50;
 // POINTS_STAGE_COMPLETE(10)。配對遊戲取代了每日隨堂測驗在地圖上的入口
 // 位置，所以直接延續同一組數字，不重新調整。
 const POINTS_MATCH_GAME = 15;
+// v4.24.0: ser/estar 12 選 1 練習——一輪 10 題,每天第一次完成拿 10 點(之後
+// 可以無限次重玩,只是不再給點數,避免刷點數解鎖章節)。
+const POINTS_SER_ESTAR = 10;
+const SER_ESTAR_ROUND = 10;
+const SER_FORMS = ["soy", "eres", "es", "somos", "sois", "son"];
+const ESTAR_FORMS = ["estoy", "estás", "está", "estamos", "estáis", "están"];
 // 每場配對遊戲固定 8 組(16 張卡片)，選擇「固定 8 組」而非像 Duolingo demo
 // 一樣的 5 組，理由是池子夠大時挑戰性更高。
 const MATCH_PAIR_COUNT = 8;
@@ -874,6 +880,10 @@ function SpanishVocab() {
   // 「配對遊戲」今天玩過沒有——同樣是「每天限一次、拿一次點數」的入口，
   // 存進同一個 localStorage 物件。
   const [matchGameDate, setMatchGameDate] = useState(savedState.matchGameDate || null);
+  // v4.24.0: ser/estar 練習——serEstarDate 存進 localStorage(判斷今天拿過點數沒);
+  // seState 是一輪練習的暫存狀態,不存檔。
+  const [serEstarDate, setSerEstarDate] = useState(savedState.serEstarDate || null);
+  const [seState, setSeState] = useState(null); // { queue, qIndex, firstTry, selected, showFeedback, earned }
 
   // ---------------------------------------------------------------------
   // v4.20.0(改動H2): 代名詞變化練習模組專用 state。刻意完全獨立於上面的
@@ -893,12 +903,12 @@ function SpanishVocab() {
     try {
       localStorage.setItem(
         LOCAL_STORAGE_KEY,
-        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate })
+        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate })
       );
     } catch (e) {
       /* localStorage unavailable (private mode / storage full) — progress just won't persist */
     }
-  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate]);
+  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate]);
 
   // Transient "還差 X 點解鎖" banner shown when tapping a locked level/chapter.
   // Auto-dismisses so it doesn't require an extra tap to clear.
@@ -1179,6 +1189,13 @@ function SpanishVocab() {
   // 大小。
   const matchReady = learnedWordPool.length >= MATCH_PAIR_COUNT;
   const matchDoneToday = matchGameDate === todayStr();
+
+  // v4.24.0: ser/estar 練習——從 SER_ESTAR_PRACTICE 隨機抽 SER_ESTAR_ROUND 題。
+  const startSerEstar = () => {
+    const picked = shuffle(SER_ESTAR_PRACTICE).slice(0, SER_ESTAR_ROUND).map((q) => ({ ...q, retry: false }));
+    setSeState({ queue: picked, qIndex: 0, firstTry: 0, selected: null, showFeedback: false, earned: 0 });
+    setScreen("serEstar");
+  };
 
   const startMatchGame = () => {
     if (!matchReady || matchDoneToday) return;
@@ -3534,7 +3551,7 @@ function SpanishVocab() {
           </Section>
 
           <Section title="📚 圖書館與代名詞變化練習">
-            點頂部書本圖示可以打開「圖書館」,裡面是字母表、發音規則、人稱代名詞/所有格/反身代名詞/疑問詞的參考表,以及「代名詞變化練習」——選一個動詞,分三層練習現在式變化、所有格填空、疑問詞與間接受語填空。
+            點頂部書本圖示可以打開「圖書館」,裡面是字母表、發音規則、人稱代名詞/所有格/反身代名詞/疑問詞的參考表,以及「代名詞變化練習」——選一個動詞,分三層練習現在式變化、所有格填空、疑問詞與間接受語填空。「ser / estar 練習」每輪 10 題,從 12 個 ser/estar 變化中選出正確的一個,每天第一次完成拿 10 點。
             <br />
             <br />
             這個練習模組是獨立的教學小工具,不計分、不影響點數或複習排程,單純讓你多練習文法規則。
@@ -3931,11 +3948,244 @@ function SpanishVocab() {
               開始練習
             </button>
           </Section>
+
+          <Section title="⚖️ ser / estar 練習">
+            看句子選出正確的動詞變化,12 個選項(ser 6 個 + estar 6 個)一次練到「用哪個動詞」跟「主詞配哪個變位」。一輪 10 題,答錯的題目會在最後再出一次。
+            {serEstarDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_SER_ESTAR} 點。`}
+            <button
+              onClick={startSerEstar}
+              style={{
+                display: "block",
+                marginTop: "0.7rem",
+                width: "100%",
+                padding: "0.7rem",
+                borderRadius: "0.7rem",
+                border: "none",
+                background: "#E07A5F",
+                color: "#FDF6EC",
+                fontWeight: 700,
+                fontSize: "0.85rem",
+                cursor: "pointer",
+              }}
+            >
+              開始練習
+            </button>
+          </Section>
         </div>
       </div>
     );
   }
 
+
+  // ---------------------------------------------------------------------
+  // Screen: SER / ESTAR 練習 (v4.24.0)
+  //
+  // 跟代名詞變化練習一樣是獨立模組:不接 SRS、不寫錯題本。唯一會寫入的是
+  // 點數 + serEstarDate(每天第一次完成拿點數)。計分只算「第一次就答對」的題數,
+  // 答錯的題目會補一次到隊伍最後(retry:true),補答不再重複補、也不計分。
+  // ---------------------------------------------------------------------
+  if (screen === "serEstar" && seState) {
+    const total = seState.queue.filter((q) => !q.retry).length;
+    const done = seState.qIndex >= seState.queue.length;
+
+    if (done) {
+      const pct = Math.round((seState.firstTry / total) * 100);
+      return (
+        <div
+          style={{
+            minHeight: "100vh",
+            background: "#FDF6EC",
+            fontFamily: "'Inter', sans-serif",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "2rem",
+          }}
+        >
+          <div style={{ background: "#F9F1E6", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
+            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "#3A2E1F" }}>
+              ser / estar 練習結果
+            </div>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "#B85C2E", marginTop: "1rem" }}>
+              {seState.firstTry} / {total}
+            </div>
+            <div style={{ fontSize: "0.78rem", color: "#8A7A5E", marginTop: "0.3rem" }}>第一次就答對 {pct}%</div>
+            <div style={{ fontSize: "0.85rem", color: "#5B7F5A", fontWeight: 700, marginTop: "0.9rem" }}>
+              {seState.earned > 0 ? `+${seState.earned} 點` : "今天的點數已經拿過了"}
+            </div>
+            <button
+              onClick={startSerEstar}
+              style={{ marginTop: "1.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "none", background: "#3A2E1F", color: "#F5EFE0", fontWeight: 700, cursor: "pointer" }}
+            >
+              再練一輪
+            </button>
+            <button
+              onClick={() => {
+                setSeState(null);
+                setScreen("library");
+              }}
+              style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid #D8CBA8", background: "transparent", color: "#8A7A5E", fontWeight: 600, cursor: "pointer" }}
+            >
+              回圖書館
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    const q = seState.queue[seState.qIndex];
+    const isLast = seState.qIndex + 1 >= seState.queue.length;
+    const [before, after] = q.sentence.split("___");
+
+    const choose = (form) => {
+      if (seState.showFeedback) return;
+      const ok = form === q.answer;
+      setSeState((prev) => {
+        const queue = [...prev.queue];
+        if (!ok && !q.retry) queue.push({ ...q, retry: true });
+        return {
+          ...prev,
+          queue,
+          selected: form,
+          showFeedback: true,
+          firstTry: prev.firstTry + (ok && !q.retry ? 1 : 0),
+        };
+      });
+    };
+    const next = () => {
+      const finishing = seState.qIndex + 1 >= seState.queue.length;
+      const award = finishing && serEstarDate !== todayStr();
+      if (award) {
+        setPoints((p) => p + POINTS_SER_ESTAR);
+        setSerEstarDate(todayStr());
+      }
+      setSeState((prev) => ({
+        ...prev,
+        qIndex: prev.qIndex + 1,
+        selected: null,
+        showFeedback: false,
+        earned: award ? POINTS_SER_ESTAR : prev.earned,
+      }));
+    };
+
+    const FormButton = ({ form }) => {
+      let bg = "#F9F1E6";
+      let border = "#ECDFCA";
+      let color = "#3A2E1F";
+      if (seState.showFeedback) {
+        if (form === q.answer) {
+          bg = "#7D9471";
+          border = "#5B7F5A";
+          color = "#FDF6EC";
+        } else if (form === seState.selected) {
+          bg = "#C0392B";
+          border = "#96291D";
+          color = "#FDF6EC";
+        }
+      }
+      return (
+        <button
+          onClick={() => choose(form)}
+          style={{
+            padding: "0.7rem 0.4rem",
+            borderRadius: "0.7rem",
+            border: `1.5px solid ${border}`,
+            background: bg,
+            color,
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontWeight: 700,
+            fontSize: "0.95rem",
+            cursor: "pointer",
+          }}
+        >
+          {form}
+        </button>
+      );
+    };
+    const Column = ({ label, forms }) => (
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+        <div style={{ textAlign: "center", fontSize: "0.72rem", fontWeight: 700, color: "#B5674F", letterSpacing: "0.08em" }}>{label}</div>
+        {forms.map((f) => (
+          <FormButton key={f} form={f} />
+        ))}
+      </div>
+    );
+
+    return (
+      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
+        <TopBar
+          title="ser / estar 練習"
+          onBack={() => {
+            setSeState(null);
+            setScreen("library");
+          }}
+        />
+        <div style={{ padding: "0 1.25rem" }}>
+          <div style={{ fontSize: "0.75rem", color: "#A99B85", marginBottom: "0.6rem" }}>
+            {q.retry ? "再試一次" : `第 ${Math.min(seState.qIndex + 1, total)} / ${total} 題`}
+          </div>
+          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.2rem", color: "#3A2E1F", lineHeight: 1.5 }}>
+            {before}
+            <span
+              style={{
+                display: "inline-block",
+                minWidth: "3.5rem",
+                borderBottom: "2px solid #E07A5F",
+                textAlign: "center",
+                color: seState.showFeedback ? "#5B7F5A" : "#E07A5F",
+              }}
+            >
+              {seState.showFeedback ? q.answer : "?"}
+            </span>
+            {after}
+          </div>
+          <div style={{ fontSize: "0.8rem", color: "#8A7A5E", margin: "0.35rem 0 1.1rem" }}>{q.zh}</div>
+
+          <div style={{ display: "flex", gap: "0.6rem" }}>
+            <Column label="SER" forms={SER_FORMS} />
+            <Column label="ESTAR" forms={ESTAR_FORMS} />
+          </div>
+
+          {seState.showFeedback && (
+            <React.Fragment>
+              <div
+                style={{
+                  marginTop: "1rem",
+                  padding: "0.7rem 0.9rem",
+                  borderRadius: "0.7rem",
+                  background: seState.selected === q.answer ? "#E3EEE1" : "#F5E0D0",
+                  fontSize: "0.82rem",
+                  color: "#3A2E1F",
+                  lineHeight: 1.6,
+                }}
+              >
+                <b>{seState.selected === q.answer ? "答對了!" : `正解是 ${q.answer}`}</b>
+                {"  "}
+                {q.reason}
+              </div>
+              <button
+                onClick={next}
+                style={{
+                  marginTop: "0.9rem",
+                  width: "100%",
+                  padding: "0.75rem",
+                  borderRadius: "0.7rem",
+                  border: "none",
+                  background: "#3A2E1F",
+                  color: "#F5EFE0",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                {isLast ? "查看結果" : "下一題"}
+              </button>
+            </React.Fragment>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   // ---------------------------------------------------------------------
   // Screen: PRONOUN LAB (v4.20.0 改動H2:三層代名詞變化練習模組)

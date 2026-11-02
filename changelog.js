@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.23.0";
+const APP_VERSION = "v4.24.0";
 const APP_UPDATED = "2026-11-02";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.24.0",
+    date: "2026-11-02",
+    notes: "【發音音檔全面更新】全部 3,624 個單字的音檔從 espeak-ng 機械音換成微軟神經網路語音(Edge TTS),聽起來接近真人;原本缺音檔的 124 個字(包含 v4.23.0 新增的國家、日常作息單字與代名詞卡)也一起補齊。【新練習:ser / estar 12 選 1】圖書館「代名詞變化練習」下方新增入口。看句子選出正確的動詞變化,12 個選項分成 ser、estar 兩欄,一次練到「用哪個動詞」跟「主詞配哪個變位」;答完顯示正解和一行解析(例如「身體狀況 → estar」)。一輪從 62 題題庫隨機抽 10 題,答錯的題目會在最後再出一次(補答不計分);每天第一次完成拿 10 點,之後可以無限次重玩但不再給點數。跟代名詞變化練習一樣是獨立模組,不影響複習排程和錯題本。",
+  },
   {
     version: "v4.23.0",
     date: "2026-11-02",
