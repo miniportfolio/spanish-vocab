@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.22.0";
-const APP_UPDATED = "2026-09-10";
+const APP_VERSION = "v4.23.0";
+const APP_UPDATED = "2026-11-02";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.23.0",
+    date: "2026-11-02",
+    notes: "新增國家單字、日常作息主題與四張文法卡(批次 A+B)。【國家名稱】主題從 12 個國名擴充到 96 筆:新增 36 國(含台灣、韓國、日本、英國、歐洲與中南美、非洲國家),並為全部 48 國加上國籍形容詞(寫成「陽性 / 陰性」,陰陽同形的只寫一個),補充說明欄標出變化規則和該國語言;國名和國籍成對排列,同一小關一起學。講義上不精確的地方已修正:Inglaterra 只是英格蘭(整個英國是 Reino Unido / británico)、沙烏地國籍是 saudí(árabe 是民族與語言)、現代以色列國民用 israelí。【新主題:日常作息與狀態】15 個反身動詞(起床、淋浴、穿衣、上床睡覺等,變根動詞在補充說明標出)+ 15 個搭配 estar 的狀態形容詞(sentado、acostado、despierto、cansado、ocupado 等),串起「me siento(我坐下)→ estoy sentada(我坐著)」。【圖書館】新增第三排「文法規則」:ser 與 estar、反身動詞、動詞變形容詞(過去分詞)、國籍與語言(含英國/美國說法小筆記)。【代名詞變化練習】新增 5 個反身動詞(levantarse、ducharse、acostarse、vestirse、sentarse)。另外先建好 62 題 ser/estar 填空題庫(grammar_bank.js 的 SER_ESTAR_PRACTICE),供下一版「12 選 1」題型使用,這一版畫面上還不會出現。新加的單字暫時沒有預錄音檔,會自動改用瀏覽器內建語音。",
+  },
   {
     version: "v4.22.0",
     date: "2026-09-10",

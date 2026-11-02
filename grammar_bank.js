@@ -373,3 +373,248 @@ const CONJUGATION_VERBS = [
     forms: { yo: "me llamo", tu: "te llamas", el: "se llama", nosotros: "nos llamamos", vosotros: "os llamáis", ellos: "se llaman" },
   },
 ];
+
+// ===========================================================================
+// v4.23.0: 圖書館「文法規則」卡片(第三排 pill)。四組都用跟 PRONUNCIATION_RULES
+// 一樣的 { title, body, examples } 格式,由 app.js 裡同一個通用渲染函式顯示——
+// 之後要加新的文法卡,只要在這裡新增一個陣列 + 在 LIBRARY_TOPICS 加一行設定。
+// ===========================================================================
+
+const GRAMMAR_SER_ESTAR = [
+  {
+    title: "口訣：ser 是「是什麼」，estar 是「怎麼樣、在哪裡」",
+    body: "ser 描述本質、不太會變的事；estar 描述當下的狀態、會變的事，以及位置。",
+    examples: ["Soy profesora.(我是老師)", "Estoy cansada.(我現在很累)"],
+  },
+  {
+    title: "用 ser 的情況",
+    body: "身分、職業、國籍、個性、外貌、材質、所有權、日期、星期、時間。",
+    examples: ["Soy taiwanesa.", "Hoy es lunes.", "Son las siete y media.", "Esos son mis libros."],
+  },
+  {
+    title: "用 estar 的情況",
+    body: "情緒、身體狀況、位置、進行中的動作(estar + -ando/-iendo)、動作完成後的狀態(estar + 過去分詞)。",
+    examples: ["Estoy contenta.", "Mi hermano está enfermo.", "Luis está haciendo los deberes.", "Los niños están sentados."],
+  },
+  {
+    title: "易錯①：位置一律用 estar，就算永遠不會動",
+    body: "城市、國家、建築物的位置都用 estar。但「是首都」是身分，用 ser。",
+    examples: ["Lima está en Perú.", "Lima es la capital de Perú.", "El hotel está en la plaza."],
+  },
+  {
+    title: "易錯②：說時間用 son，只有一點用 es",
+    body: "時間後面的數字是複數，所以動詞跟著用複數 son；一點(la una)才用單數 es。",
+    examples: ["Son las once y media.", "Es la una."],
+  },
+  {
+    title: "易錯③：同一個形容詞，ser / estar 意思不同",
+    body: "rico：es rico(有錢) / está rico(好吃)。bueno：es bueno(品質好、人好) / está bueno(好吃)。guapo：es guapa(本來就漂亮) / está guapa(今天特別漂亮)。listo：es listo(聰明) / está listo(準備好了)。aburrido：es aburrido(很無聊的人或事) / está aburrido(感到無聊)。",
+    examples: ["Felipe es rico.", "La paella está rica."],
+  },
+  {
+    title: "變化表",
+    body: "ser：soy, eres, es, somos, sois, son。estar：estoy, estás, está, estamos, estáis, están。",
+    examples: [],
+  },
+];
+
+const GRAMMAR_REFLEXIVE = [
+  {
+    title: "什麼是反身動詞",
+    body: "做動作的人＝承受動作的人。原形結尾有 -se(lavarse、levantarse)，變位時把 -se 換成跟主詞對應的反身代名詞，放在動詞前面。",
+    examples: ["lavar(洗東西) → lavarse(洗自己)"],
+  },
+  {
+    title: "公式：反身代名詞 + 一般變位",
+    body: "yo me / tú te / él・ella・usted se / nosotros nos / vosotros os / ellos・ustedes se。動詞本身照一般規則變位。",
+    examples: ["me lavo", "te lavas", "se lava", "nos lavamos", "os laváis", "se lavan"],
+  },
+  {
+    title: "變根動詞要特別記",
+    body: "常用反身動詞裡有幾個是變根動詞，nosotros 和 vosotros 不變根。",
+    examples: ["acostarse → me acuesto", "despertarse → me despierto", "vestirse → me visto", "sentarse → me siento", "divertirse → me divierto"],
+  },
+  {
+    title: "身體部位用定冠詞，不用所有格",
+    body: "反身代名詞已經說明是「自己的」，所以身體部位前面用 el/la/los/las。",
+    examples: ["Me lavo las manos.(不說 mis manos)", "Se cepilla los dientes."],
+  },
+  {
+    title: "原形和命令句：代名詞接在動詞後面",
+    body: "跟原形動詞一起用時，代名詞可以接在原形後面；肯定命令句則一定接在後面。",
+    examples: ["Voy a ducharme.", "¡Siéntate!", "¡Levántate ya!"],
+  },
+  {
+    title: "加不加 se，意思不同",
+    body: "沒有 se 是對別人或東西做；有 se 是對自己做。",
+    examples: ["Lavo el coche.(洗車) / Me lavo.(洗澡)", "Acuesto al bebé.(哄寶寶睡) / Me acuesto.(我去睡)"],
+  },
+  {
+    title: "小提醒：desayunar 不是反身動詞",
+    body: "desayunar(吃早餐)、cenar(吃晚餐)、comer 一般不加 se。講義上的 nos desayunamos 不是標準說法，說 desayunamos 就好。",
+    examples: ["Desayunamos a las ocho."],
+  },
+];
+
+const GRAMMAR_PARTICIPLE = [
+  {
+    title: "動詞變形容詞：過去分詞",
+    body: "-ar 動詞 → -ado；-er / -ir 動詞 → -ido。當形容詞用時，要跟名詞的陰陽性、單複數一致(-o / -a / -os / -as)。",
+    examples: ["cansar → cansado", "ocupar → ocupado", "aburrir → aburrido", "La silla está ocupada.", "Estamos cansadas."],
+  },
+  {
+    title: "動作 → 狀態：反身動詞 + estar",
+    body: "反身動詞描述「做這個動作」，estar + 過去分詞描述「動作完成後的狀態」。",
+    examples: ["Me siento.(我坐下) → Estoy sentada.(我坐著)", "Me visto. → Estoy vestido.", "Me acuesto. → Estoy acostado."],
+  },
+  {
+    title: "情緒和身體狀態最常用",
+    body: "這類形容詞大多搭配 estar，因為描述的是會變的狀態。",
+    examples: ["Estoy preocupado.", "El perro está asustado.", "Estoy cansada.", "El profesor está concentrado."],
+  },
+  {
+    title: "不規則的過去分詞",
+    body: "少數常用動詞的過去分詞不照 -ado / -ido 規則，要另外記。",
+    examples: ["abrir → abierto", "despertar → despierto(狀態)", "escribir → escrito", "hacer → hecho", "romper → roto", "ver → visto", "poner → puesto", "volver → vuelto", "decir → dicho", "morir → muerto"],
+  },
+];
+
+const GRAMMAR_NATIONALITY = [
+  {
+    title: "兩種說法：來自哪裡 / 是哪國人",
+    body: "ser de + 國名(來自)，或 ser + 國籍形容詞(是…人)。國籍、語言都用 ser，因為是身分。",
+    examples: ["Soy de Taiwán.", "Soy taiwanesa."],
+  },
+  {
+    title: "國名大寫，國籍和語言小寫",
+    body: "這點跟英文不同：只有國名大寫，國籍形容詞和語言都小寫。",
+    examples: ["España → español", "Japón → japonés"],
+  },
+  {
+    title: "變化①：-o 結尾改 -a",
+    body: "最常見的類型。",
+    examples: ["mexicano / mexicana", "italiano / italiana", "chino / china"],
+  },
+  {
+    title: "變化②：子音結尾加 -a，並拿掉重音符號",
+    body: "-és、-án 結尾的字，陰性加 -a 之後重音位置自然落在倒數第二音節，所以不用再寫重音符號。複數也一樣拿掉：franceses、alemanes。",
+    examples: ["francés / francesa", "alemán / alemana", "japonés / japonesa", "español / española"],
+  },
+  {
+    title: "變化③：陰陽同形",
+    body: "-e、-a、-í 結尾的國籍形容詞不分陰陽性，只改冠詞。",
+    examples: ["canadiense", "estadounidense", "costarricense", "belga", "marroquí", "israelí"],
+  },
+  {
+    title: "語言＝ el + 陽性形",
+    body: "語言一律是陽性名詞，用陽性形加冠詞 el。注意國籍不等於語言：巴西說 portugués，墨西哥說 español。",
+    examples: ["el español", "el chino", "el japonés", "Hablo inglés.(說某語言時常省略冠詞)"],
+  },
+  {
+    title: "英國：三個層次",
+    body: "Reino Unido(聯合王國)＝整個國家，國籍 británico/a。Gran Bretaña(大不列顛)＝英格蘭＋蘇格蘭＋威爾斯，不含北愛爾蘭，國籍也用 británico/a。Inglaterra 只是英格蘭，國籍 inglés/a。蘇格蘭人 escocés/a、威爾斯人 galés/a 不一定喜歡被叫 inglés。語言一律是 el inglés。",
+    examples: ["Londres es la capital del Reino Unido.", "Soy escocés, no inglés."],
+  },
+  {
+    title: "美國：用 estadounidense 最安全",
+    body: "estadounidense 最正式、陰陽同形。americano/a 在西班牙很常用，但在拉丁美洲 América 指整個美洲，他們也是 americanos，所以可能聽起來把美洲據為己有。norteamericano/a 也常見，但技術上也包含加拿大和墨西哥。國名可寫 (los) Estados Unidos，縮寫 EE. UU.。",
+    examples: ["Mi jefe es estadounidense."],
+  },
+];
+
+// ===========================================================================
+// v4.23.0: ser / estar 填空題庫(之後「ser/estar 12 選 1」題型使用)。
+// 選項設計:ser 的 6 個變位 + estar 的 6 個變位,共 12 個按鈕,一次同時練
+// 「該用哪個動詞」跟「主詞對應哪個變位」。每題答案唯一;刻意避開 ser/estar
+// 都通的句子(例如 El café es/está bueno)。reason 是答對/答錯後顯示的解析。
+// 題目來源:課堂講義 + 補充題(國籍、反身動作後的狀態等這次新增的內容)。
+// ===========================================================================
+const SER_ESTAR_PRACTICE = [
+  { sentence: "Yo ___ profesora de español.", answer: "soy", zh: "我是西班牙文老師。", reason: "職業 → ser" },
+  { sentence: "María ___ cansada hoy.", answer: "está", zh: "María 今天很累。", reason: "暫時的身體狀態 → estar" },
+  { sentence: "Argelia ___ un país africano.", answer: "es", zh: "阿爾及利亞是非洲國家。", reason: "身分、本質 → ser" },
+  { sentence: "Nosotros ___ en clase.", answer: "estamos", zh: "我們在上課。", reason: "位置 → estar" },
+  { sentence: "Mi hermano ___ muy simpático.", answer: "es", zh: "我哥哥人很好。", reason: "個性 → ser" },
+  { sentence: "Hoy ___ lunes.", answer: "es", zh: "今天星期一。", reason: "星期、日期 → ser" },
+  { sentence: "Los alumnos ___ contentos.", answer: "están", zh: "學生們很開心。", reason: "情緒 → estar" },
+  { sentence: "Madrid ___ la capital de España.", answer: "es", zh: "馬德里是西班牙的首都。", reason: "「是首都」是身分 → ser" },
+  { sentence: "El café ___ caliente.", answer: "está", zh: "咖啡是熱的。", reason: "會變的狀態(會變涼)→ estar" },
+  { sentence: "Mis amigos ___ en casa.", answer: "están", zh: "我的朋友們在家。", reason: "位置 → estar" },
+  { sentence: "El invierno ___ una estación del año.", answer: "es", zh: "冬天是一年中的一個季節。", reason: "定義、本質 → ser" },
+  { sentence: "Mi hermana ___ enferma hoy.", answer: "está", zh: "我姊姊今天生病了。", reason: "身體狀況 → estar" },
+  { sentence: "La bicicleta roja ___ de mi amigo.", answer: "es", zh: "那台紅色腳踏車是我朋友的。", reason: "所有權 → ser" },
+  { sentence: "Los platos ___ encima de la mesa.", answer: "están", zh: "盤子在桌上。", reason: "位置 → estar" },
+  { sentence: "Mi cumpleaños ___ el 9 de junio.", answer: "es", zh: "我的生日是六月九日。", reason: "日期 → ser" },
+  { sentence: "Mi padre ___ haciendo la comida.", answer: "está", zh: "我爸爸正在做飯。", reason: "進行中的動作(estar + -ando/-iendo)→ estar" },
+  { sentence: "¿Todavía ___ las once y media?", answer: "son", zh: "還是十一點半嗎？", reason: "時間 → ser，而且要用複數 son" },
+  { sentence: "¿Por qué ___ agachado tú?", answer: "estás", zh: "你為什麼彎著腰？", reason: "姿勢、動作後的狀態 → estar" },
+  { sentence: "Tengo que madrugar porque ___ panadero.", answer: "soy", zh: "我得早起，因為我是麵包師傅。", reason: "職業 → ser" },
+  { sentence: "Te lo agradezco, tú ___ muy amable.", answer: "eres", zh: "謝謝你，你人真好。", reason: "個性 → ser" },
+  { sentence: "Hoy ___ triste porque no puedo ir a la fiesta.", answer: "estoy", zh: "我今天很難過，因為不能去派對。", reason: "情緒 → estar" },
+  { sentence: "San Valentín ___ el 14 de febrero.", answer: "es", zh: "情人節是二月十四日。", reason: "日期 → ser" },
+  { sentence: "Este queso ___ francés.", answer: "es", zh: "這個起司是法國的。", reason: "來源、國籍 → ser" },
+  { sentence: "Esta camiseta es muy bonita, pero hoy ___ sucia.", answer: "está", zh: "這件T恤很好看，但今天是髒的。", reason: "暫時的狀態 → estar" },
+  { sentence: "Silvia y yo ___ tumbadas porque estamos muy cansadas.", answer: "estamos", zh: "Silvia 和我躺著，因為我們很累。", reason: "姿勢 → estar；Silvia y yo = nosotras" },
+  { sentence: "¿Esas llaves no ___ tuyas?", answer: "son", zh: "那些鑰匙不是你的嗎？", reason: "所有權 → ser；主詞是 esas llaves(複數)" },
+  { sentence: "¿A qué ___ jugando vosotros?", answer: "estáis", zh: "你們在玩什麼？", reason: "進行中的動作 → estar" },
+  { sentence: "Mi hermano y yo ___ alemanes.", answer: "somos", zh: "我哥哥和我是德國人。", reason: "國籍 → ser；mi hermano y yo = nosotros" },
+  { sentence: "Vosotros ___ los más jóvenes.", answer: "sois", zh: "你們是最年輕的。", reason: "本質特徵 → ser" },
+  { sentence: "La mesa ___ cuadrada.", answer: "es", zh: "桌子是方的。", reason: "形狀、外觀 → ser" },
+  { sentence: "La mesa ___ limpia.", answer: "está", zh: "桌子是乾淨的。", reason: "會變的狀態 → estar" },
+  { sentence: "Nosotros ___ en Italia.", answer: "estamos", zh: "我們在義大利。", reason: "位置 → estar" },
+  { sentence: "Nosotros ___ italianos.", answer: "somos", zh: "我們是義大利人。", reason: "國籍 → ser" },
+  { sentence: "Claudia ___ guapa.", answer: "es", zh: "Claudia 長得很漂亮。", reason: "外貌 → ser" },
+  { sentence: "Claudia ___ resfriada.", answer: "está", zh: "Claudia 感冒了。", reason: "身體狀況 → estar" },
+  { sentence: "Felipe Castro ___ rico.", answer: "es", zh: "Felipe Castro 很有錢。", reason: "ser rico = 有錢" },
+  { sentence: "Felipe Castro ___ en California.", answer: "está", zh: "Felipe Castro 在加州。", reason: "位置 → estar" },
+  { sentence: "Lima ___ en Perú.", answer: "está", zh: "利馬在秘魯。", reason: "城市的位置也用 estar" },
+  { sentence: "El profesor ___ delgado.", answer: "es", zh: "老師很瘦。", reason: "外貌 → ser" },
+  { sentence: "El profesor ___ concentrado.", answer: "está", zh: "老師很專注。", reason: "當下的狀態 → estar" },
+  { sentence: "El hotel ___ en la plaza.", answer: "está", zh: "飯店在廣場上。", reason: "位置 → estar" },
+  { sentence: "El hotel ___ muy elegante.", answer: "es", zh: "這間飯店很高雅。", reason: "特徵 → ser" },
+  { sentence: "El ejercicio ___ fácil.", answer: "es", zh: "這個練習很簡單。", reason: "特徵 → ser" },
+  { sentence: "El ejercicio ___ en el libro.", answer: "está", zh: "這個練習在書裡。", reason: "位置 → estar" },
+  { sentence: "La silla ___ ocupada.", answer: "está", zh: "椅子有人坐了。", reason: "暫時的狀態 → estar" },
+  { sentence: "La silla ___ roja.", answer: "es", zh: "椅子是紅色的。", reason: "顏色(本身的特徵)→ ser" },
+  { sentence: "Ellos ___ alemanes.", answer: "son", zh: "他們是德國人。", reason: "國籍 → ser" },
+  { sentence: "Ellos ___ en Alemania.", answer: "están", zh: "他們在德國。", reason: "位置 → estar" },
+  { sentence: "Yo ___ preocupado.", answer: "estoy", zh: "我很擔心。", reason: "情緒 → estar" },
+  { sentence: "Yo ___ rubio.", answer: "soy", zh: "我是金髮。", reason: "外貌 → ser" },
+  { sentence: "Yo ___ de Taiwán.", answer: "soy", zh: "我來自台灣。", reason: "ser de = 來自哪裡(出身)" },
+  { sentence: "Tú ___ japonesa, ¿verdad?", answer: "eres", zh: "妳是日本人，對吧？", reason: "國籍 → ser" },
+  { sentence: "Mi amiga ___ brasileña, pero vive en Lisboa.", answer: "es", zh: "我朋友是巴西人，但住在里斯本。", reason: "國籍 → ser" },
+  { sentence: "Ustedes ___ canadienses.", answer: "son", zh: "您們是加拿大人。", reason: "國籍 → ser；ustedes 用第三人稱複數" },
+  { sentence: "Es tarde y los niños ya ___ acostados.", answer: "están", zh: "很晚了，孩子們已經躺下睡了。", reason: "動作完成後的狀態(estar + 過去分詞)" },
+  { sentence: "¿Tú ya ___ vestida? Nos vamos.", answer: "estás", zh: "妳穿好衣服了嗎？我們要走了。", reason: "動作完成後的狀態 → estar" },
+  { sentence: "Son las dos de la mañana y yo todavía ___ despierta.", answer: "estoy", zh: "凌晨兩點了，我還醒著。", reason: "狀態 → estar(despierto 是不規則形)" },
+  { sentence: "Esta paella ___ muy rica.", answer: "está", zh: "這份海鮮飯很好吃。", reason: "estar rico = 好吃(ser rico 是有錢)" },
+  { sentence: "La tienda ___ cerrada los domingos.", answer: "está", zh: "這家店星期天關門。", reason: "開關狀態 → estar" },
+  { sentence: "Vosotros ___ muy cansados después del viaje.", answer: "estáis", zh: "你們旅行後很累。", reason: "暫時的狀態 → estar" },
+  { sentence: "Nosotras ___ hermanas gemelas.", answer: "somos", zh: "我們是雙胞胎姊妹。", reason: "身分、關係 → ser" },
+  { sentence: "Es la una y el museo ___ abierto.", answer: "está", zh: "現在一點，博物館開著。", reason: "開關狀態 → estar" },
+];
+
+// v4.23.0: 代名詞變化練習新增的反身動詞(全部是講義上的常用字,含三個變根動詞)。
+// 用 push 加進上面的 CONJUGATION_VERBS,這樣原本陣列裡的資料完全不用動。
+CONJUGATION_VERBS.push(
+  {
+    es: "levantarse", zh: "起床（反身動詞）", type: "反身動詞",
+    forms: { yo: "me levanto", tu: "te levantas", el: "se levanta", nosotros: "nos levantamos", vosotros: "os levantáis", ellos: "se levantan" },
+  },
+  {
+    es: "ducharse", zh: "淋浴（反身動詞）", type: "反身動詞",
+    forms: { yo: "me ducho", tu: "te duchas", el: "se ducha", nosotros: "nos duchamos", vosotros: "os ducháis", ellos: "se duchan" },
+  },
+  {
+    es: "acostarse", zh: "上床睡覺（反身＋變根 o→ue）", type: "反身動詞",
+    forms: { yo: "me acuesto", tu: "te acuestas", el: "se acuesta", nosotros: "nos acostamos", vosotros: "os acostáis", ellos: "se acuestan" },
+  },
+  {
+    es: "vestirse", zh: "穿衣服（反身＋變根 e→i）", type: "反身動詞",
+    forms: { yo: "me visto", tu: "te vistes", el: "se viste", nosotros: "nos vestimos", vosotros: "os vestís", ellos: "se visten" },
+  },
+  {
+    es: "sentarse", zh: "坐下（反身＋變根 e→ie）", type: "反身動詞",
+    forms: { yo: "me siento", tu: "te sientas", el: "se sienta", nosotros: "nos sentamos", vosotros: "os sentáis", ellos: "se sientan" },
+  }
+);

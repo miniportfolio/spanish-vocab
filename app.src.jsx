@@ -200,6 +200,37 @@ const IconReflexive = (props) =>
     React.createElement("path", { d: "M6 21 v-4 h4" })
   );
 
+// v4.23.0: 「文法規則」那排 pill 用的線條圖示(跟上面的圖示同一個 Icon 外框)。
+const IconScale = (props) =>
+  React.createElement(
+    Icon,
+    props,
+    React.createElement("path", { d: "M12 3 v18" }),
+    React.createElement("path", { d: "M5 7 h14" }),
+    React.createElement("path", { d: "M5 7 l-3 7 a3 3 0 0 0 6 0 z" }),
+    React.createElement("path", { d: "M19 7 l-3 7 a3 3 0 0 0 6 0 z" }),
+    React.createElement("path", { d: "M8 21 h8" })
+  );
+
+const IconArrowState = (props) =>
+  React.createElement(
+    Icon,
+    props,
+    React.createElement("circle", { cx: 5, cy: 12, r: 2 }),
+    React.createElement("path", { d: "M9 12 h8" }),
+    React.createElement("path", { d: "M14 9 l3 3 l-3 3" }),
+    React.createElement("rect", { x: 18, y: 9, width: 4, height: 6, rx: 1 })
+  );
+
+const IconGlobe = (props) =>
+  React.createElement(
+    Icon,
+    props,
+    React.createElement("circle", { cx: 12, cy: 12, r: 9 }),
+    React.createElement("path", { d: "M3 12 h18" }),
+    React.createElement("path", { d: "M12 3 a14 14 0 0 1 0 18 a14 14 0 0 1 0 -18" })
+  );
+
 const IconInvertedQuestion = ({ size = 16, color = "currentColor", ...props }) =>
   React.createElement(
     "svg",
@@ -338,6 +369,7 @@ const THEMES = [
   "ciudad",
   "descripciones",
   "ocio",
+  "rutina",
 ];
 
 const THEME_INFO = {
@@ -366,6 +398,8 @@ const THEME_INFO = {
   ciudad: { label: "城市與公共場所", icon: "🏙️", color: "#8A7B6B", light: "#EFEAE2" },
   descripciones: { label: "描述與形容", icon: "🎨", color: "#93567E", light: "#EEE0EA" },
   ocio: { label: "興趣、娛樂與休閒", icon: "🎮", color: "#C4832E", light: "#F5E5CC" },
+  // v4.23.0: 反身動詞(動作)+ estar 過去分詞(狀態)
+  rutina: { label: "日常作息與狀態", icon: "⏰", color: "#5E7A9E", light: "#E1E8F1" },
 };
 
 
@@ -3616,6 +3650,18 @@ function SpanishVocab() {
     // 分類設定：icon 用上面新增的線條圖示元件（取代 emoji），row 決定分成
     // 哪一排 pill（1 = 發音基礎，2 = 文法參考）。content 是一個 render
     // function，回傳該分類的內容（沿用原本各 Section 裡的內容，只是拆開）。
+    // v4.23.0: 通用「規則卡」渲染——跟發音規則同樣的 title/body/examples 格式。
+    const RuleCards = ({ rules }) =>
+      rules.map((r, i) => (
+        <div key={i} style={{ marginBottom: i < rules.length - 1 ? "0.85rem" : 0 }}>
+          <div style={{ fontWeight: 700, color: "#3A2E1F" }}>{r.title}</div>
+          <div>{r.body}</div>
+          {r.examples.length > 0 && (
+            <div style={{ color: "#8A7A5E", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
+          )}
+        </div>
+      ));
+
     const LIBRARY_TOPICS = [
       {
         key: "alphabet",
@@ -3787,6 +3833,12 @@ function SpanishVocab() {
           />
         ),
       },
+      // v4.23.0: 第三排「文法規則」。四張卡都用同一個 RuleCards 渲染,資料在
+      // grammar_bank.js(GRAMMAR_*),之後新增文法卡只要加資料 + 這裡一行設定。
+      { key: "serEstar", label: "ser 與 estar", row: 3, Icon: IconScale, content: () => <RuleCards rules={GRAMMAR_SER_ESTAR} /> },
+      { key: "reflexiveVerbs", label: "反身動詞", row: 3, Icon: IconReflexive, content: () => <RuleCards rules={GRAMMAR_REFLEXIVE} /> },
+      { key: "participle", label: "動詞變形容詞", row: 3, Icon: IconArrowState, content: () => <RuleCards rules={GRAMMAR_PARTICIPLE} /> },
+      { key: "nationality", label: "國籍與語言", row: 3, Icon: IconGlobe, content: () => <RuleCards rules={GRAMMAR_NATIONALITY} /> },
     ];
 
     // -----------------------------------------------------------------
@@ -3846,6 +3898,7 @@ function SpanishVocab() {
         <div style={{ padding: "0 1.25rem" }}>
           <PillRow rowNum={1} rowLabel="發音基礎" />
           <PillRow rowNum={2} rowLabel="文法參考" />
+          <PillRow rowNum={3} rowLabel="文法規則" />
 
           <Section title="✍️ 代名詞變化練習">
             分三層,由淺入深:①選一個動詞,測驗六個人稱的現在式變化。②動詞變化
