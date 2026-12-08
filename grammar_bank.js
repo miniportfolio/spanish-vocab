@@ -733,3 +733,148 @@ const ARTICLES_PRACTICE = [
   { type: "tf", cat: "contr", sentence: "Mis abuelos son de El Salvador.", zh: "我的祖父母來自薩爾瓦多。", ok: true, reason: "國名本身含 El,不縮合成 del,正確。" },
   { type: "tf", cat: "contr", sentence: "Vuelvo de la oficina.", zh: "我從辦公室回來。", ok: true, reason: "la 不會縮合,de la 正確。" },
 ];
+
+// ===========================================================================
+// v4.26.0: 形容詞與一致性(Los adjetivos / concordancia)——圖書館「文法規則」第三排的
+// 規則卡 + 一致性練習題庫。內容整理自課堂講義〈Gramática Visual 03/20〉España con Silvy
+// (A1–A2「Los adjetivos calificativos」、B1–B2「Posición del adjetivo y cambio de
+// significado」)與課堂練習卷(指示詞、所有格 Actividad 23–27)。
+// 註:講義所有格框寫「nuestra/nuestras → para nosotras」不正確,這裡依正確規則整理:
+// nuestro/a 跟「被擁有的東西」一致,跟擁有者性別無關。
+// ===========================================================================
+const GRAMMAR_ADJECTIVES = [
+  {
+    title: "一致性總原則(concordancia)",
+    body: "形容詞、指示詞、所有格都要跟名詞的「性別 + 單複數」一致。先看名詞是陽性還是陰性、單數還是複數,再決定修飾它的字長什麼樣子。",
+    examples: ["el coche rojo → los coches rojos", "la casa blanca → las casas blancas", "un chico simpático → unas chicas simpáticas"],
+  },
+  {
+    title: "性別變化:-o 改 -a,-e 和子音通常不變",
+    body: "-o 結尾的陰性改成 -a。-e 結尾、子音結尾(包含顏色 azul、verde)陰陽同形。例外要記:國籍子音結尾陰性要加 -a(español → española、francés → francesa,重音符號拿掉);-or 結尾形容人也加 -a(trabajador → trabajadora)。",
+    examples: ["alto / alta", "un chico inteligente / una chica inteligente", "un profesor español / una profesora española"],
+  },
+  {
+    title: "單複數:母音加 -s,子音加 -es",
+    body: "母音結尾加 -s;子音結尾加 -es;z 結尾改成 -ces。男女混合的一群人用陽性複數。",
+    examples: ["bonito → bonitos、grande → grandes", "fácil → fáciles、azul → azules", "feliz → felices", "mi hermano y mi hermana son altos"],
+  },
+  {
+    title: "位置:通常放名詞後面",
+    body: "形容詞一般放在名詞後面(描述特徵)。放前面多半是表達評價、強調。國籍、顏色、形狀、分類這四類固定放後面。",
+    examples: ["una casa grande(描述)/ una preciosa casa(評價)", "una profesora española、un vestido rojo、una mesa redonda、un problema económico"],
+  },
+  {
+    title: "放前放後意思不同(要硬背)",
+    body: "viejo:前 = 認識很久的,後 = 年紀大的。grande:前(gran)= 偉大的,後 = 高大的。pobre:前 = 可憐的,後 = 沒錢的。simple:前 = 只是,後 = 簡單的。cierto:前 = 某個,後 = 真實的。antiguo:前 = 以前的,後 = 古老的。nuevo:前 = 另一個(新換的),後 = 全新的。",
+    examples: ["un viejo amigo / un amigo viejo", "un gran hombre / un hombre grande", "cierta noticia / una noticia cierta"],
+  },
+  {
+    title: "字尾省略(apócope)",
+    body: "bueno、malo、primero、tercero 放在「陽性單數」名詞前面要去掉 -o(buen、mal、primer、tercer);陰性或放後面都不省略。grande 放在單數名詞前面,陰陽性都變成 gran。",
+    examples: ["un buen amigo / una buena idea", "el primer día / la primera vez", "un gran hombre / una gran oportunidad", "un chico bueno(放後面不省略)"],
+  },
+  {
+    title: "指示詞:este / ese / aquel",
+    body: "este 系列 = 這(離我近);ese 系列 = 那(離你近、中距離);aquel 系列 = 那(離兩個人都遠)。每組四種形式,跟名詞一致。esto / eso / aquello 是中性代名詞,不能直接接名詞。",
+    examples: ["este libro / esta mesa / estos alumnos / estas mochilas", "ese coche / esa casa / esos chicos / esas flores", "aquel árbol / aquella montaña / aquellos edificios / aquellas estrellas"],
+  },
+  {
+    title: "所有格:跟「被擁有的東西」一致",
+    body: "mi / tu / su 只看單複數(mi libro → mis libros)。nuestro / vuestro 有四種形式,性別跟著「東西」走,不是跟著擁有者:一群女生說「我們的社區」還是 nuestro barrio。所有格 tu 沒有重音(tú 才是「你」)。su / sus 可以是他、她、您、他們的。",
+    examples: ["nuestra casa、nuestros coches", "vuestro coche、vuestra clase", "Ellos tienen dos hermanos → sus hermanos"],
+  },
+  {
+    title: "5 秒判斷流程",
+    body: "① 名詞是陽性還是陰性?② 單數還是複數?③ 形容詞結尾是 -o、-e 還是子音(國籍、-or 例外)?④ 放在名詞前面嗎?→ 檢查 buen / gran 省略,以及意思會不會變。",
+    examples: ["✗ una casa bonito → ✓ una casa bonita", "✗ los coches rojo → ✓ los coches rojos"],
+  },
+];
+
+// 一致性練習題庫。type:"fill" = 填空選擇(options 由畫面打亂順序);type:"tf" = 判斷句子對錯
+// (ok 為正確與否,錯句附 fix);type:"mean" = 看句子選中文意思(options 為中文)。
+// cat 是規則分類(結果畫面依分類顯示答對率)。
+const AGREE_CATS = {
+  gen: "形容詞性別",
+  num: "形容詞單複數",
+  dem: "指示詞",
+  pos: "所有格",
+  apo: "字尾省略",
+  place: "位置與意思",
+};
+const AGREE_PRACTICE = [
+  // 形容詞性別
+  { type: "fill", cat: "gen", sentence: "La casa es ___.", zh: "房子很漂亮。", answer: "bonita", options: ["bonito", "bonita", "bonitos", "bonitas"], reason: "casa 是陰性單數,-o 結尾的形容詞改成 -a。" },
+  { type: "fill", cat: "gen", sentence: "Mi hermano es muy ___.", zh: "我哥哥很高。", answer: "alto", options: ["alto", "alta", "altos", "altas"], reason: "hermano 是陽性單數 → alto。" },
+  { type: "fill", cat: "gen", sentence: "Es una película ___.", zh: "這是一部有趣的電影。", answer: "interesante", options: ["interesante", "interesanta", "interesantes"], reason: "-e 結尾陰陽同形,沒有 interesanta 這個字。" },
+  { type: "fill", cat: "gen", sentence: "Llevo una camisa ___.", zh: "我穿一件綠色襯衫。", answer: "verde", options: ["verde", "verda", "verdes"], reason: "verde 是 -e 結尾,陰陽同形。" },
+  { type: "fill", cat: "gen", sentence: "Tengo una mesa ___.", zh: "我有一張藍色的桌子。", answer: "azul", options: ["azul", "azula", "azules"], reason: "子音結尾的顏色陰陽同形。" },
+  { type: "fill", cat: "gen", sentence: "Es una profesora ___.", zh: "她是一位西班牙籍老師。", answer: "española", options: ["español", "española", "españoles"], reason: "例外:國籍子音結尾,陰性要加 -a → española。" },
+  { type: "fill", cat: "gen", sentence: "Mi madre es muy ___.", zh: "我媽媽很勤奮。", answer: "trabajadora", options: ["trabajador", "trabajadora", "trabajadores"], reason: "例外:-or 結尾形容人,陰性加 -a → trabajadora。" },
+  { type: "fill", cat: "gen", sentence: "La puerta está ___.", zh: "門開著。", answer: "abierta", options: ["abierto", "abierta", "abiertos", "abiertas"], reason: "跟 estar 搭配也一樣要一致:puerta 陰性單數 → abierta。" },
+  { type: "tf", cat: "gen", sentence: "Una casa bonito.", zh: "一間漂亮的房子。", ok: false, fix: "Una casa bonita.", reason: "casa 陰性 → bonita。" },
+  { type: "tf", cat: "gen", sentence: "Una chica inteligente.", zh: "一個聰明的女生。", ok: true, reason: "inteligente 是 -e 結尾,陰陽同形,正確。" },
+  { type: "tf", cat: "gen", sentence: "Es una mujer francés.", zh: "她是一位法國女性。", ok: false, fix: "Es una mujer francesa.", reason: "國籍 -és 結尾,陰性是 -esa,而且重音符號拿掉。" },
+  // 形容詞單複數
+  { type: "fill", cat: "num", sentence: "Los coches son ___.", zh: "那些車是紅色的。", answer: "rojos", options: ["rojo", "roja", "rojos", "rojas"], reason: "coches 陽性複數 → rojos。" },
+  { type: "fill", cat: "num", sentence: "Unas casas ___.", zh: "幾間白色的房子。", answer: "blancas", options: ["blanco", "blanca", "blancos", "blancas"], reason: "casas 陰性複數 → blancas。" },
+  { type: "fill", cat: "num", sentence: "Los libros son ___.", zh: "這些書很有趣。", answer: "interesantes", options: ["interesante", "interesantes", "interesantos"], reason: "母音結尾加 -s,而且 -e 不變性別。" },
+  { type: "fill", cat: "num", sentence: "Las preguntas son ___.", zh: "問題很簡單。", answer: "fáciles", options: ["fácil", "fáciles", "fácils"], reason: "子音結尾加 -es → fáciles。" },
+  { type: "fill", cat: "num", sentence: "Tiene los ojos ___.", zh: "他有一雙藍眼睛。", answer: "azules", options: ["azul", "azules", "azuls"], reason: "子音結尾加 -es → azules。" },
+  { type: "fill", cat: "num", sentence: "Las chicas son ___.", zh: "女孩們很快樂。", answer: "felices", options: ["feliz", "felizes", "felices"], reason: "z 結尾的複數要改成 -ces。" },
+  { type: "fill", cat: "num", sentence: "Los niños están ___.", zh: "孩子們很開心。", answer: "contentos", options: ["contento", "contentos", "contentas"], reason: "niños 陽性複數 → contentos。" },
+  { type: "fill", cat: "num", sentence: "Mi hermano y mi hermana son ___.", zh: "我哥哥和我姊姊都很高。", answer: "altos", options: ["alto", "altos", "altas"], reason: "男女混合的一群人 → 陽性複數。" },
+  { type: "fill", cat: "num", sentence: "Tengo un coche ___.", zh: "我有一台藍色的車。", answer: "azul", options: ["azul", "azules"], reason: "coche 是單數,不用加 -es。" },
+  { type: "tf", cat: "num", sentence: "Los coches rojo.", zh: "紅色的車子(複數)。", ok: false, fix: "Los coches rojos.", reason: "名詞複數,形容詞也要複數。" },
+  { type: "tf", cat: "num", sentence: "Unas chicas simpáticas.", zh: "幾個親切的女生。", ok: true, reason: "陰性複數,一致,正確。" },
+  { type: "tf", cat: "num", sentence: "Unos libros interesante.", zh: "幾本有趣的書。", ok: false, fix: "Unos libros interesantes.", reason: "libros 複數 → interesantes。" },
+  // 指示詞
+  { type: "fill", cat: "dem", sentence: "___ libro es mío.", zh: "這本書是我的。", answer: "Este", options: ["Este", "Esta", "Estos", "Estas"], reason: "離我近 → este 系列;libro 陽性單數 → este。" },
+  { type: "fill", cat: "dem", sentence: "___ mochilas son nuevas.", zh: "這些背包是新的。", answer: "Estas", options: ["Este", "Esta", "Estos", "Estas"], reason: "mochilas 陰性複數 → estas。" },
+  { type: "fill", cat: "dem", sentence: "Me gusta ___ camisa que llevo.", zh: "我喜歡我身上穿的這件襯衫。", answer: "esta", options: ["esta", "esa", "aquella"], reason: "在我身上、離我最近 → este 系列。" },
+  { type: "fill", cat: "dem", sentence: "¿Cuánto cuesta ___ coche?", zh: "(你旁邊)那台車多少錢?", answer: "ese", options: ["ese", "esa", "esos", "esas"], reason: "離對方近 → ese 系列;coche 陽性單數 → ese。" },
+  { type: "fill", cat: "dem", sentence: "___ flores son preciosas.", zh: "(你那邊)那些花好漂亮。", answer: "Esas", options: ["Ese", "Esa", "Esos", "Esas"], reason: "flores 陰性複數 → esas。" },
+  { type: "fill", cat: "dem", sentence: "___ montaña es muy alta.", zh: "(遠處)那座山很高。", answer: "Aquella", options: ["Aquel", "Aquella", "Aquellos", "Aquellas"], reason: "很遠 → aquel 系列;montaña 陰性單數 → aquella。" },
+  { type: "fill", cat: "dem", sentence: "¿Ves ___ árbol?", zh: "你看到遠處那棵樹嗎?", answer: "aquel", options: ["aquel", "aquello", "aquella"], reason: "陽性單數是 aquel;aquello 是中性代名詞,不能接名詞。" },
+  { type: "fill", cat: "dem", sentence: "___ edificios son antiguos.", zh: "(遠處)那些建築很古老。", answer: "Aquellos", options: ["Aquel", "Aquella", "Aquellos", "Aquellas"], reason: "edificios 陽性複數 → aquellos。" },
+  { type: "tf", cat: "dem", sentence: "Esto libro es interesante.", zh: "這本書很有趣。", ok: false, fix: "Este libro es interesante.", reason: "esto 是中性代名詞,不能接名詞;陽性單數用 este。" },
+  { type: "tf", cat: "dem", sentence: "Esa casa es grande.", zh: "那間房子很大。", ok: true, reason: "casa 陰性單數 → esa,正確。" },
+  // 所有格
+  { type: "fill", cat: "pos", sentence: "Yo tengo un libro. Es ___ libro.", zh: "我有一本書。是我的書。", answer: "mi", options: ["mi", "mis", "tu", "su"], reason: "yo → mi;libro 單數 → mi。" },
+  { type: "fill", cat: "pos", sentence: "Tú tienes una mochila. Es ___ mochila.", zh: "你有一個背包。是你的背包。", answer: "tu", options: ["tu", "tú", "tus", "su"], reason: "所有格 tu 沒有重音;有重音的 tú 是代名詞「你」。" },
+  { type: "fill", cat: "pos", sentence: "María tiene un perro. Es ___ perro.", zh: "María 有一隻狗。是她的狗。", answer: "su", options: ["su", "sus", "tu", "mi"], reason: "她 → su;perro 單數 → su。" },
+  { type: "fill", cat: "pos", sentence: "Nosotros tenemos una casa. Es ___ casa.", zh: "我們有一間房子。是我們的房子。", answer: "nuestra", options: ["nuestro", "nuestra", "nuestros", "nuestras"], reason: "nuestro 系列跟 casa(陰性單數)一致 → nuestra,跟「我們」是男是女無關。" },
+  { type: "fill", cat: "pos", sentence: "Ana, Laura y yo vivimos aquí. Es ___ barrio.", zh: "Ana、Laura 和我(三個女生)住這裡。這是我們的社區。", answer: "nuestro", options: ["nuestro", "nuestra", "nuestros", "nuestras"], reason: "就算說話的都是女生,barrio 是陽性 → nuestro。性別看東西,不看擁有者。" },
+  { type: "fill", cat: "pos", sentence: "Pedro y yo tenemos dos coches. Son ___ coches.", zh: "Pedro 和我有兩台車。是我們的車。", answer: "nuestros", options: ["nuestro", "nuestra", "nuestros", "nuestras"], reason: "coches 陽性複數 → nuestros。" },
+  { type: "fill", cat: "pos", sentence: "Vosotros tenéis un coche. Es ___ coche.", zh: "你們有一台車。是你們的車。", answer: "vuestro", options: ["vuestro", "vuestra", "su", "tu"], reason: "vosotros → vuestro 系列;coche 陽性單數 → vuestro。" },
+  { type: "fill", cat: "pos", sentence: "Ellos tienen dos hermanos. Son ___ hermanos.", zh: "他們有兩個兄弟。是他們的兄弟。", answer: "sus", options: ["su", "sus", "tus", "nuestros"], reason: "ellos → su 系列;hermanos 複數 → sus。" },
+  { type: "fill", cat: "pos", sentence: "___ hermana es estudiante.", zh: "我妹妹是學生。", answer: "Mi", options: ["Mi", "Mis"], reason: "hermana 單數 → mi(mi / tu / su 只看單複數)。" },
+  { type: "fill", cat: "pos", sentence: "___ libros están aquí.", zh: "你的書都在這裡。", answer: "Tus", options: ["Tu", "Tus"], reason: "libros 複數 → tus。" },
+  { type: "tf", cat: "pos", sentence: "Nuestro escuela es grande.", zh: "我們的學校很大。", ok: false, fix: "Nuestra escuela es grande.", reason: "escuela 是陰性 → nuestra。" },
+  { type: "tf", cat: "pos", sentence: "Ellas llevan sus gafas.", zh: "她們戴著她們的眼鏡。", ok: true, reason: "gafas 永遠是複數 → sus,正確。" },
+  // 字尾省略
+  { type: "fill", cat: "apo", sentence: "Es un ___ amigo.", zh: "他是一個好朋友。", answer: "buen", options: ["bueno", "buen", "buena"], reason: "bueno 放在陽性單數名詞前面 → buen。" },
+  { type: "fill", cat: "apo", sentence: "Hoy es mi ___ día de clase.", zh: "今天是我第一天上課。", answer: "primer", options: ["primero", "primer", "primera"], reason: "primero 放在陽性單數名詞前面 → primer。" },
+  { type: "fill", cat: "apo", sentence: "Fue una ___ sorpresa.", zh: "那是一個很大的驚喜。", answer: "gran", options: ["grande", "gran", "granda"], reason: "grande 放在單數名詞前面,陰陽性都變成 gran。" },
+  { type: "fill", cat: "apo", sentence: "Es el ___ capítulo.", zh: "這是第三章。", answer: "tercer", options: ["tercero", "tercer", "tercera"], reason: "tercero 放在陽性單數名詞前面 → tercer。" },
+  { type: "fill", cat: "apo", sentence: "Hoy hace ___ tiempo.", zh: "今天天氣很差。", answer: "mal", options: ["malo", "mal", "mala"], reason: "malo 放在陽性單數名詞前面 → mal。" },
+  { type: "fill", cat: "apo", sentence: "Es una ___ idea.", zh: "這是個好主意。", answer: "buena", options: ["buen", "bueno", "buena"], reason: "idea 是陰性 → buena,陰性不省略。" },
+  { type: "fill", cat: "apo", sentence: "Es la ___ vez que vengo.", zh: "這是我第一次來。", answer: "primera", options: ["primer", "primero", "primera"], reason: "vez 是陰性 → primera,不省略。" },
+  { type: "fill", cat: "apo", sentence: "Es un chico ___.", zh: "他是個好男孩。", answer: "bueno", options: ["bueno", "buen"], reason: "放在名詞後面不省略 → bueno。" },
+  { type: "tf", cat: "apo", sentence: "Es un bueno profesor.", zh: "他是一位好老師。", ok: false, fix: "Es un buen profesor.", reason: "放在陽性單數名詞前面要省略成 buen。" },
+  { type: "tf", cat: "apo", sentence: "Es una gran ciudad.", zh: "這是一座很棒的城市。", ok: true, reason: "grande 放在陰性單數名詞前面也變成 gran,正確。" },
+  // 位置與意思
+  { type: "mean", cat: "place", sentence: "Es mi viejo amigo.", answer: "認識很久的老朋友", options: ["認識很久的老朋友", "年紀很大的朋友"], reason: "viejo 放前面 = 認識很久;放後面(amigo viejo)= 年紀大。" },
+  { type: "mean", cat: "place", sentence: "Es mi amigo viejo.", answer: "年紀很大的朋友", options: ["認識很久的老朋友", "年紀很大的朋友"], reason: "viejo 放後面 = 年紀大的。" },
+  { type: "mean", cat: "place", sentence: "Es un gran hombre.", answer: "偉大的人", options: ["偉大的人", "高大的人"], reason: "gran 放前面 = 偉大;放後面(hombre grande)= 體型高大。" },
+  { type: "mean", cat: "place", sentence: "Es un hombre grande.", answer: "高大的人", options: ["偉大的人", "高大的人"], reason: "grande 放後面 = 體型高大。" },
+  { type: "mean", cat: "place", sentence: "¡Pobre hombre!", answer: "可憐的人", options: ["可憐的人", "沒錢的人"], reason: "pobre 放前面 = 可憐的;放後面(hombre pobre)= 沒錢的。" },
+  { type: "mean", cat: "place", sentence: "Es un hombre pobre.", answer: "沒錢的人", options: ["可憐的人", "沒錢的人"], reason: "pobre 放後面 = 經濟上貧窮。" },
+  { type: "mean", cat: "place", sentence: "Es una simple pregunta.", answer: "只是一個問題而已", options: ["只是一個問題而已", "一個很簡單的問題"], reason: "simple 放前面 = 只是、單純;放後面 = 簡單、不難。" },
+  { type: "mean", cat: "place", sentence: "Es una noticia cierta.", answer: "真實的消息", options: ["某一則消息", "真實的消息"], reason: "cierto 放後面 = 真實、確定;放前面(cierta noticia)= 某一則。" },
+  { type: "mean", cat: "place", sentence: "Es mi antiguo profesor.", answer: "以前教過我的老師", options: ["以前教過我的老師", "很老的古董級老師"], reason: "antiguo 放前面 = 以前的、前任的;放後面(un mueble antiguo)= 古老的、古董的。" },
+  { type: "mean", cat: "place", sentence: "Me compré un coche nuevo.", answer: "全新的車", options: ["全新的車", "另一台車(可能是二手)"], reason: "nuevo 放後面 = 全新;放前面(un nuevo coche)= 另一台、新換的。" },
+  { type: "fill", cat: "place", sentence: "Compré un ___.", zh: "我買了一件紅色洋裝。", answer: "vestido rojo", options: ["vestido rojo", "rojo vestido"], reason: "顏色固定放在名詞後面。" },
+  { type: "fill", cat: "place", sentence: "Es una ___.", zh: "這是一張圓桌。", answer: "mesa redonda", options: ["mesa redonda", "redonda mesa"], reason: "形狀固定放在名詞後面。" },
+  { type: "fill", cat: "place", sentence: "Es un ___.", zh: "這是一個經濟問題。", answer: "problema económico", options: ["problema económico", "económico problema"], reason: "分類形容詞固定放在名詞後面。" },
+  { type: "tf", cat: "place", sentence: "Es una española profesora.", zh: "她是一位西班牙籍老師。", ok: false, fix: "Es una profesora española.", reason: "國籍固定放在名詞後面。" },
+];

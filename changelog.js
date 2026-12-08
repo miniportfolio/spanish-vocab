@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.25.0";
+const APP_VERSION = "v4.26.0";
 const APP_UPDATED = "2026-12-08";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.26.0",
+    date: "2026-12-08",
+    notes: "【新文法卡:形容詞】圖書館第三排「文法規則」新增「形容詞」卡,9 張規則整理:一致性總原則、性別變化(含國籍與 -or 例外)、單複數(含 z → ces)、位置、放前放後意思不同、字尾省略 buen / gran、指示詞 este / ese / aquel、所有格跟「被擁有的東西」一致,以及 5 秒判斷流程。內容整理自課堂講義(España con Silvy〈Gramática Visual 03/20〉A1–A2 與 B1–B2)和課堂練習卷。【新練習:一致性練習】圖書館「冠詞練習」下方新增入口。三種題型混合出題:填空選正確形態、判斷句子對錯、看句子選中文意思。從 69 題題庫隨機抽 10 題,涵蓋形容詞性別、單複數、指示詞、所有格、字尾省略、位置與意思六類,結果畫面依類別顯示答對率。跟冠詞練習同一套規則:答錯的題目最後再出一次(補答不計分),每天第一次完成拿 10 點。冠詞練習和一致性練習現在共用同一個練習畫面,之後加新的同類型練習會更快。",
+  },
   {
     version: "v4.25.0",
     date: "2026-12-08",

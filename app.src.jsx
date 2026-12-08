@@ -239,6 +239,14 @@ const IconArticle = ({ size = 16, color = "currentColor", ...props }) =>
     React.createElement("text", { x: 12, y: 17, fontSize: 14, fill: color, textAnchor: "middle", fontFamily: "Georgia, serif", fontWeight: 700, fontStyle: "italic" }, "el")
   );
 
+// v4.26.0: 形容詞卡用的圖示——寫「-o/-a」,代表形容詞跟著名詞變性別。
+const IconAdjective = ({ size = 16, color = "currentColor", ...props }) =>
+  React.createElement(
+    "svg",
+    { width: size, height: size, viewBox: "0 0 24 24", ...props },
+    React.createElement("text", { x: 12, y: 16.5, fontSize: 10.5, fill: color, textAnchor: "middle", fontFamily: "Georgia, serif", fontWeight: 700, fontStyle: "italic" }, "o/a")
+  );
+
 const IconInvertedQuestion = ({ size = 16, color = "currentColor", ...props }) =>
   React.createElement(
     "svg",
@@ -646,6 +654,10 @@ const ESTAR_FORMS = ["estoy", "estás", "está", "estamos", "estáis", "están"]
 // 答錯的題目最後再出一次(補答不計分)。
 const POINTS_ARTICLES = 10;
 const ARTICLES_ROUND = 10;
+// v4.26.0: 一致性練習(形容詞／指示詞／所有格／字尾省略／位置與意思)——跟冠詞練習
+// 共用同一個「規則練習」畫面,規則一樣:一輪 10 題,每天第一次完成拿 10 點。
+const POINTS_AGREE = 10;
+const AGREE_ROUND = 10;
 // 每場配對遊戲固定 8 組(16 張卡片)，選擇「固定 8 組」而非像 Duolingo demo
 // 一樣的 5 組，理由是池子夠大時挑戰性更高。
 const MATCH_PAIR_COUNT = 8;
@@ -898,7 +910,11 @@ function SpanishVocab() {
   const [seState, setSeState] = useState(null); // { queue, qIndex, firstTry, selected, showFeedback, earned }
   // v4.25.0: 冠詞練習——articlesDate 存進 localStorage(判斷今天拿過點數沒);artState 不存檔。
   const [articlesDate, setArticlesDate] = useState(savedState.articlesDate || null);
-  const [artState, setArtState] = useState(null); // { queue, qIndex, firstTry, selected, showFeedback, earned, results }
+  // v4.26.0: artState 改成「規則練習」共用狀態,多一個 kind 欄位("articles" | "agree")
+  // 決定用哪個題庫;冠詞練習和一致性練習共用同一個畫面。
+  const [artState, setArtState] = useState(null); // { kind, queue, qIndex, firstTry, selected, showFeedback, earned, results }
+  // v4.26.0: 一致性練習——agreeDate 存進 localStorage(判斷今天拿過點數沒)。
+  const [agreeDate, setAgreeDate] = useState(savedState.agreeDate || null);
 
   // ---------------------------------------------------------------------
   // v4.20.0(改動H2): 代名詞變化練習模組專用 state。刻意完全獨立於上面的
@@ -918,12 +934,12 @@ function SpanishVocab() {
     try {
       localStorage.setItem(
         LOCAL_STORAGE_KEY,
-        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate })
+        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate })
       );
     } catch (e) {
       /* localStorage unavailable (private mode / storage full) — progress just won't persist */
     }
-  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate]);
+  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate]);
 
   // Transient "還差 X 點解鎖" banner shown when tapping a locked level/chapter.
   // Auto-dismisses so it doesn't require an extra tap to clear.
@@ -1212,14 +1228,25 @@ function SpanishVocab() {
     setScreen("serEstar");
   };
 
-  // v4.25.0: 冠詞練習——從 ARTICLES_PRACTICE 隨機抽 ARTICLES_ROUND 題;填空題的選項順序也打亂。
-  const startArticles = () => {
-    const picked = shuffle(ARTICLES_PRACTICE)
-      .slice(0, ARTICLES_ROUND)
-      .map((q) => ({ ...q, choices: q.type === "fill" ? shuffle(q.options) : ["正確", "有錯"], retry: false }));
-    setArtState({ queue: picked, qIndex: 0, firstTry: 0, selected: null, showFeedback: false, earned: 0, results: [] });
-    setScreen("articles");
+  // v4.26.0: 「規則練習」設定表——冠詞練習(v4.25.0)和一致性練習共用同一個畫面,
+  // 差別只在題庫、分類名稱、點數和「今天拿過點數沒」的日期欄位。之後再加同類型
+  // 的練習,只要在 grammar_bank.js 加題庫 + 這裡加一筆設定。
+  const RULE_PRACTICES = {
+    articles: { title: "冠詞練習", bank: ARTICLES_PRACTICE, cats: ARTICLE_CATS, round: ARTICLES_ROUND, points: POINTS_ARTICLES, doneDate: articlesDate, setDoneDate: setArticlesDate },
+    agree: { title: "一致性練習", bank: AGREE_PRACTICE, cats: AGREE_CATS, round: AGREE_ROUND, points: POINTS_AGREE, doneDate: agreeDate, setDoneDate: setAgreeDate },
   };
+
+  // 從題庫隨機抽 round 題;填空題和選意思題的選項順序也打亂。
+  const startRulePractice = (kind) => {
+    const cfg = RULE_PRACTICES[kind];
+    const picked = shuffle(cfg.bank)
+      .slice(0, cfg.round)
+      .map((q) => ({ ...q, choices: q.type === "tf" ? ["正確", "有錯"] : shuffle(q.options), retry: false }));
+    setArtState({ kind, queue: picked, qIndex: 0, firstTry: 0, selected: null, showFeedback: false, earned: 0, results: [] });
+    setScreen("rulePractice");
+  };
+  const startArticles = () => startRulePractice("articles");
+  const startAgree = () => startRulePractice("agree");
 
   const startMatchGame = () => {
     if (!matchReady || matchDoneToday) return;
@@ -3881,6 +3908,7 @@ function SpanishVocab() {
       { key: "participle", label: "動詞變形容詞", row: 3, Icon: IconArrowState, content: () => <RuleCards rules={GRAMMAR_PARTICIPLE} /> },
       { key: "nationality", label: "國籍與語言", row: 3, Icon: IconGlobe, content: () => <RuleCards rules={GRAMMAR_NATIONALITY} /> },
       { key: "articles", label: "冠詞", row: 3, Icon: IconArticle, content: () => <RuleCards rules={GRAMMAR_ARTICLES} /> },
+      { key: "adjectives", label: "形容詞", row: 3, Icon: IconAdjective, content: () => <RuleCards rules={GRAMMAR_ADJECTIVES} /> },
     ];
 
     // -----------------------------------------------------------------
@@ -4002,6 +4030,29 @@ function SpanishVocab() {
             {articlesDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_ARTICLES} 點。`}
             <button
               onClick={startArticles}
+              style={{
+                display: "block",
+                marginTop: "0.7rem",
+                width: "100%",
+                padding: "0.7rem",
+                borderRadius: "0.7rem",
+                border: "none",
+                background: "#E07A5F",
+                color: "#FDF6EC",
+                fontWeight: 700,
+                fontSize: "0.85rem",
+                cursor: "pointer",
+              }}
+            >
+              開始練習
+            </button>
+          </Section>
+
+          <Section title="🔗 一致性練習">
+            形容詞、指示詞(este / ese / aquel)、所有格(mi / nuestro…)要跟名詞的性別和單複數一致;另外練 buen / gran 字尾省略,以及形容詞放前放後意思會變(規則整理在上面「形容詞」卡)。一輪 10 題,答錯的題目會在最後再出一次,結束時看各類規則的答對率。
+            {agreeDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_AGREE} 點。`}
+            <button
+              onClick={startAgree}
               style={{
                 display: "block",
                 marginTop: "0.7rem",
@@ -4236,14 +4287,16 @@ function SpanishVocab() {
   }
 
   // ---------------------------------------------------------------------
-  // Screen: 冠詞練習 (v4.25.0)
+  // Screen: 規則練習(冠詞練習 v4.25.0;v4.26.0 起一致性練習也共用這個畫面,
+  // 題庫與點數設定見上方 RULE_PRACTICES。v4.26.0 新增 type:"mean" = 看句子選中文意思)
   //
   // 跟 ser/estar 練習同一套架構:獨立模組,不接 SRS、不寫錯題本,只寫入點數 +
   // articlesDate。兩種題型:fill(選冠詞填空)、tf(判斷句子對錯,錯句顯示正確寫法)。
   // 計分只算第一次就答對;答錯的題目補一次到最後(retry:true),不計分。
   // results 記錄第一次作答的對錯,結果畫面用來算各類規則的答對率。
   // ---------------------------------------------------------------------
-  if (screen === "articles" && artState) {
+  if (screen === "rulePractice" && artState) {
+    const rp = RULE_PRACTICES[artState.kind];
     const total = artState.queue.filter((q) => !q.retry).length;
     const done = artState.qIndex >= artState.queue.length;
     const leave = () => {
@@ -4273,7 +4326,7 @@ function SpanishVocab() {
           }}
         >
           <div style={{ background: "#F9F1E6", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "#3A2E1F" }}>冠詞練習結果</div>
+            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "#3A2E1F" }}>{rp.title}結果</div>
             <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "#B85C2E", marginTop: "1rem" }}>
               {artState.firstTry} / {total}
             </div>
@@ -4282,11 +4335,11 @@ function SpanishVocab() {
               {artState.earned > 0 ? `+${artState.earned} 點` : "今天的點數已經拿過了"}
             </div>
             <div style={{ marginTop: "1.2rem", display: "flex", flexDirection: "column", gap: "0.45rem", textAlign: "left" }}>
-              {Object.keys(ARTICLE_CATS)
+              {Object.keys(rp.cats)
                 .filter((c) => byCat[c])
                 .map((c) => (
                   <div key={c} style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.75rem", color: "#3A2E1F" }}>
-                    <span style={{ width: "6.2rem", flexShrink: 0 }}>{ARTICLE_CATS[c]}</span>
+                    <span style={{ width: "6.2rem", flexShrink: 0 }}>{rp.cats[c]}</span>
                     <span style={{ flex: 1, height: "0.45rem", background: "#ECDFCA", borderRadius: "9999px", overflow: "hidden" }}>
                       <span style={{ display: "block", height: "100%", width: `${(byCat[c].ok / byCat[c].n) * 100}%`, background: byCat[c].ok === byCat[c].n ? "#7D9471" : "#E07A5F" }} />
                     </span>
@@ -4297,7 +4350,7 @@ function SpanishVocab() {
                 ))}
             </div>
             <button
-              onClick={startArticles}
+              onClick={() => startRulePractice(artState.kind)}
               style={{ marginTop: "1.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "none", background: "#3A2E1F", color: "#F5EFE0", fontWeight: 700, cursor: "pointer" }}
             >
               再練一輪
@@ -4315,7 +4368,7 @@ function SpanishVocab() {
 
     const q = artState.queue[artState.qIndex];
     const isLast = artState.qIndex + 1 >= artState.queue.length;
-    const correctChoice = q.type === "fill" ? q.answer : q.ok ? "正確" : "有錯";
+    const correctChoice = q.type === "tf" ? (q.ok ? "正確" : "有錯") : q.answer;
     const gotIt = artState.selected === correctChoice;
 
     const choose = (choice) => {
@@ -4336,35 +4389,39 @@ function SpanishVocab() {
     };
     const next = () => {
       const finishing = artState.qIndex + 1 >= artState.queue.length;
-      const award = finishing && articlesDate !== todayStr();
+      const award = finishing && rp.doneDate !== todayStr();
       if (award) {
-        setPoints((p) => p + POINTS_ARTICLES);
-        setArticlesDate(todayStr());
+        setPoints((p) => p + rp.points);
+        rp.setDoneDate(todayStr());
       }
       setArtState((prev) => ({
         ...prev,
         qIndex: prev.qIndex + 1,
         selected: null,
         showFeedback: false,
-        earned: award ? POINTS_ARTICLES : prev.earned,
+        earned: award ? rp.points : prev.earned,
       }));
     };
 
     const [before, after] = q.type === "fill" ? q.sentence.split("___") : [q.sentence, ""];
+    // v4.26.0: 選項排幾欄——選意思題一律單欄;選項字太長(例如 trabajadores、
+    // problema económico)時改少欄,避免字被切掉。
+    const longest = Math.max(...q.choices.map((c) => c.length));
+    const choiceCols = q.type === "mean" || longest > 14 ? 1 : q.choices.length === 3 ? (longest > 9 ? 1 : 3) : 2;
     const blankText = artState.showFeedback ? (q.answer === ARTICLE_NONE ? "∅" : q.answer) : "?";
 
     return (
       <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
-        <TopBar title="冠詞練習" onBack={leave} />
+        <TopBar title={rp.title} onBack={leave} />
         <div style={{ padding: "0 1.25rem" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.6rem" }}>
             <span style={{ fontSize: "0.75rem", color: "#A99B85" }}>{q.retry ? "再試一次" : `第 ${Math.min(artState.qIndex + 1, total)} / ${total} 題`}</span>
             <span style={{ fontSize: "0.68rem", fontWeight: 700, color: "#B5674F", background: "#F5E0D0", borderRadius: "9999px", padding: "0.15rem 0.6rem" }}>
-              {ARTICLE_CATS[q.cat]}
+              {rp.cats[q.cat]}
             </span>
           </div>
           <div style={{ fontSize: "0.75rem", color: "#8A7A5E", marginBottom: "0.3rem" }}>
-            {q.type === "fill" ? "選出空格裡正確的答案" : "這句話對嗎?"}
+            {q.type === "fill" ? "選出空格裡正確的答案" : q.type === "mean" ? "這句話是什麼意思?" : "這句話對嗎?"}
           </div>
           <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.2rem", color: "#3A2E1F", lineHeight: 1.5 }}>
             {before}
@@ -4383,9 +4440,9 @@ function SpanishVocab() {
             )}
             {after}
           </div>
-          <div style={{ fontSize: "0.8rem", color: "#8A7A5E", margin: "0.35rem 0 1.1rem" }}>{q.zh}</div>
+          <div style={{ fontSize: "0.8rem", color: "#8A7A5E", margin: "0.35rem 0 1.1rem" }}>{q.type === "mean" ? "\u00a0" : q.zh}</div>
 
-          <div style={{ display: "grid", gridTemplateColumns: `repeat(${q.choices.length === 3 ? 3 : 2}, minmax(0, 1fr))`, gap: "0.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(${choiceCols}, minmax(0, 1fr))`, gap: "0.5rem" }}>
             {q.choices.map((c) => {
               let bg = "#F9F1E6";
               let border = "#ECDFCA";
@@ -4436,7 +4493,7 @@ function SpanishVocab() {
                   lineHeight: 1.6,
                 }}
               >
-                <b>{gotIt ? "答對了!" : q.type === "fill" ? `正解是 ${q.answer}` : q.ok ? "這句是正確的" : "這句有錯"}</b>
+                <b>{gotIt ? "答對了!" : q.type !== "tf" ? `正解是 ${q.answer}` : q.ok ? "這句是正確的" : "這句有錯"}</b>
                 {"  "}
                 {q.reason}
                 {q.type === "tf" && !q.ok && (
