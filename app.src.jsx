@@ -660,6 +660,9 @@ const ARTICLES_ROUND = 10;
 // 共用同一個「規則練習」畫面,規則一樣:一輪 10 題,每天第一次完成拿 10 點。
 const POINTS_AGREE = 10;
 const AGREE_ROUND = 10;
+// v4.28.0: 反身動詞練習——同樣共用「規則練習」畫面,一輪 10 題,每天第一次完成拿 10 點。
+const POINTS_REFLEX = 10;
+const REFLEX_ROUND = 10;
 // 每場配對遊戲固定 8 組(16 張卡片)，選擇「固定 8 組」而非像 Duolingo demo
 // 一樣的 5 組，理由是池子夠大時挑戰性更高。
 const MATCH_PAIR_COUNT = 8;
@@ -1015,6 +1018,8 @@ function SpanishVocab() {
   const [colorTheme, setColorTheme] = useState(savedColorThemeKey); // { kind, queue, qIndex, firstTry, selected, showFeedback, earned, results }
   // v4.26.0: 一致性練習——agreeDate 存進 localStorage(判斷今天拿過點數沒)。
   const [agreeDate, setAgreeDate] = useState(savedState.agreeDate || null);
+  // v4.28.0: 反身動詞練習——reflexDate 存進 localStorage(判斷今天拿過點數沒)。
+  const [reflexDate, setReflexDate] = useState(savedState.reflexDate || null);
 
   // ---------------------------------------------------------------------
   // v4.20.0(改動H2): 代名詞變化練習模組專用 state。刻意完全獨立於上面的
@@ -1034,12 +1039,12 @@ function SpanishVocab() {
     try {
       localStorage.setItem(
         LOCAL_STORAGE_KEY,
-        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate })
+        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate })
       );
     } catch (e) {
       /* localStorage unavailable (private mode / storage full) — progress just won't persist */
     }
-  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate]);
+  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate]);
 
   // Transient "還差 X 點解鎖" banner shown when tapping a locked level/chapter.
   // Auto-dismisses so it doesn't require an extra tap to clear.
@@ -1334,6 +1339,7 @@ function SpanishVocab() {
   const RULE_PRACTICES = {
     articles: { title: "冠詞練習", bank: ARTICLES_PRACTICE, cats: ARTICLE_CATS, round: ARTICLES_ROUND, points: POINTS_ARTICLES, doneDate: articlesDate, setDoneDate: setArticlesDate },
     agree: { title: "一致性練習", bank: AGREE_PRACTICE, cats: AGREE_CATS, round: AGREE_ROUND, points: POINTS_AGREE, doneDate: agreeDate, setDoneDate: setAgreeDate },
+    reflex: { title: "反身動詞練習", bank: REFLEX_PRACTICE, cats: REFLEX_CATS, round: REFLEX_ROUND, points: POINTS_REFLEX, doneDate: reflexDate, setDoneDate: setReflexDate },
   };
 
   // 從題庫隨機抽 round 題;填空題和選意思題的選項順序也打亂。
@@ -1347,6 +1353,7 @@ function SpanishVocab() {
   };
   const startArticles = () => startRulePractice("articles");
   const startAgree = () => startRulePractice("agree");
+  const startReflex = () => startRulePractice("reflex");
 
   const startMatchGame = () => {
     if (!matchReady || matchDoneToday) return;
@@ -4199,6 +4206,29 @@ function SpanishVocab() {
                 border: "none",
                 background: "var(--c-primary)",
                 color: "var(--c-onFill)",
+                fontWeight: 700,
+                fontSize: "0.85rem",
+                cursor: "pointer",
+              }}
+            >
+              開始練習
+            </button>
+          </Section>
+
+          <Section title="🪞 反身動詞練習">
+            練習 App 字庫裡全部 43 個反身動詞,四種題型混合出題:選出正確的反身代名詞＋變位(含變根動詞和命令句)、判斷要不要加 se、分辨動作(me siento)還是狀態(estoy sentada)、挑出錯句。一輪 10 題,答錯的題目會在最後再出一次,結束時看各類題型的答對率。
+            {reflexDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_REFLEX} 點。`}
+            <button
+              onClick={startReflex}
+              style={{
+                display: "block",
+                marginTop: "0.7rem",
+                width: "100%",
+                padding: "0.7rem",
+                borderRadius: "0.7rem",
+                border: "none",
+                background: "#E07A5F",
+                color: "#FDF6EC",
                 fontWeight: 700,
                 fontSize: "0.85rem",
                 cursor: "pointer",

@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.27.0";
+const APP_VERSION = "v4.28.0";
 const APP_UPDATED = "2026-12-08";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.28.0",
+    date: "2026-12-08",
+    notes: "【新練習:反身動詞練習】圖書館「一致性練習」下方新增入口。題庫 99 題,涵蓋 App 字庫裡全部 43 個反身動詞:23 個以 -se 原形收錄的(levantarse、ducharse、vestirse…),加上 20 個補充說明裡有反身用法的(despedirse、equivocarse、convertirse、rendirse…),每個動詞至少一題。四種題型混合出題:①代名詞＋變位(含變根動詞 acostarse / vestirse / despertarse、原形 ducharme、命令句 Siéntate / Levántate);②加不加 se(acostar al bebé vs. me acuesto、despedir vs. despedirse,以及 desayunar 不是反身動詞);③動作還是狀態(me siento vs. estoy sentada);④挑錯(身體部位用 las 不用 mis 等)。一輪 10 題,答錯的題目最後再出一次(補答不計分),結束時看各類題型的答對率;每天第一次完成拿 10 點。",
+  },
   {
     version: "v4.27.0",
     date: "2026-12-08",
