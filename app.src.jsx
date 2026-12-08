@@ -231,6 +231,14 @@ const IconGlobe = (props) =>
     React.createElement("path", { d: "M12 3 a14 14 0 0 1 0 18 a14 14 0 0 1 0 -18" })
   );
 
+// v4.25.0: 冠詞卡用的圖示——直接寫「el」兩個字母,跟 IconInvertedQuestion 同一種做法。
+const IconArticle = ({ size = 16, color = "currentColor", ...props }) =>
+  React.createElement(
+    "svg",
+    { width: size, height: size, viewBox: "0 0 24 24", ...props },
+    React.createElement("text", { x: 12, y: 17, fontSize: 14, fill: color, textAnchor: "middle", fontFamily: "Georgia, serif", fontWeight: 700, fontStyle: "italic" }, "el")
+  );
+
 const IconInvertedQuestion = ({ size = 16, color = "currentColor", ...props }) =>
   React.createElement(
     "svg",
@@ -634,6 +642,10 @@ const POINTS_SER_ESTAR = 10;
 const SER_ESTAR_ROUND = 10;
 const SER_FORMS = ["soy", "eres", "es", "somos", "sois", "son"];
 const ESTAR_FORMS = ["estoy", "estás", "está", "estamos", "estáis", "están"];
+// v4.25.0: 冠詞練習——跟 ser/estar 練習同一套規則:一輪 10 題,每天第一次完成拿 10 點,
+// 答錯的題目最後再出一次(補答不計分)。
+const POINTS_ARTICLES = 10;
+const ARTICLES_ROUND = 10;
 // 每場配對遊戲固定 8 組(16 張卡片)，選擇「固定 8 組」而非像 Duolingo demo
 // 一樣的 5 組，理由是池子夠大時挑戰性更高。
 const MATCH_PAIR_COUNT = 8;
@@ -884,6 +896,9 @@ function SpanishVocab() {
   // seState 是一輪練習的暫存狀態,不存檔。
   const [serEstarDate, setSerEstarDate] = useState(savedState.serEstarDate || null);
   const [seState, setSeState] = useState(null); // { queue, qIndex, firstTry, selected, showFeedback, earned }
+  // v4.25.0: 冠詞練習——articlesDate 存進 localStorage(判斷今天拿過點數沒);artState 不存檔。
+  const [articlesDate, setArticlesDate] = useState(savedState.articlesDate || null);
+  const [artState, setArtState] = useState(null); // { queue, qIndex, firstTry, selected, showFeedback, earned, results }
 
   // ---------------------------------------------------------------------
   // v4.20.0(改動H2): 代名詞變化練習模組專用 state。刻意完全獨立於上面的
@@ -903,12 +918,12 @@ function SpanishVocab() {
     try {
       localStorage.setItem(
         LOCAL_STORAGE_KEY,
-        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate })
+        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate })
       );
     } catch (e) {
       /* localStorage unavailable (private mode / storage full) — progress just won't persist */
     }
-  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate]);
+  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate]);
 
   // Transient "還差 X 點解鎖" banner shown when tapping a locked level/chapter.
   // Auto-dismisses so it doesn't require an extra tap to clear.
@@ -1195,6 +1210,15 @@ function SpanishVocab() {
     const picked = shuffle(SER_ESTAR_PRACTICE).slice(0, SER_ESTAR_ROUND).map((q) => ({ ...q, retry: false }));
     setSeState({ queue: picked, qIndex: 0, firstTry: 0, selected: null, showFeedback: false, earned: 0 });
     setScreen("serEstar");
+  };
+
+  // v4.25.0: 冠詞練習——從 ARTICLES_PRACTICE 隨機抽 ARTICLES_ROUND 題;填空題的選項順序也打亂。
+  const startArticles = () => {
+    const picked = shuffle(ARTICLES_PRACTICE)
+      .slice(0, ARTICLES_ROUND)
+      .map((q) => ({ ...q, choices: q.type === "fill" ? shuffle(q.options) : ["正確", "有錯"], retry: false }));
+    setArtState({ queue: picked, qIndex: 0, firstTry: 0, selected: null, showFeedback: false, earned: 0, results: [] });
+    setScreen("articles");
   };
 
   const startMatchGame = () => {
@@ -3856,6 +3880,7 @@ function SpanishVocab() {
       { key: "reflexiveVerbs", label: "反身動詞", row: 3, Icon: IconReflexive, content: () => <RuleCards rules={GRAMMAR_REFLEXIVE} /> },
       { key: "participle", label: "動詞變形容詞", row: 3, Icon: IconArrowState, content: () => <RuleCards rules={GRAMMAR_PARTICIPLE} /> },
       { key: "nationality", label: "國籍與語言", row: 3, Icon: IconGlobe, content: () => <RuleCards rules={GRAMMAR_NATIONALITY} /> },
+      { key: "articles", label: "冠詞", row: 3, Icon: IconArticle, content: () => <RuleCards rules={GRAMMAR_ARTICLES} /> },
     ];
 
     // -----------------------------------------------------------------
@@ -3954,6 +3979,29 @@ function SpanishVocab() {
             {serEstarDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_SER_ESTAR} 點。`}
             <button
               onClick={startSerEstar}
+              style={{
+                display: "block",
+                marginTop: "0.7rem",
+                width: "100%",
+                padding: "0.7rem",
+                borderRadius: "0.7rem",
+                border: "none",
+                background: "#E07A5F",
+                color: "#FDF6EC",
+                fontWeight: 700,
+                fontSize: "0.85rem",
+                cursor: "pointer",
+              }}
+            >
+              開始練習
+            </button>
+          </Section>
+
+          <Section title="📝 冠詞練習">
+            el / la / un / una / lo / al / del 該用哪一個?填空選冠詞,或判斷句子對不對,答完顯示規則解析(規則整理在上面「冠詞」卡)。一輪 10 題,答錯的題目會在最後再出一次,結束時看各類規則的答對率。
+            {articlesDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_ARTICLES} 點。`}
+            <button
+              onClick={startArticles}
               style={{
                 display: "block",
                 marginTop: "0.7rem",
@@ -4163,6 +4211,239 @@ function SpanishVocab() {
                 <b>{seState.selected === q.answer ? "答對了!" : `正解是 ${q.answer}`}</b>
                 {"  "}
                 {q.reason}
+              </div>
+              <button
+                onClick={next}
+                style={{
+                  marginTop: "0.9rem",
+                  width: "100%",
+                  padding: "0.75rem",
+                  borderRadius: "0.7rem",
+                  border: "none",
+                  background: "#3A2E1F",
+                  color: "#F5EFE0",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                {isLast ? "查看結果" : "下一題"}
+              </button>
+            </React.Fragment>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ---------------------------------------------------------------------
+  // Screen: 冠詞練習 (v4.25.0)
+  //
+  // 跟 ser/estar 練習同一套架構:獨立模組,不接 SRS、不寫錯題本,只寫入點數 +
+  // articlesDate。兩種題型:fill(選冠詞填空)、tf(判斷句子對錯,錯句顯示正確寫法)。
+  // 計分只算第一次就答對;答錯的題目補一次到最後(retry:true),不計分。
+  // results 記錄第一次作答的對錯,結果畫面用來算各類規則的答對率。
+  // ---------------------------------------------------------------------
+  if (screen === "articles" && artState) {
+    const total = artState.queue.filter((q) => !q.retry).length;
+    const done = artState.qIndex >= artState.queue.length;
+    const leave = () => {
+      setArtState(null);
+      setScreen("library");
+    };
+
+    if (done) {
+      const pct = Math.round((artState.firstTry / total) * 100);
+      const byCat = {};
+      artState.results.forEach((r) => {
+        byCat[r.cat] = byCat[r.cat] || { n: 0, ok: 0 };
+        byCat[r.cat].n += 1;
+        if (r.ok) byCat[r.cat].ok += 1;
+      });
+      return (
+        <div
+          style={{
+            minHeight: "100vh",
+            background: "#FDF6EC",
+            fontFamily: "'Inter', sans-serif",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "2rem",
+          }}
+        >
+          <div style={{ background: "#F9F1E6", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
+            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "#3A2E1F" }}>冠詞練習結果</div>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "#B85C2E", marginTop: "1rem" }}>
+              {artState.firstTry} / {total}
+            </div>
+            <div style={{ fontSize: "0.78rem", color: "#8A7A5E", marginTop: "0.3rem" }}>第一次就答對 {pct}%</div>
+            <div style={{ fontSize: "0.85rem", color: "#5B7F5A", fontWeight: 700, marginTop: "0.9rem" }}>
+              {artState.earned > 0 ? `+${artState.earned} 點` : "今天的點數已經拿過了"}
+            </div>
+            <div style={{ marginTop: "1.2rem", display: "flex", flexDirection: "column", gap: "0.45rem", textAlign: "left" }}>
+              {Object.keys(ARTICLE_CATS)
+                .filter((c) => byCat[c])
+                .map((c) => (
+                  <div key={c} style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.75rem", color: "#3A2E1F" }}>
+                    <span style={{ width: "6.2rem", flexShrink: 0 }}>{ARTICLE_CATS[c]}</span>
+                    <span style={{ flex: 1, height: "0.45rem", background: "#ECDFCA", borderRadius: "9999px", overflow: "hidden" }}>
+                      <span style={{ display: "block", height: "100%", width: `${(byCat[c].ok / byCat[c].n) * 100}%`, background: byCat[c].ok === byCat[c].n ? "#7D9471" : "#E07A5F" }} />
+                    </span>
+                    <span style={{ width: "2rem", textAlign: "right", fontFamily: "'IBM Plex Mono', monospace", color: "#8A7A5E" }}>
+                      {byCat[c].ok}/{byCat[c].n}
+                    </span>
+                  </div>
+                ))}
+            </div>
+            <button
+              onClick={startArticles}
+              style={{ marginTop: "1.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "none", background: "#3A2E1F", color: "#F5EFE0", fontWeight: 700, cursor: "pointer" }}
+            >
+              再練一輪
+            </button>
+            <button
+              onClick={leave}
+              style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid #D8CBA8", background: "transparent", color: "#8A7A5E", fontWeight: 600, cursor: "pointer" }}
+            >
+              回圖書館
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    const q = artState.queue[artState.qIndex];
+    const isLast = artState.qIndex + 1 >= artState.queue.length;
+    const correctChoice = q.type === "fill" ? q.answer : q.ok ? "正確" : "有錯";
+    const gotIt = artState.selected === correctChoice;
+
+    const choose = (choice) => {
+      if (artState.showFeedback) return;
+      const ok = choice === correctChoice;
+      setArtState((prev) => {
+        const queue = [...prev.queue];
+        if (!ok && !q.retry) queue.push({ ...q, retry: true });
+        return {
+          ...prev,
+          queue,
+          selected: choice,
+          showFeedback: true,
+          firstTry: prev.firstTry + (ok && !q.retry ? 1 : 0),
+          results: q.retry ? prev.results : [...prev.results, { cat: q.cat, ok }],
+        };
+      });
+    };
+    const next = () => {
+      const finishing = artState.qIndex + 1 >= artState.queue.length;
+      const award = finishing && articlesDate !== todayStr();
+      if (award) {
+        setPoints((p) => p + POINTS_ARTICLES);
+        setArticlesDate(todayStr());
+      }
+      setArtState((prev) => ({
+        ...prev,
+        qIndex: prev.qIndex + 1,
+        selected: null,
+        showFeedback: false,
+        earned: award ? POINTS_ARTICLES : prev.earned,
+      }));
+    };
+
+    const [before, after] = q.type === "fill" ? q.sentence.split("___") : [q.sentence, ""];
+    const blankText = artState.showFeedback ? (q.answer === ARTICLE_NONE ? "∅" : q.answer) : "?";
+
+    return (
+      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
+        <TopBar title="冠詞練習" onBack={leave} />
+        <div style={{ padding: "0 1.25rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.6rem" }}>
+            <span style={{ fontSize: "0.75rem", color: "#A99B85" }}>{q.retry ? "再試一次" : `第 ${Math.min(artState.qIndex + 1, total)} / ${total} 題`}</span>
+            <span style={{ fontSize: "0.68rem", fontWeight: 700, color: "#B5674F", background: "#F5E0D0", borderRadius: "9999px", padding: "0.15rem 0.6rem" }}>
+              {ARTICLE_CATS[q.cat]}
+            </span>
+          </div>
+          <div style={{ fontSize: "0.75rem", color: "#8A7A5E", marginBottom: "0.3rem" }}>
+            {q.type === "fill" ? "選出空格裡正確的答案" : "這句話對嗎?"}
+          </div>
+          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.2rem", color: "#3A2E1F", lineHeight: 1.5 }}>
+            {before}
+            {q.type === "fill" && (
+              <span
+                style={{
+                  display: "inline-block",
+                  minWidth: "3.5rem",
+                  borderBottom: "2px solid #E07A5F",
+                  textAlign: "center",
+                  color: artState.showFeedback ? "#5B7F5A" : "#E07A5F",
+                }}
+              >
+                {blankText}
+              </span>
+            )}
+            {after}
+          </div>
+          <div style={{ fontSize: "0.8rem", color: "#8A7A5E", margin: "0.35rem 0 1.1rem" }}>{q.zh}</div>
+
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(${q.choices.length === 3 ? 3 : 2}, minmax(0, 1fr))`, gap: "0.5rem" }}>
+            {q.choices.map((c) => {
+              let bg = "#F9F1E6";
+              let border = "#ECDFCA";
+              let color = "#3A2E1F";
+              if (artState.showFeedback) {
+                if (c === correctChoice) {
+                  bg = "#7D9471";
+                  border = "#5B7F5A";
+                  color = "#FDF6EC";
+                } else if (c === artState.selected) {
+                  bg = "#C0392B";
+                  border = "#96291D";
+                  color = "#FDF6EC";
+                }
+              }
+              return (
+                <button
+                  key={c}
+                  onClick={() => choose(c)}
+                  style={{
+                    padding: "0.8rem 0.4rem",
+                    borderRadius: "0.7rem",
+                    border: `1.5px solid ${border}`,
+                    background: bg,
+                    color,
+                    fontFamily: q.type === "fill" && c !== ARTICLE_NONE ? "'IBM Plex Mono', monospace" : "'Inter', sans-serif",
+                    fontWeight: 700,
+                    fontSize: "0.95rem",
+                    cursor: "pointer",
+                  }}
+                >
+                  {q.type === "tf" ? (c === "正確" ? "✓ 正確" : "✗ 有錯") : c}
+                </button>
+              );
+            })}
+          </div>
+
+          {artState.showFeedback && (
+            <React.Fragment>
+              <div
+                style={{
+                  marginTop: "1rem",
+                  padding: "0.7rem 0.9rem",
+                  borderRadius: "0.7rem",
+                  background: gotIt ? "#E3EEE1" : "#F5E0D0",
+                  fontSize: "0.82rem",
+                  color: "#3A2E1F",
+                  lineHeight: 1.6,
+                }}
+              >
+                <b>{gotIt ? "答對了!" : q.type === "fill" ? `正解是 ${q.answer}` : q.ok ? "這句是正確的" : "這句有錯"}</b>
+                {"  "}
+                {q.reason}
+                {q.type === "tf" && !q.ok && (
+                  <div style={{ marginTop: "0.35rem" }}>
+                    正確寫法:<b style={{ color: "#5B7F5A" }}>{q.fix}</b>
+                  </div>
+                )}
               </div>
               <button
                 onClick={next}

@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.24.0";
-const APP_UPDATED = "2026-11-02";
+const APP_VERSION = "v4.25.0";
+const APP_UPDATED = "2026-12-08";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.25.0",
+    date: "2026-12-08",
+    notes: "【新文法卡:冠詞】圖書館第三排「文法規則」新增「冠詞」卡,8 張規則整理:四種形式與中性 lo、定冠詞、不定冠詞、零冠詞、el agua 例外、lo 的用法、al / del 縮合,以及 5 秒判斷流程。內容整理自課堂簡報(原始來源:SoulTripAdventure 西班牙文冠詞指南 A1–A2)。【新練習:冠詞練習】圖書館「ser / estar 練習」下方新增入口。兩種題型混合出題:填空選冠詞(含「不加」選項)、判斷句子對錯(錯句會顯示正確寫法)。一輪從 46 題題庫隨機抽 10 題,答錯的題目會在最後再出一次(補答不計分);結果畫面依六類規則顯示答對率,一眼看出哪一類比較弱。每天第一次完成拿 10 點,之後可以無限次重玩但不再給點數。跟 ser / estar 練習一樣是獨立模組,不影響複習排程和錯題本。",
+  },
   {
     version: "v4.24.0",
     date: "2026-11-02",

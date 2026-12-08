@@ -618,3 +618,118 @@ CONJUGATION_VERBS.push(
     forms: { yo: "me siento", tu: "te sientas", el: "se sienta", nosotros: "nos sentamos", vosotros: "os sentáis", ellos: "se sientan" },
   }
 );
+
+// ===========================================================================
+// v4.25.0: 冠詞(Los artículos)——圖書館「文法規則」第三排的規則卡 + 冠詞練習題庫。
+// 內容整理自課堂簡報〈西班牙文冠詞 Los artículos〉,原始來源:SoulTripAdventure
+// 西班牙文冠詞指南(A1–A2) soultripadventure.com/zh/xibanyayu-yufa/a1-spanish-articles/
+// ===========================================================================
+const GRAMMAR_ARTICLES = [
+  {
+    title: "冠詞總整理:四種形式 + 中性 lo",
+    body: "定冠詞 el / la / los / las(那個／那些)。不定冠詞 un / una / unos / unas(一個／一些)。中性冠詞 lo 不接名詞,用來表達抽象概念。零冠詞:特定句型中不加冠詞。",
+    examples: ["el libro / la casa / los gatos / las mesas", "un libro / una casa / unos gatos / unas mesas"],
+  },
+  {
+    title: "定冠詞:對方知道你在說哪一個",
+    body: "現場可辨識、雙方都知道是哪個、泛指整個類別,或前文已經提過(第一次 un / una → 第二次 el / la)。gustar 句型裡被喜歡的東西也要加定冠詞。",
+    examples: ["Abre la puerta, por favor.", "Los gatos son independientes.", "Compré un libro. El libro habla de Barcelona.", "Me gusta la paella."],
+  },
+  {
+    title: "不定冠詞:第一次提到、尚未特定",
+    body: "un / una 表示「一個、某個」;unos / unas 表示「一些、幾個」,加在數字前表示「大約」。hay(有)介紹新東西時搭配不定冠詞。",
+    examples: ["Necesito un diccionario.", "Compré unas camisetas.", "Llegaré en unos 20 minutos.", "Hay un gato en el jardín."],
+  },
+  {
+    title: "零冠詞:什麼時候可以不加",
+    body: "ser + 職業／身份分類通常不加冠詞;但職業後面加上形容詞評價時要用 un / una。不可數名詞表示「一些」時可不加。不要把中文「不用冠詞」的句構直接搬到西班牙文。",
+    examples: ["Es profesora.", "Es una profesora excelente.", "Hay leche en la nevera."],
+  },
+  {
+    title: "例外:el agua(名詞仍是陰性)",
+    body: "以重讀 /a/ 或 /ha/ 開頭的陰性單數名詞,前面用 el(或 un)。但名詞本身仍是陰性:形容詞、指示詞都用陰性。複數恢復 las。",
+    examples: ["el agua fría / esta agua", "el águila、el hacha、el alma、el aula", "las aguas、las águilas、las aulas"],
+  },
+  {
+    title: "中性冠詞 lo:把形容詞變成抽象概念",
+    body: "lo 不接一般名詞,常用來指抽象事物、事情的本質,或加強語氣(lo + 形容詞／副詞 + que)。lo 不是陽性單數冠詞。",
+    examples: ["Lo importante es practicar.", "No entiendo lo sucedido.", "No sabes lo bien que canta.", "✗ lo libro → ✓ el libro"],
+  },
+  {
+    title: "al / del:必學縮合",
+    body: "a + el = al;de + el = del。只有 el 會縮合,la / los / las 不縮合。地名本身帶大寫 El 時通常不縮合。",
+    examples: ["Voy al centro.", "Vengo del trabajo.", "Vamos a la playa.", "Viajé a El Cairo."],
+  },
+  {
+    title: "5 秒判斷流程",
+    body: "① 對方知道你指哪個嗎?→ el / la / los / las。② 第一次提到、尚未特定?→ un / una / unos / unas。③ ser + 職業／身份分類?→ 通常不加。④ 特殊形式?→ 檢查 el agua、lo、al / del。",
+    examples: [],
+  },
+];
+
+// 冠詞練習題庫。type:"fill" = 填空選擇(options 由畫面打亂順序);type:"tf" = 判斷句子對錯
+// (ok 為正確與否,錯句附 fix 正確寫法)。cat 是規則分類(結果畫面依分類顯示答對率)。
+// ARTICLE_NONE 代表「不加冠詞」選項。
+const ARTICLE_NONE = "不加";
+const ARTICLE_CATS = {
+  def: "定冠詞",
+  indef: "不定冠詞",
+  zero: "零冠詞",
+  agua: "el agua 例外",
+  lo: "中性 lo",
+  contr: "al / del 縮合",
+};
+const ARTICLES_PRACTICE = [
+  // 定冠詞
+  { type: "fill", cat: "def", sentence: "Abre ___ ventana, por favor.", zh: "請打開(那扇)窗戶。", answer: "la", options: ["la", "una", "el"], reason: "現場那扇窗,雙方都知道是哪一扇 → 定冠詞。ventana 是陰性。" },
+  { type: "fill", cat: "def", sentence: "¿Dónde está ___ baño?", zh: "(這裡的)洗手間在哪?", answer: "el", options: ["el", "un", "la"], reason: "指這個地點的那間洗手間,是特定的 → el。" },
+  { type: "fill", cat: "def", sentence: "___ perros son leales.", zh: "狗是忠誠的動物。", answer: "Los", options: ["Los", "Unos", "Lo"], reason: "泛指整個類別(所有的狗)→ 定冠詞複數。" },
+  { type: "fill", cat: "def", sentence: "Me gusta ___ paella.", zh: "我喜歡西班牙海鮮飯。", answer: "la", options: ["la", "una", ARTICLE_NONE], reason: "gustar 句型裡被喜歡的東西泛指一整類,冠詞不能省略。" },
+  { type: "fill", cat: "def", sentence: "Compré un libro. ___ libro habla de Madrid.", zh: "我買了一本書。這本書在講馬德里。", answer: "El", options: ["El", "Un", "Lo"], reason: "第一次 un,再次提及就變成已知 → el。" },
+  { type: "fill", cat: "def", sentence: "Conocí a una chica. ___ chica es de Sevilla.", zh: "我認識了一個女生。這個女生是塞維亞人。", answer: "La", options: ["La", "Una", "Lo"], reason: "再提及規則:una → la。" },
+  { type: "fill", cat: "def", sentence: "Pásame ___ sal, por favor.", zh: "請把(桌上的)鹽遞給我。", answer: "la", options: ["la", "una", "el"], reason: "桌上那罐鹽,雙方都知道是哪個 → la。sal 是陰性。" },
+  { type: "fill", cat: "def", sentence: "___ manzanas son buenas para la salud.", zh: "蘋果對健康很好。", answer: "Las", options: ["Las", "Unas", "Los"], reason: "泛指整個類別 → 定冠詞;manzana 陰性複數 → las。" },
+  { type: "tf", cat: "def", sentence: "Me gusta paella.", zh: "我喜歡海鮮飯。", ok: false, fix: "Me gusta la paella.", reason: "中文不用冠詞,但西文這裡不能省。別把中文句構直接搬過去。" },
+  // 不定冠詞
+  { type: "fill", cat: "indef", sentence: "Necesito ___ diccionario.", zh: "我需要一本字典(哪本都行)。", answer: "un", options: ["un", "el", "una"], reason: "第一次提到、不特定 → un。" },
+  { type: "fill", cat: "indef", sentence: "Busco ___ farmacia.", zh: "我在找一間藥局。", answer: "una", options: ["una", "la", "un"], reason: "還沒指定哪一間 → una。farmacia 陰性。" },
+  { type: "fill", cat: "indef", sentence: "Compré ___ camisetas en el mercado.", zh: "我在市場買了幾件 T 恤。", answer: "unas", options: ["unas", "unos", "las"], reason: "unos / unas 表示「一些、幾個」;camiseta 陰性 → unas。" },
+  { type: "fill", cat: "indef", sentence: "Llegaré en ___ diez minutos.", zh: "我大約 10 分鐘後到。", answer: "unos", options: ["unos", "unas", "los"], reason: "unos + 數字 = 大約。minuto 陽性 → unos。" },
+  { type: "fill", cat: "indef", sentence: "Hay ___ gato en el jardín.", zh: "院子裡有一隻貓。", answer: "un", options: ["un", "el", ARTICLE_NONE], reason: "hay 用來介紹新出現的東西 → 搭配不定冠詞,不用 el。" },
+  { type: "fill", cat: "indef", sentence: "Tengo ___ pregunta.", zh: "我有一個問題。", answer: "una", options: ["una", "la", "un"], reason: "第一次提到 → una。pregunta 陰性。" },
+  { type: "fill", cat: "indef", sentence: "Ayer vi ___ película. La película era muy buena.", zh: "昨天我看了一部電影。那部電影很好看。", answer: "una", options: ["una", "la", "un"], reason: "先 una(第一次),後 la(再提及)。" },
+  // 零冠詞
+  { type: "fill", cat: "zero", sentence: "Mi madre es ___ enfermera.", zh: "我媽媽是護理師。", answer: ARTICLE_NONE, options: [ARTICLE_NONE, "una", "la"], reason: "ser + 職業分類 → 通常不加冠詞。" },
+  { type: "fill", cat: "zero", sentence: "Juan es ___ ingeniero.", zh: "Juan 是工程師。", answer: ARTICLE_NONE, options: [ARTICLE_NONE, "un", "el"], reason: "ser + 職業分類 → 零冠詞。" },
+  { type: "fill", cat: "zero", sentence: "Juan es ___ ingeniero excelente.", zh: "Juan 是一位很優秀的工程師。", answer: "un", options: ["un", ARTICLE_NONE, "el"], reason: "職業加上形容詞評價(excelente)時,就要用 un / una。" },
+  { type: "fill", cat: "zero", sentence: "Hay ___ leche en la nevera.", zh: "冰箱裡有牛奶。", answer: ARTICLE_NONE, options: [ARTICLE_NONE, "la", "una"], reason: "不可數名詞表示「一些」的語境 → 可不加冠詞。" },
+  { type: "tf", cat: "zero", sentence: "Es una profesora.", zh: "她是老師。(單純說職業)", ok: false, fix: "Es profesora.", reason: "單純講職業分類用零冠詞;若要帶評價(una profesora muy buena)才加 una。" },
+  { type: "tf", cat: "zero", sentence: "Mi padre es médico.", zh: "我爸爸是醫生。", ok: true, reason: "ser + 職業分類,零冠詞,正確。" },
+  // el agua
+  { type: "fill", cat: "agua", sentence: "___ agua está muy fría.", zh: "水很冰。", answer: "El", options: ["El", "La", "Lo"], reason: "重讀 /a/ 開頭的陰性單數名詞,前面用 el。" },
+  { type: "fill", cat: "agua", sentence: "El agua está muy ___.", zh: "水很冰。", answer: "fría", options: ["fría", "frío"], reason: "冠詞用 el,但 agua 本質仍是陰性 → 形容詞用 fría。" },
+  { type: "fill", cat: "agua", sentence: "___ agua es potable.", zh: "這水可以喝。", answer: "Esta", options: ["Esta", "Este"], reason: "指示詞跟著名詞真正的性別走:agua 陰性 → esta。" },
+  { type: "fill", cat: "agua", sentence: "Vi ___ águila en la montaña.", zh: "我在山上看到一隻老鷹。", answer: "un", options: ["un", "una", "el"], reason: "重讀 /a/ 開頭的陰性名詞,不定冠詞也常用 un。" },
+  { type: "fill", cat: "agua", sentence: "___ aulas de esta escuela son grandes.", zh: "這所學校的教室很大。", answer: "Las", options: ["Las", "Los", "El"], reason: "複數恢復一般陰性冠詞 → las aulas。" },
+  { type: "fill", cat: "agua", sentence: "Corta la madera con ___ hacha.", zh: "用斧頭劈木頭。", answer: "el", options: ["el", "la", "lo"], reason: "hacha 以重讀 /ha/ 開頭(h 不發音)→ el hacha。" },
+  { type: "tf", cat: "agua", sentence: "Este agua está limpia.", zh: "這水很乾淨。", ok: false, fix: "Esta agua está limpia.", reason: "el 只是冠詞的特殊形式,指示詞仍用陰性 esta。" },
+  { type: "tf", cat: "agua", sentence: "Las águilas vuelan alto.", zh: "老鷹飛得很高。", ok: true, reason: "複數恢復 las,正確。" },
+  { type: "tf", cat: "agua", sentence: "El agua frío no me gusta.", zh: "我不喜歡冷水。", ok: false, fix: "El agua fría no me gusta.", reason: "形容詞要跟陰性名詞一致 → fría。" },
+  // lo
+  { type: "fill", cat: "lo", sentence: "___ importante es practicar.", zh: "重要的是練習。", answer: "Lo", options: ["Lo", "El", "La"], reason: "lo + 形容詞 → 把形容詞變成抽象概念「…的事」。" },
+  { type: "fill", cat: "lo", sentence: "___ bueno de vivir aquí es el clima.", zh: "住這裡的好處是氣候。", answer: "Lo", options: ["Lo", "El", "Un"], reason: "lo bueno = 好的部分、好處,抽象概念。" },
+  { type: "fill", cat: "lo", sentence: "No sabes ___ bien que canta.", zh: "你不知道她唱得有多好。", answer: "lo", options: ["lo", "el", "la"], reason: "lo + 形容詞／副詞 + que → 加強語氣「有多…」。" },
+  { type: "fill", cat: "lo", sentence: "___ libro es interesante.", zh: "這本書很有趣。", answer: "El", options: ["El", "Lo", "La"], reason: "lo 不接一般名詞;libro 是陽性名詞 → el。" },
+  { type: "tf", cat: "lo", sentence: "Lo libro es interesante.", zh: "這本書很有趣。", ok: false, fix: "El libro es interesante.", reason: "lo 是中性形式,不是陽性冠詞,不能接名詞。" },
+  { type: "tf", cat: "lo", sentence: "No entiendo lo sucedido.", zh: "我不理解發生的事。", ok: true, reason: "lo + 過去分詞 →「所發生的事」,正確。" },
+  // al / del
+  { type: "fill", cat: "contr", sentence: "Voy ___ centro.", zh: "我去市中心。", answer: "al", options: ["al", "a el", "a la"], reason: "a + el 一定縮合成 al。" },
+  { type: "fill", cat: "contr", sentence: "Vengo ___ trabajo.", zh: "我下班回來。", answer: "del", options: ["del", "de el", "de la"], reason: "de + el 一定縮合成 del。" },
+  { type: "fill", cat: "contr", sentence: "Vamos ___ playa.", zh: "我們去海邊吧。", answer: "a la", options: ["a la", "al", "a el"], reason: "只有 el 會縮合;la 不縮合 → a la。" },
+  { type: "fill", cat: "contr", sentence: "Es la casa ___ profesor.", zh: "這是老師的家。", answer: "del", options: ["del", "de el", "de la"], reason: "de + el profesor → del profesor。" },
+  { type: "fill", cat: "contr", sentence: "Salgo ___ cine a las nueve.", zh: "我九點從電影院出來。", answer: "del", options: ["del", "al", "de el"], reason: "salir de(從…出來)+ el cine → del cine。" },
+  { type: "fill", cat: "contr", sentence: "Viajé ___ Cairo.", zh: "我去了開羅。", answer: "a El", options: ["a El", "al", "a la"], reason: "地名本身帶大寫 El(El Cairo)時,通常不縮合。" },
+  { type: "tf", cat: "contr", sentence: "Voy a el parque.", zh: "我去公園。", ok: false, fix: "Voy al parque.", reason: "a + el 要縮合成 al。" },
+  { type: "tf", cat: "contr", sentence: "Mis abuelos son de El Salvador.", zh: "我的祖父母來自薩爾瓦多。", ok: true, reason: "國名本身含 El,不縮合成 del,正確。" },
+  { type: "tf", cat: "contr", sentence: "Vuelvo de la oficina.", zh: "我從辦公室回來。", ok: true, reason: "la 不會縮合,de la 正確。" },
+];
