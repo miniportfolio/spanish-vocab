@@ -3,7 +3,8 @@ const { useState, useEffect, useMemo, useCallback } = React;
 // ---------------------------------------------------------------------------
 // Lightweight inline-SVG icons (replaces lucide-react, which needs a bundler)
 // ---------------------------------------------------------------------------
-const Icon = ({ children, size = 16, ...props }) =>
+// v4.27.0: color 改放進 style——配色主題用 CSS 變數(var(--c-...)),SVG 屬性不一定吃 var(),style 一定吃。
+const Icon = ({ children, size = 16, color, style, ...props }) =>
   React.createElement(
     "svg",
     {
@@ -16,6 +17,7 @@ const Icon = ({ children, size = 16, ...props }) =>
       strokeLinecap: "round",
       strokeLinejoin: "round",
       ...props,
+      style: color ? { color, ...style } : style,
     },
     children
   );
@@ -236,7 +238,7 @@ const IconArticle = ({ size = 16, color = "currentColor", ...props }) =>
   React.createElement(
     "svg",
     { width: size, height: size, viewBox: "0 0 24 24", ...props },
-    React.createElement("text", { x: 12, y: 17, fontSize: 14, fill: color, textAnchor: "middle", fontFamily: "Georgia, serif", fontWeight: 700, fontStyle: "italic" }, "el")
+    React.createElement("text", { x: 12, y: 17, fontSize: 14, style: { fill: color }, textAnchor: "middle", fontFamily: "Georgia, serif", fontWeight: 700, fontStyle: "italic" }, "el")
   );
 
 // v4.26.0: 形容詞卡用的圖示——寫「-o/-a」,代表形容詞跟著名詞變性別。
@@ -244,7 +246,7 @@ const IconAdjective = ({ size = 16, color = "currentColor", ...props }) =>
   React.createElement(
     "svg",
     { width: size, height: size, viewBox: "0 0 24 24", ...props },
-    React.createElement("text", { x: 12, y: 16.5, fontSize: 10.5, fill: color, textAnchor: "middle", fontFamily: "Georgia, serif", fontWeight: 700, fontStyle: "italic" }, "o/a")
+    React.createElement("text", { x: 12, y: 16.5, fontSize: 10.5, style: { fill: color }, textAnchor: "middle", fontFamily: "Georgia, serif", fontWeight: 700, fontStyle: "italic" }, "o/a")
   );
 
 const IconInvertedQuestion = ({ size = 16, color = "currentColor", ...props }) =>
@@ -257,7 +259,7 @@ const IconInvertedQuestion = ({ size = 16, color = "currentColor", ...props }) =
         x: 12,
         y: 18,
         fontSize: 17,
-        fill: color,
+        style: { fill: color },
         textAnchor: "middle",
         fontFamily: "Georgia, serif",
         fontWeight: 700,
@@ -821,6 +823,102 @@ function buildPluralQuestions(words) {
 // Inline icon wrappers already imported from lucide-react
 // ===========================================================================
 
+// ===========================================================================
+// v4.27.0: 配色主題(在「關於本 App」頁切換)。
+//
+// 介面主體色全部改成 CSS 變數 var(--c-角色名),由 applyColorTheme() 寫到 <html> 上。
+// 「原本米色」保留每個角色原來的色碼,看起來跟改版前完全一樣;其他主題只要給
+// 7 個基本色(bg/surface/text/muted/primary/accent/onPrimary),其餘角色用 mixHex()
+// 依比例混出來。分級/主題分類色、答對綠/答錯紅不跟著換,維持原本意義。
+// 新增主題:在 COLOR_THEME_LIST 加一筆即可。選擇存在 localStorage 的
+// COLOR_THEME_KEY(獨立於學習進度,清進度不會清掉配色)。
+// ===========================================================================
+const COLOR_THEME_KEY = "esVocabApp.colorTheme";
+const COLOR_THEME_BG_KEY = "esVocabApp.colorThemeBg"; // index.html 開頁時先塗底色,避免閃一下米色
+
+function mixHex(a, b, t) {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+function hexLuminance(h) {
+  const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function contrastRatio(a, b) {
+  const [x, y] = [hexLuminance(a), hexLuminance(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+}
+// 把 color 往 toward 方向加深,直到在 bg 上對比 ≥ min(WCAG AA 4.5)
+function ensureContrast(color, bg, toward, min = 4.5) {
+  let t = 0;
+  let c = color;
+  while (contrastRatio(c, bg) < min && t < 1) {
+    t += 0.05;
+    c = mixHex(color, toward, t);
+  }
+  return c;
+}
+
+const ORIGINAL_ROLES = {
+  bg: "#FDF6EC", surface: "#F9F1E6", surface2: "#EFE6D0", soft: "#F4E9DC", soft2: "#F3E7D6",
+  line: "#ECDFCA", line2: "#E9DFC4", line3: "#E0CFB4", border: "#D8CBA8", dashed: "#B7A688",
+  ink: "#3A2E1F", ink2: "#5C4E3A", ink3: "#6B5B3E", muted: "#8A7A5E", muted2: "#A99B85", faint: "#C9B89E",
+  onInk: "#F5EFE0", onFill: "#FDF6EC",
+  primary: "#E07A5F", primaryText: "#B5674F", primaryDeep: "#B85C2E",
+  primaryTint: "#FBEDE3", primaryTint2: "#FBEFE4", primaryLight: "#F5E0D0", primaryLine: "#F0C4A8",
+};
+
+function deriveRoles({ bg, surface, text, muted, primary, accent, onPrimary }) {
+  const mix = mixHex;
+  return {
+    bg, surface,
+    surface2: mix(surface, text, 0.07), soft: mix(bg, primary, 0.08), soft2: mix(bg, accent, 0.12),
+    line: mix(surface, text, 0.1), line2: mix(surface, text, 0.12), line3: mix(surface, text, 0.17),
+    border: mix(surface, text, 0.2), dashed: mix(surface, text, 0.35),
+    ink: text, ink2: mix(text, muted, 0.3), ink3: mix(text, muted, 0.45),
+    muted: ensureContrast(muted, bg, text), muted2: mix(muted, bg, 0.25), faint: mix(muted, bg, 0.5),
+    onInk: mix(surface, "#FFFFFF", 0.5), onFill: onPrimary,
+    primary,
+    primaryText: ensureContrast(mix(primary, text, 0.2), bg, text),
+    primaryDeep: ensureContrast(mix(primary, text, 0.3), surface, text),
+    primaryTint: mix(surface, primary, 0.1), primaryTint2: mix(surface, primary, 0.08),
+    primaryLight: mix(surface, primary, 0.18), primaryLine: mix(surface, primary, 0.4),
+  };
+}
+
+const COLOR_THEME_LIST = [
+  { key: "original", name: "原本米色", roles: ORIGINAL_ROLES },
+  { key: "matcha", name: "抹茶和紙", roles: deriveRoles({ bg: "#F3EFE4", surface: "#FBF9F3", text: "#2B2A26", muted: "#8A8577", primary: "#5A7D4E", accent: "#C8553D", onPrimary: "#FFFFFF" }) },
+  { key: "swiss", name: "瑞士海報", roles: deriveRoles({ bg: "#FFFFFF", surface: "#F2F2F2", text: "#111111", muted: "#6B6B6B", primary: "#E3241B", accent: "#1F4FD8", onPrimary: "#FFFFFF" }) },
+  { key: "catalog", name: "復古型錄", roles: deriveRoles({ bg: "#F6E7C8", surface: "#FFF6E3", text: "#2E2418", muted: "#7A6A55", primary: "#D9601A", accent: "#2F6F73", onPrimary: "#FFFFFF" }) },
+  { key: "glacier", name: "冰川", roles: deriveRoles({ bg: "#EAF2F5", surface: "#FFFFFF", text: "#12303D", muted: "#5E7A86", primary: "#1E6F8C", accent: "#F2A541", onPrimary: "#FFFFFF" }) },
+  { key: "citrus", name: "柑橘蘇打", roles: deriveRoles({ bg: "#FFF8E7", surface: "#FFFFFF", text: "#1A1A1A", muted: "#6E6A60", primary: "#FF7A00", accent: "#00A6A6", onPrimary: "#1A1A1A" }) },
+];
+
+function applyColorTheme(key) {
+  const theme = COLOR_THEME_LIST.find((t) => t.key === key) || COLOR_THEME_LIST[0];
+  const root = document.documentElement;
+  Object.entries(theme.roles).forEach(([role, value]) => root.style.setProperty(`--c-${role}`, value));
+  document.body && (document.body.style.background = theme.roles.bg);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme.roles.bg);
+  try {
+    localStorage.setItem(COLOR_THEME_KEY, theme.key);
+    localStorage.setItem(COLOR_THEME_BG_KEY, theme.roles.bg);
+  } catch (e) {}
+  return theme.key;
+}
+function savedColorThemeKey() {
+  try {
+    return localStorage.getItem(COLOR_THEME_KEY) || "original";
+  } catch (e) {
+    return "original";
+  }
+}
+// 腳本一載入就先套用,React 畫面出來時顏色已經是對的。
+if (typeof document !== "undefined") applyColorTheme(savedColorThemeKey());
+
 function SpanishVocab() {
   useEffect(() => {
     const link = document.createElement("link");
@@ -912,7 +1010,9 @@ function SpanishVocab() {
   const [articlesDate, setArticlesDate] = useState(savedState.articlesDate || null);
   // v4.26.0: artState 改成「規則練習」共用狀態,多一個 kind 欄位("articles" | "agree")
   // 決定用哪個題庫;冠詞練習和一致性練習共用同一個畫面。
-  const [artState, setArtState] = useState(null); // { kind, queue, qIndex, firstTry, selected, showFeedback, earned, results }
+  const [artState, setArtState] = useState(null);
+  // v4.27.0: 配色主題(只影響外觀,存在獨立的 localStorage key)
+  const [colorTheme, setColorTheme] = useState(savedColorThemeKey); // { kind, queue, qIndex, firstTry, selected, showFeedback, earned, results }
   // v4.26.0: 一致性練習——agreeDate 存進 localStorage(判斷今天拿過點數沒)。
   const [agreeDate, setAgreeDate] = useState(savedState.agreeDate || null);
 
@@ -1617,7 +1717,7 @@ function SpanishVocab() {
       <button
         onClick={onBack}
         style={{
-          background: "#E07A5F",
+          background: "var(--c-primary)",
           border: "none",
           borderRadius: "9999px",
           width: "2.2rem",
@@ -1625,7 +1725,7 @@ function SpanishVocab() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "#FDF6EC",
+          color: "var(--c-onFill)",
           cursor: "pointer",
           flexShrink: 0,
         }}
@@ -1637,7 +1737,7 @@ function SpanishVocab() {
           fontFamily: "'Fraunces', serif",
           fontWeight: 600,
           fontSize: "1.15rem",
-          color: "#3A2E1F",
+          color: "var(--c-ink)",
           margin: 0,
         }}
       >
@@ -1683,7 +1783,7 @@ function SpanishVocab() {
           display: "inline-flex",
           alignItems: "center",
           fontSize: "0.68rem",
-          color: "#8A7A5E",
+          color: "var(--c-muted)",
           fontStyle: "italic",
           marginLeft: "0.4rem",
         }}
@@ -1698,17 +1798,17 @@ function SpanishVocab() {
   // ---------------------------------------------------------------------
   if (screen === "map") {
     return (
-      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
         <div style={{ padding: "2.25rem 1.5rem 1.25rem" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem" }}>
-              <BookOpenCheck size={22} color="#E07A5F" strokeWidth={2} />
+              <BookOpenCheck size={22} color="var(--c-primary)" strokeWidth={2} />
               <h1
                 style={{
                   fontFamily: "'Fraunces', serif",
                   fontWeight: 600,
                   fontSize: "1.6rem",
-                  color: "#3A2E1F",
+                  color: "var(--c-ink)",
                   letterSpacing: "-0.01em",
                   margin: 0,
                 }}
@@ -1725,15 +1825,15 @@ function SpanishVocab() {
                 onClick={() => setScreen("library")}
                 aria-label="圖書館"
                 style={{
-                  background: "#F9F1E6",
-                  border: "1px solid #ECDFCA",
+                  background: "var(--c-surface)",
+                  border: "1px solid var(--c-line)",
                   borderRadius: "9999px",
                   width: "2.1rem",
                   height: "2.1rem",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#8A7A5E",
+                  color: "var(--c-muted)",
                   cursor: "pointer",
                   flexShrink: 0,
                 }}
@@ -1744,15 +1844,15 @@ function SpanishVocab() {
                 onClick={() => setScreen("info")}
                 aria-label="關於本 App"
                 style={{
-                  background: "#F9F1E6",
-                  border: "1px solid #ECDFCA",
+                  background: "var(--c-surface)",
+                  border: "1px solid var(--c-line)",
                   borderRadius: "9999px",
                   width: "2.1rem",
                   height: "2.1rem",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#8A7A5E",
+                  color: "var(--c-muted)",
                   cursor: "pointer",
                   flexShrink: 0,
                 }}
@@ -1761,7 +1861,7 @@ function SpanishVocab() {
               </button>
             </div>
           </div>
-          <p style={{ color: "#A99B85", fontSize: "0.85rem", marginTop: "0.35rem" }}>
+          <p style={{ color: "var(--c-muted2)", fontSize: "0.85rem", marginTop: "0.35rem" }}>
             選一個分級或主題,進入關卡地圖開始複習。
           </p>
         </div>
@@ -1779,28 +1879,28 @@ function SpanishVocab() {
               alignItems: "center",
               justifyContent: "center",
               gap: "1.1rem",
-              background: "#F9F1E6",
-              border: "1px solid #ECDFCA",
+              background: "var(--c-surface)",
+              border: "1px solid var(--c-line)",
               borderRadius: "0.8rem",
               padding: "0.6rem",
               cursor: "pointer",
             }}
           >
-            <span style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "#B85C2E" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "var(--c-primaryDeep)" }}>
               <Flame size={15} />
               <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.85rem" }}>
                 連續 {computeStreak(checkins, todayStr())} 天
               </span>
             </span>
-            <span style={{ width: "1px", height: "1rem", background: "#ECDFCA" }} />
+            <span style={{ width: "1px", height: "1rem", background: "var(--c-line)" }} />
             <span style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "#B98A2E" }}>
               <Sparkles size={15} />
               <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.85rem" }}>
                 {points} 點
               </span>
             </span>
-            <span style={{ width: "1px", height: "1rem", background: "#ECDFCA" }} />
-            <span style={{ display: "flex", alignItems: "center", color: "#A99B85" }}>
+            <span style={{ width: "1px", height: "1rem", background: "var(--c-line)" }} />
+            <span style={{ display: "flex", alignItems: "center", color: "var(--c-muted2)" }}>
               <CalendarIcon size={15} />
             </span>
           </button>
@@ -1820,12 +1920,12 @@ function SpanishVocab() {
               alignItems: "center",
               justifyContent: "center",
               gap: "0.5rem",
-              background: matchReady && !matchDoneToday ? "#FBEDE3" : "#F9F1E6",
-              border: `1px solid ${matchReady && !matchDoneToday ? "#F0C4A8" : "#ECDFCA"}`,
+              background: matchReady && !matchDoneToday ? "var(--c-primaryTint)" : "var(--c-surface)",
+              border: `1px solid ${matchReady && !matchDoneToday ? "var(--c-primaryLine)" : "var(--c-line)"}`,
               borderRadius: "0.8rem",
               padding: "0.6rem",
               cursor: matchReady && !matchDoneToday ? "pointer" : "default",
-              color: matchReady && !matchDoneToday ? "#B85C2E" : "#A99B85",
+              color: matchReady && !matchDoneToday ? "var(--c-primaryDeep)" : "var(--c-muted2)",
             }}
           >
             <Shuffle size={15} />
@@ -1846,8 +1946,8 @@ function SpanishVocab() {
               left: "50%",
               bottom: "1.4rem",
               transform: "translateX(-50%)",
-              background: "#3A2E1F",
-              color: "#F5EFE0",
+              background: "var(--c-ink)",
+              color: "var(--c-onInk)",
               padding: "0.65rem 1.1rem",
               borderRadius: "0.7rem",
               fontSize: "0.8rem",
@@ -1878,9 +1978,9 @@ function SpanishVocab() {
                   flex: 1,
                   padding: "0.6rem",
                   borderRadius: "0.7rem",
-                  border: active ? "none" : "1px solid #ECDFCA",
-                  background: active ? "#E07A5F" : "transparent",
-                  color: active ? "#FDF6EC" : "#A99B85",
+                  border: active ? "none" : "1px solid var(--c-line)",
+                  background: active ? "var(--c-primary)" : "transparent",
+                  color: active ? "var(--c-onFill)" : "var(--c-muted2)",
                   fontWeight: 600,
                   fontSize: "0.85rem",
                   cursor: "pointer",
@@ -1896,7 +1996,7 @@ function SpanishVocab() {
                       width: "0.4rem",
                       height: "0.4rem",
                       borderRadius: "9999px",
-                      background: active ? "#FDF6EC" : "#C0392B",
+                      background: active ? "var(--c-bg)" : "#C0392B",
                     }}
                   />
                 )}
@@ -1923,9 +2023,9 @@ function SpanishVocab() {
                     width: "3.6rem",
                     height: "3.6rem",
                     borderRadius: "9999px",
-                    border: `2px dashed ${levelDueMap[l] ? "#C0392B" : active ? li.color : "#ECDFCA"}`,
+                    border: `2px dashed ${levelDueMap[l] ? "#C0392B" : active ? li.color : "var(--c-line)"}`,
                     background: active ? li.light : "transparent",
-                    color: active ? li.color : "#A99B85",
+                    color: active ? li.color : "var(--c-muted2)",
                     fontFamily: "'IBM Plex Mono', monospace",
                     fontWeight: 600,
                     fontSize: "0.95rem",
@@ -1971,9 +2071,9 @@ function SpanishVocab() {
                         gap: "0.35rem",
                         padding: "0.5rem 0.8rem",
                         borderRadius: "9999px",
-                        border: `1.5px solid ${themeDueMap[t] ? "#C0392B" : active ? ti.color : "#ECDFCA"}`,
+                        border: `1.5px solid ${themeDueMap[t] ? "#C0392B" : active ? ti.color : "var(--c-line)"}`,
                         background: active ? ti.light : "transparent",
-                        color: active ? ti.color : "#A99B85",
+                        color: active ? ti.color : "var(--c-muted2)",
                         fontWeight: 600,
                         fontSize: "0.78rem",
                         cursor: "pointer",
@@ -2010,9 +2110,9 @@ function SpanishVocab() {
                     gap: "0.3rem",
                     padding: "0.45rem 0.8rem",
                     borderRadius: "0.6rem",
-                    border: `1px solid ${locked ? "#ECDFCA" : chapterDueMap[c.index] ? "#C0392B" : active ? info.color : "#ECDFCA"}`,
+                    border: `1px solid ${locked ? "var(--c-line)" : chapterDueMap[c.index] ? "#C0392B" : active ? info.color : "var(--c-line)"}`,
                     background: active && !locked ? info.light : "transparent",
-                    color: locked ? "#C9B89E" : active ? info.color : "#A99B85",
+                    color: locked ? "var(--c-faint)" : active ? info.color : "var(--c-muted2)",
                     fontFamily: "'IBM Plex Mono', monospace",
                     fontSize: "0.75rem",
                     fontWeight: 600,
@@ -2076,8 +2176,8 @@ function SpanishVocab() {
                     style={{
                       width: "100%",
                       position: "relative",
-                      background: prog ? info.light : "#F9F1E6",
-                      border: `1.5px solid ${isDue ? "#C0392B" : prog ? info.color : "#ECDFCA"}`,
+                      background: prog ? info.light : "var(--c-surface)",
+                      border: `1.5px solid ${isDue ? "#C0392B" : prog ? info.color : "var(--c-line)"}`,
                       borderRadius: "0.85rem",
                       padding: "0.75rem 0.5rem",
                       display: "flex",
@@ -2107,12 +2207,12 @@ function SpanishVocab() {
                         fontFamily: "'IBM Plex Mono', monospace",
                         fontWeight: 700,
                         fontSize: "0.95rem",
-                        color: prog ? info.color : "#C9B89E",
+                        color: prog ? info.color : "var(--c-faint)",
                       }}
                     >
                       {stageNumber}
                     </span>
-                    <span style={{ fontSize: "0.62rem", color: isDue ? "#C0392B" : "#A99B85", fontWeight: isDue ? 700 : 400 }}>
+                    <span style={{ fontSize: "0.62rem", color: isDue ? "#C0392B" : "var(--c-muted2)", fontWeight: isDue ? 700 : 400 }}>
                       {isDue ? "🔔 該複習了" : prog ? `玩過 ${prog.plays} 次` : "未挑戰"}
                     </span>
                   </button>,
@@ -2126,8 +2226,8 @@ function SpanishVocab() {
                       onClick={() => enterPluralStage(stage.words, `第 ${stageNumber} 關 · 複數形式`)}
                       style={{
                         width: "100%",
-                        background: "#EFE6D0",
-                        border: "1.5px dashed #B7A688",
+                        background: "var(--c-surface2)",
+                        border: "1.5px dashed var(--c-dashed)",
                         borderRadius: "0.85rem",
                         padding: "0.75rem 0.5rem",
                         display: "flex",
@@ -2144,7 +2244,7 @@ function SpanishVocab() {
                           fontFamily: "'IBM Plex Mono', monospace",
                           fontWeight: 700,
                           fontSize: "0.78rem",
-                          color: "#8A7A5E",
+                          color: "var(--c-muted)",
                         }}
                       >
                         {stageNumber}-los/las
@@ -2163,29 +2263,29 @@ function SpanishVocab() {
         {mode === "mistake" && (
           <div style={{ padding: "0.5rem 1.5rem 0" }}>
             <div style={{ display: "flex", gap: "0.6rem", marginBottom: "1.1rem" }}>
-              <div style={{ flex: 1, background: "#F9F1E6", borderRadius: "0.8rem", padding: "0.7rem 0.6rem", textAlign: "center" }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.1rem", color: "#3A2E1F" }}>
+              <div style={{ flex: 1, background: "var(--c-surface)", borderRadius: "0.8rem", padding: "0.7rem 0.6rem", textAlign: "center" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.1rem", color: "var(--c-ink)" }}>
                   {mistakeList.length}
                 </div>
-                <div style={{ fontSize: "0.65rem", color: "#8A7A5E", marginTop: "0.1rem" }}>錯題本總數</div>
+                <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.1rem" }}>錯題本總數</div>
               </div>
-              <div style={{ flex: 1, background: dueMistakeList.length > 0 ? MISTAKE_INFO.light : "#F9F1E6", borderRadius: "0.8rem", padding: "0.7rem 0.6rem", textAlign: "center" }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.1rem", color: dueMistakeList.length > 0 ? MISTAKE_INFO.color : "#3A2E1F" }}>
+              <div style={{ flex: 1, background: dueMistakeList.length > 0 ? MISTAKE_INFO.light : "var(--c-surface)", borderRadius: "0.8rem", padding: "0.7rem 0.6rem", textAlign: "center" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.1rem", color: dueMistakeList.length > 0 ? MISTAKE_INFO.color : "var(--c-ink)" }}>
                   {dueMistakeList.length}
                 </div>
-                <div style={{ fontSize: "0.65rem", color: "#8A7A5E", marginTop: "0.1rem" }}>今日待複習</div>
+                <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.1rem" }}>今日待複習</div>
               </div>
             </div>
 
             {dueMistakeList.length === 0 ? (
-              <div style={{ background: "#F9F1E6", borderRadius: "0.9rem", padding: "1.3rem 1.1rem", fontSize: "0.82rem", color: "#8A7A5E", lineHeight: 1.6 }}>
+              <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.3rem 1.1rem", fontSize: "0.82rem", color: "var(--c-muted)", lineHeight: 1.6 }}>
                 {mistakeList.length === 0
                   ? "太棒了,目前沒有任何錯題!當你在「分級」或「主題」關卡完成第 14 天複習時,答錯的單字才會自動收錄進這裡。"
                   : `目前沒有錯題需要複習。錯題本裡共有 ${mistakeList.length} 個字在排程中,下一次複習日期是 ${nextMistakeDueDate}。`}
               </div>
             ) : (
               <React.Fragment>
-                <p style={{ fontSize: "0.78rem", color: "#8A7A5E", marginTop: 0, marginBottom: "0.7rem" }}>
+                <p style={{ fontSize: "0.78rem", color: "var(--c-muted)", marginTop: 0, marginBottom: "0.7rem" }}>
                   以下是今天到期的錯題複習關卡,每關最多 10 個字:
                 </p>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.7rem" }}>
@@ -2208,7 +2308,7 @@ function SpanishVocab() {
                       <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.85rem", color: MISTAKE_INFO.color }}>
                         錯題 {idx + 1}
                       </span>
-                      <span style={{ fontSize: "0.62rem", color: "#8A7A5E" }}>{chunk.length} 個字</span>
+                      <span style={{ fontSize: "0.62rem", color: "var(--c-muted)" }}>{chunk.length} 個字</span>
                     </button>
                   ))}
                 </div>
@@ -2217,7 +2317,7 @@ function SpanishVocab() {
 
             {mistakeList.length > 0 && (
               <div style={{ marginTop: "1.4rem" }}>
-                <div style={{ fontSize: "0.78rem", color: "#8A7A5E", fontWeight: 600, marginBottom: "0.5rem" }}>
+                <div style={{ fontSize: "0.78rem", color: "var(--c-muted)", fontWeight: 600, marginBottom: "0.5rem" }}>
                   錯題清單({mistakeList.length})
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
@@ -2234,19 +2334,19 @@ function SpanishVocab() {
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "space-between",
-                            background: "#F9F1E6",
+                            background: "var(--c-surface)",
                             borderRadius: "0.6rem",
                             padding: "0.5rem 0.75rem",
                             fontSize: "0.78rem",
                           }}
                         >
                           <div>
-                            <span style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 600, color: "#3A2E1F" }}>
+                            <span style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 600, color: "var(--c-ink)" }}>
                               {m.word.es}
                             </span>
-                            <span style={{ color: "#8A7A5E", marginLeft: "0.4rem" }}>{m.word.zh}</span>
+                            <span style={{ color: "var(--c-muted)", marginLeft: "0.4rem" }}>{m.word.zh}</span>
                           </div>
-                          <span style={{ color: due ? "#C0392B" : "#A99B85", fontWeight: due ? 700 : 400 }}>
+                          <span style={{ color: due ? "#C0392B" : "var(--c-muted2)", fontWeight: due ? 700 : 400 }}>
                             {due ? "🔔 待複習" : `下次 ${status.dueDate}`}
                           </span>
                         </div>
@@ -2279,7 +2379,7 @@ function SpanishVocab() {
             <div
               onClick={(e) => e.stopPropagation()}
               style={{
-                background: "#F9F1E6",
+                background: "var(--c-surface)",
                 borderRadius: "1rem",
                 padding: "1.5rem",
                 width: "100%",
@@ -2288,10 +2388,10 @@ function SpanishVocab() {
               }}
             >
               <Lock size={22} color="#B98A2E" />
-              <div style={{ fontSize: "1rem", fontWeight: 700, color: "#3A2E1F", marginTop: "0.6rem" }}>
+              <div style={{ fontSize: "1rem", fontWeight: 700, color: "var(--c-ink)", marginTop: "0.6rem" }}>
                 單字 {chapters.find((c) => c.index === chapterUnlockPrompt.chapterIdx)?.range} 尚未解鎖
               </div>
-              <div style={{ fontSize: "0.82rem", color: "#8A7A5E", marginTop: "0.5rem", lineHeight: 1.6 }}>
+              <div style={{ fontSize: "0.82rem", color: "var(--c-muted)", marginTop: "0.5rem", lineHeight: 1.6 }}>
                 花 <strong style={{ color: "#B98A2E" }}>{CHAPTER_UNLOCK_POINTS} 點</strong> 就能解鎖這個大關(目前 {points} 點)。
               </div>
               {points >= CHAPTER_UNLOCK_POINTS ? (
@@ -2304,7 +2404,7 @@ function SpanishVocab() {
                     borderRadius: "0.6rem",
                     border: "none",
                     background: "#B98A2E",
-                    color: "#FDF6EC",
+                    color: "var(--c-onFill)",
                     fontWeight: 700,
                     cursor: "pointer",
                   }}
@@ -2323,9 +2423,9 @@ function SpanishVocab() {
                   width: "100%",
                   padding: "0.55rem",
                   borderRadius: "0.6rem",
-                  border: "1px solid #D8CBA8",
+                  border: "1px solid var(--c-border)",
                   background: "transparent",
-                  color: "#8A7A5E",
+                  color: "var(--c-muted)",
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
@@ -2371,24 +2471,24 @@ function SpanishVocab() {
     }, 0);
 
     return (
-      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="打卡日曆" onBack={() => setScreen("map")} />
 
         <div style={{ padding: "0 1.25rem" }}>
           <div style={{ display: "flex", gap: "0.6rem", marginBottom: "1.1rem" }}>
-            <div style={{ flex: 1, background: "#FBEFE4", borderRadius: "0.9rem", padding: "0.9rem 0.7rem", textAlign: "center" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", color: "#B85C2E" }}>
+            <div style={{ flex: 1, background: "var(--c-primaryTint2)", borderRadius: "0.9rem", padding: "0.9rem 0.7rem", textAlign: "center" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", color: "var(--c-primaryDeep)" }}>
                 <Flame size={16} />
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.15rem" }}>{streak}</span>
               </div>
-              <div style={{ fontSize: "0.65rem", color: "#8A7A5E", marginTop: "0.2rem" }}>連續打卡天數</div>
+              <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>連續打卡天數</div>
             </div>
             <div style={{ flex: 1, background: "#F6EAD3", borderRadius: "0.9rem", padding: "0.9rem 0.7rem", textAlign: "center" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", color: "#B98A2E" }}>
                 <Sparkles size={16} />
                 <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.15rem" }}>{points}</span>
               </div>
-              <div style={{ fontSize: "0.65rem", color: "#8A7A5E", marginTop: "0.2rem" }}>目前點數</div>
+              <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>目前點數</div>
             </div>
           </div>
 
@@ -2400,8 +2500,8 @@ function SpanishVocab() {
               padding: "0.9rem",
               borderRadius: "0.8rem",
               border: "none",
-              background: checkedInToday ? "#EFE6D0" : "#E07A5F",
-              color: checkedInToday ? "#8A7A5E" : "#FDF6EC",
+              background: checkedInToday ? "var(--c-surface2)" : "var(--c-primary)",
+              color: checkedInToday ? "var(--c-muted)" : "var(--c-onFill)",
               fontWeight: 700,
               fontSize: "0.9rem",
               display: "flex",
@@ -2424,12 +2524,12 @@ function SpanishVocab() {
             )}
           </button>
 
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "#3A2E1F", marginBottom: "0.6rem" }}>
+          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.6rem" }}>
             {monthLabel}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: "0.35rem", marginBottom: "0.3rem" }}>
             {["一", "二", "三", "四", "五", "六", "日"].map((w) => (
-              <div key={w} style={{ textAlign: "center", fontSize: "0.65rem", color: "#A99B85", fontWeight: 600 }}>
+              <div key={w} style={{ textAlign: "center", fontSize: "0.65rem", color: "var(--c-muted2)", fontWeight: 600 }}>
                 {w}
               </div>
             ))}
@@ -2452,9 +2552,9 @@ function SpanishVocab() {
                     fontSize: "0.72rem",
                     fontFamily: "'IBM Plex Mono', monospace",
                     fontWeight: checked || isToday ? 700 : 400,
-                    background: checked ? "#B98A2E" : "#F9F1E6",
-                    color: checked ? "#FDF6EC" : isToday ? "#E07A5F" : "#A99B85",
-                    border: isToday && !checked ? "1.5px solid #E07A5F" : "1.5px solid transparent",
+                    background: checked ? "#B98A2E" : "var(--c-surface)",
+                    color: checked ? "var(--c-onFill)" : isToday ? "var(--c-primary)" : "var(--c-muted2)",
+                    border: isToday && !checked ? "1.5px solid var(--c-primary)" : "1.5px solid transparent",
                     boxSizing: "border-box",
                   }}
                 >
@@ -2465,7 +2565,7 @@ function SpanishVocab() {
           </div>
 
           {totalLockedChapters > 0 && (
-            <div style={{ background: "#F9F1E6", borderRadius: "0.9rem", padding: "0.9rem 1rem", fontSize: "0.78rem", color: "#5C4E3A", lineHeight: 1.6 }}>
+            <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "0.9rem 1rem", fontSize: "0.78rem", color: "var(--c-ink2)", lineHeight: 1.6 }}>
               {points >= CHAPTER_UNLOCK_POINTS ? (
                 <React.Fragment>
                   目前點數已經夠解鎖新章節了!到「分級」地圖挑一個上鎖的大關,花{" "}
@@ -2492,11 +2592,11 @@ function SpanishVocab() {
         ? activeStage.stageLabel
         : `${info.label} · ${activeStage.stageLabel}`;
     return (
-      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "9.5rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "9.5rem" }}>
         <TopBar title={lessonTitle} onBack={backToMap} />
         {activeStage.kind === "plural" && (
           <div style={{ padding: "0 1.25rem 0.7rem" }}>
-            <div style={{ background: "#F3E7D6", borderRadius: "0.9rem", padding: "1rem 1.1rem", fontSize: "0.8rem", color: "#6B5B3E", lineHeight: 1.6 }}>
+            <div style={{ background: "var(--c-soft2)", borderRadius: "0.9rem", padding: "1rem 1.1rem", fontSize: "0.8rem", color: "var(--c-ink3)", lineHeight: 1.6 }}>
               <strong>複數規則小提醒:</strong> 字尾是母音(a/e/i/o/u)→ 加 -s;字尾是子音 → 加 -es;字尾是
               -z → 改成 -ces(例如 lápiz → lápices)。以下是這一關可以練習複數的單字:
             </div>
@@ -2507,7 +2607,7 @@ function SpanishVocab() {
             <div
               key={i}
               style={{
-                background: "#F9F1E6",
+                background: "var(--c-surface)",
                 borderRadius: "0.9rem",
                 padding: "1rem 1.1rem",
                 position: "relative",
@@ -2521,7 +2621,7 @@ function SpanishVocab() {
                       fontStyle: "italic",
                       fontWeight: 500,
                       fontSize: "1.3rem",
-                      color: "#3A2E1F",
+                      color: "var(--c-ink)",
                     }}
                   >
                     {w.es}
@@ -2534,14 +2634,14 @@ function SpanishVocab() {
                     onClick={() => setPluralPopup(w)}
                     style={{
                       background: "none",
-                      border: "1px solid #D8CBA8",
+                      border: "1px solid var(--c-border)",
                       borderRadius: "9999px",
                       width: "1.7rem",
                       height: "1.7rem",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: "#8A7A5E",
+                      color: "var(--c-muted)",
                       cursor: "pointer",
                     }}
                   >
@@ -2551,14 +2651,14 @@ function SpanishVocab() {
                     onClick={() => speak(w.es)}
                     style={{
                       background: "none",
-                      border: "1px solid #D8CBA8",
+                      border: "1px solid var(--c-border)",
                       borderRadius: "9999px",
                       width: "1.7rem",
                       height: "1.7rem",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: "#8A7A5E",
+                      color: "var(--c-muted)",
                       cursor: "pointer",
                     }}
                   >
@@ -2566,8 +2666,8 @@ function SpanishVocab() {
                   </button>
                 </div>
               </div>
-              <div style={{ color: "#8A7A5E", fontSize: "0.75rem", marginTop: "0.15rem" }}>{w.pos}</div>
-              <div style={{ fontSize: "1rem", fontWeight: 600, color: "#3A2E1F", marginTop: "0.5rem" }}>{w.zh}</div>
+              <div style={{ color: "var(--c-muted)", fontSize: "0.75rem", marginTop: "0.15rem" }}>{w.pos}</div>
+              <div style={{ fontSize: "1rem", fontWeight: 600, color: "var(--c-ink)", marginTop: "0.5rem" }}>{w.zh}</div>
               {activeStage.kind === "plural" && w.plural && (
                 <div style={{ fontSize: "0.8rem", color: "#B98A2E", marginTop: "0.35rem" }}>
                   複數:{w.gender === "f" ? "las " : "los "}
@@ -2592,7 +2692,7 @@ function SpanishVocab() {
             left: 0,
             right: 0,
             padding: "0.9rem 1.25rem 1.4rem",
-            background: "linear-gradient(to top, #FDF6EC 75%, transparent)",
+            background: "linear-gradient(to top, var(--c-bg) 75%, transparent)",
           }}
         >
           <React.Fragment>
@@ -2604,11 +2704,11 @@ function SpanishVocab() {
                     justifyContent: "center",
                     gap: "0.5rem",
                     fontSize: "0.8rem",
-                    color: "#8A7A5E",
+                    color: "var(--c-muted)",
                     cursor: "pointer",
                     marginBottom: "0.6rem",
-                    background: "#F9F1E6",
-                    border: "1px solid #ECDFCA",
+                    background: "var(--c-surface)",
+                    border: "1px solid var(--c-line)",
                     borderRadius: "0.6rem",
                     padding: "0.5rem",
                   }}
@@ -2628,8 +2728,8 @@ function SpanishVocab() {
                   padding: "0.9rem",
                   borderRadius: "0.8rem",
                   border: "none",
-                  background: "#E07A5F",
-                  color: "#FDF6EC",
+                  background: "var(--c-primary)",
+                  color: "var(--c-onFill)",
                   fontWeight: 700,
                   fontSize: "0.95rem",
                   display: "flex",
@@ -2662,7 +2762,7 @@ function SpanishVocab() {
             <div
               onClick={(e) => e.stopPropagation()}
               style={{
-                background: "#F9F1E6",
+                background: "var(--c-surface)",
                 borderRadius: "1rem",
                 padding: "1.5rem",
                 width: "100%",
@@ -2672,21 +2772,21 @@ function SpanishVocab() {
             >
               {pluralPopup.plural && (
                 <React.Fragment>
-                  <div style={{ fontSize: "0.8rem", color: "#8A7A5E" }}>複數形式</div>
+                  <div style={{ fontSize: "0.8rem", color: "var(--c-muted)" }}>複數形式</div>
                   <div
                     style={{
                       fontFamily: "'Fraunces', serif",
                       fontStyle: "italic",
                       fontWeight: 600,
                       fontSize: "1.6rem",
-                      color: "#3A2E1F",
+                      color: "var(--c-ink)",
                       marginTop: "0.4rem",
                     }}
                   >
                     {pluralPopup.gender === "f" ? "las " : "los "}
                     {pluralPopup.plural}
                   </div>
-                  <div style={{ fontSize: "0.75rem", color: "#A99B85", marginTop: "0.5rem" }}>
+                  <div style={{ fontSize: "0.75rem", color: "var(--c-muted2)", marginTop: "0.5rem" }}>
                     單數:{pluralPopup.gender === "f" ? "la " : "el "}
                     {pluralPopup.es}
                   </div>
@@ -2702,23 +2802,23 @@ function SpanishVocab() {
                   style={{
                     marginTop: pluralPopup.plural || pluralPopup.note ? "1rem" : 0,
                     paddingTop: pluralPopup.plural || pluralPopup.note ? "1rem" : 0,
-                    borderTop: pluralPopup.plural || pluralPopup.note ? "1px solid #E9DFC4" : "none",
+                    borderTop: pluralPopup.plural || pluralPopup.note ? "1px solid var(--c-line2)" : "none",
                   }}
                 >
-                  <div style={{ fontSize: "0.8rem", color: "#8A7A5E" }}>例句</div>
+                  <div style={{ fontSize: "0.8rem", color: "var(--c-muted)" }}>例句</div>
                   <div
                     style={{
                       fontFamily: "'Fraunces', serif",
                       fontStyle: "italic",
                       fontSize: "1rem",
-                      color: "#3A2E1F",
+                      color: "var(--c-ink)",
                       marginTop: "0.45rem",
                       lineHeight: 1.5,
                     }}
                   >
                     {pluralPopup.ex}
                   </div>
-                  <div style={{ fontSize: "0.78rem", color: "#8A7A5E", marginTop: "0.35rem" }}>{pluralPopup.exZh}</div>
+                  <div style={{ fontSize: "0.78rem", color: "var(--c-muted)", marginTop: "0.35rem" }}>{pluralPopup.exZh}</div>
                 </div>
               )}
               <button
@@ -2729,8 +2829,8 @@ function SpanishVocab() {
                   padding: "0.55rem",
                   borderRadius: "0.6rem",
                   border: "none",
-                  background: "#3A2E1F",
-                  color: "#F5EFE0",
+                  background: "var(--c-ink)",
+                  color: "var(--c-onInk)",
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
@@ -2760,7 +2860,7 @@ function SpanishVocab() {
 
     if (q.type === "zh2es") {
       promptNode = (
-        <div style={{ fontSize: "1.5rem", fontWeight: 600, color: "#3A2E1F" }}>{q.word.zh}</div>
+        <div style={{ fontSize: "1.5rem", fontWeight: 600, color: "var(--c-ink)" }}>{q.word.zh}</div>
       );
       // v4.8.0 item ①: every option here IS a Spanish word the user might
       // want to hear, so each gets its own small speaker button alongside
@@ -2790,8 +2890,8 @@ function SpanishVocab() {
                 width: "2.6rem",
                 borderRadius: "0.75rem",
                 border: "none",
-                background: "#E9DFC4",
-                color: "#8A7A5E",
+                background: "var(--c-line2)",
+                color: "var(--c-muted)",
                 cursor: "pointer",
                 flexShrink: 0,
               }}
@@ -2805,7 +2905,7 @@ function SpanishVocab() {
       promptNode = (
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "#3A2E1F" }}>
+            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
               {q.word.es}
             </div>
             <button
@@ -2819,8 +2919,8 @@ function SpanishVocab() {
                 height: "2.1rem",
                 borderRadius: "9999px",
                 border: "none",
-                background: "#E9DFC4",
-                color: "#8A7A5E",
+                background: "var(--c-line2)",
+                color: "var(--c-muted)",
                 cursor: "pointer",
                 flexShrink: 0,
               }}
@@ -2828,7 +2928,7 @@ function SpanishVocab() {
               <Volume2 size={16} />
             </button>
           </div>
-          <div style={{ fontSize: "0.8rem", color: "#8A7A5E", marginTop: "0.2rem" }}>
+          <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>
             {q.word.pos}
             <GenderBadge word={q.word} />
           </div>
@@ -2855,7 +2955,7 @@ function SpanishVocab() {
               flexDirection: "column",
               alignItems: "center",
               gap: "0.5rem",
-              background: "#E9DFC4",
+              background: "var(--c-line2)",
               border: "none",
               borderRadius: "9999px",
               width: "5rem",
@@ -2863,7 +2963,7 @@ function SpanishVocab() {
               justifyContent: "center",
               margin: "0 auto",
               cursor: "pointer",
-              color: "#8A7A5E",
+              color: "var(--c-muted)",
             }}
           >
             <Volume2 size={26} />
@@ -2875,7 +2975,7 @@ function SpanishVocab() {
                 fontStyle: "italic",
                 fontWeight: 500,
                 fontSize: "1.3rem",
-                color: "#3A2E1F",
+                color: "var(--c-ink)",
               }}
             >
               {q.word.es}
@@ -2902,7 +3002,7 @@ function SpanishVocab() {
       promptNode = (
         <div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-            <div style={{ fontSize: "1.3rem", fontWeight: 600, color: "#3A2E1F" }}>{q.word.zh}</div>
+            <div style={{ fontSize: "1.3rem", fontWeight: 600, color: "var(--c-ink)" }}>{q.word.zh}</div>
             <button
               onClick={() => speak(q.word.es)}
               aria-label="播放發音"
@@ -2914,8 +3014,8 @@ function SpanishVocab() {
                 height: "2.1rem",
                 borderRadius: "9999px",
                 border: "none",
-                background: "#E9DFC4",
-                color: "#8A7A5E",
+                background: "var(--c-line2)",
+                color: "var(--c-muted)",
                 cursor: "pointer",
                 flexShrink: 0,
               }}
@@ -2923,7 +3023,7 @@ function SpanishVocab() {
               <Volume2 size={16} />
             </button>
           </div>
-          <div style={{ fontSize: "0.75rem", color: "#8A7A5E", marginTop: "0.2rem" }}>拼出西班牙文(可先聽發音)</div>
+          <div style={{ fontSize: "0.75rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>拼出西班牙文(可先聽發音)</div>
         </div>
       );
       const isCorrect = quizState.showFeedback && checkSpellingAnswer(quizState.inputValue, q.word.es);
@@ -2940,9 +3040,9 @@ function SpanishVocab() {
               width: "100%",
               padding: "0.8rem 1rem",
               borderRadius: "0.7rem",
-              border: `1.5px solid ${quizState.showFeedback ? (isCorrect ? "#7D9471" : "#C0392B") : "#ECDFCA"}`,
-              background: "#F9F1E6",
-              color: "#3A2E1F",
+              border: `1.5px solid ${quizState.showFeedback ? (isCorrect ? "#7D9471" : "#C0392B") : "var(--c-line)"}`,
+              background: "var(--c-surface)",
+              color: "var(--c-ink)",
               fontSize: "1rem",
               outline: "none",
               boxSizing: "border-box",
@@ -2959,9 +3059,9 @@ function SpanishVocab() {
                     width: "2.1rem",
                     height: "2.1rem",
                     borderRadius: "0.5rem",
-                    border: "1px solid #E0CFB4",
-                    background: "#F4E9DC",
-                    color: "#B5674F",
+                    border: "1px solid var(--c-line3)",
+                    background: "var(--c-soft)",
+                    color: "var(--c-primaryText)",
                     fontFamily: "'Fraunces', serif",
                     fontSize: "1rem",
                     cursor: "pointer",
@@ -2985,8 +3085,8 @@ function SpanishVocab() {
                   height: "2.1rem",
                   borderRadius: "9999px",
                   border: "none",
-                  background: "#E9DFC4",
-                  color: "#8A7A5E",
+                  background: "var(--c-line2)",
+                  color: "var(--c-muted)",
                   cursor: "pointer",
                   flexShrink: 0,
                 }}
@@ -3009,8 +3109,8 @@ function SpanishVocab() {
                 padding: "0.75rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "#E07A5F",
-                color: "#FDF6EC",
+                background: "var(--c-primary)",
+                color: "var(--c-onFill)",
                 fontWeight: 700,
                 cursor: "pointer",
               }}
@@ -3026,7 +3126,7 @@ function SpanishVocab() {
       promptNode = (
         <div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "#3A2E1F" }}>
+            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
               {q.word.es}
             </div>
             <button
@@ -3040,8 +3140,8 @@ function SpanishVocab() {
                 height: "2.1rem",
                 borderRadius: "9999px",
                 border: "none",
-                background: "#E9DFC4",
-                color: "#8A7A5E",
+                background: "var(--c-line2)",
+                color: "var(--c-muted)",
                 cursor: "pointer",
                 flexShrink: 0,
               }}
@@ -3049,7 +3149,7 @@ function SpanishVocab() {
               <Volume2 size={16} />
             </button>
           </div>
-          <div style={{ fontSize: "0.8rem", color: "#8A7A5E", marginTop: "0.2rem" }}>
+          <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>
             {q.word.zh} · 這個字是陽性還是陰性?
           </div>
         </div>
@@ -3071,7 +3171,7 @@ function SpanishVocab() {
       promptNode = (
         <div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "#3A2E1F" }}>
+            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
               {q.word.es}
             </div>
             <button
@@ -3085,8 +3185,8 @@ function SpanishVocab() {
                 height: "2.1rem",
                 borderRadius: "9999px",
                 border: "none",
-                background: "#E9DFC4",
-                color: "#8A7A5E",
+                background: "var(--c-line2)",
+                color: "var(--c-muted)",
                 cursor: "pointer",
                 flexShrink: 0,
               }}
@@ -3094,7 +3194,7 @@ function SpanishVocab() {
               <Volume2 size={16} />
             </button>
           </div>
-          <div style={{ fontSize: "0.8rem", color: "#8A7A5E", marginTop: "0.2rem" }}>{q.word.zh} · 它的複數形式是?</div>
+          <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>{q.word.zh} · 它的複數形式是?</div>
         </div>
       );
       optionsNode = q.options.map((opt, i) => {
@@ -3116,7 +3216,7 @@ function SpanishVocab() {
       promptNode = (
         <div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "#3A2E1F" }}>
+            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
               {q.word.es}
             </div>
             <button
@@ -3130,8 +3230,8 @@ function SpanishVocab() {
                 height: "2.1rem",
                 borderRadius: "9999px",
                 border: "none",
-                background: "#E9DFC4",
-                color: "#8A7A5E",
+                background: "var(--c-line2)",
+                color: "var(--c-muted)",
                 cursor: "pointer",
                 flexShrink: 0,
               }}
@@ -3139,7 +3239,7 @@ function SpanishVocab() {
               <Volume2 size={16} />
             </button>
           </div>
-          <div style={{ fontSize: "0.8rem", color: "#8A7A5E", marginTop: "0.2rem" }}>{q.word.zh} · 拼出它的複數形式</div>
+          <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>{q.word.zh} · 拼出它的複數形式</div>
         </div>
       );
       const isCorrect = quizState.showFeedback && checkSpellingAnswer(quizState.inputValue, q.word.plural);
@@ -3156,9 +3256,9 @@ function SpanishVocab() {
               width: "100%",
               padding: "0.8rem 1rem",
               borderRadius: "0.7rem",
-              border: `1.5px solid ${quizState.showFeedback ? (isCorrect ? "#7D9471" : "#C0392B") : "#ECDFCA"}`,
-              background: "#F9F1E6",
-              color: "#3A2E1F",
+              border: `1.5px solid ${quizState.showFeedback ? (isCorrect ? "#7D9471" : "#C0392B") : "var(--c-line)"}`,
+              background: "var(--c-surface)",
+              color: "var(--c-ink)",
               fontSize: "1rem",
               outline: "none",
               boxSizing: "border-box",
@@ -3175,9 +3275,9 @@ function SpanishVocab() {
                     width: "2.1rem",
                     height: "2.1rem",
                     borderRadius: "0.5rem",
-                    border: "1px solid #E0CFB4",
-                    background: "#F4E9DC",
-                    color: "#B5674F",
+                    border: "1px solid var(--c-line3)",
+                    background: "var(--c-soft)",
+                    color: "var(--c-primaryText)",
                     fontFamily: "'Fraunces', serif",
                     fontSize: "1rem",
                     cursor: "pointer",
@@ -3201,8 +3301,8 @@ function SpanishVocab() {
                   height: "2.1rem",
                   borderRadius: "9999px",
                   border: "none",
-                  background: "#E9DFC4",
-                  color: "#8A7A5E",
+                  background: "var(--c-line2)",
+                  color: "var(--c-muted)",
                   cursor: "pointer",
                   flexShrink: 0,
                 }}
@@ -3225,8 +3325,8 @@ function SpanishVocab() {
                 padding: "0.75rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "#E07A5F",
-                color: "#FDF6EC",
+                background: "var(--c-primary)",
+                color: "var(--c-onFill)",
                 fontWeight: 700,
                 cursor: "pointer",
               }}
@@ -3239,10 +3339,10 @@ function SpanishVocab() {
     }
 
     return (
-      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif" }}>
         <TopBar title={quizTitle} onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
-          <div style={{ height: "0.4rem", background: "#F9F1E6", borderRadius: "9999px", overflow: "hidden" }}>
+          <div style={{ height: "0.4rem", background: "var(--c-surface)", borderRadius: "9999px", overflow: "hidden" }}>
             <div
               style={{
                 height: "100%",
@@ -3252,7 +3352,7 @@ function SpanishVocab() {
               }}
             />
           </div>
-          <div style={{ fontSize: "0.72rem", color: "#A99B85", marginTop: "0.4rem" }}>
+          <div style={{ fontSize: "0.72rem", color: "var(--c-muted2)", marginTop: "0.4rem" }}>
             第 {quizState.qIndex + 1} / {quizState.questions.length} 題 · 第 {quizState.attemptNumber} 次挑戰
             {quizState.attemptNumber >= 3 ? "(含拼寫題)" : ""}
           </div>
@@ -3261,7 +3361,7 @@ function SpanishVocab() {
         <div style={{ padding: "1.5rem 1.25rem" }}>
           <div
             style={{
-              background: "#F9F1E6",
+              background: "var(--c-surface)",
               borderRadius: "1.1rem",
               padding: "2rem 1.4rem",
               minHeight: "9rem",
@@ -3287,7 +3387,7 @@ function SpanishVocab() {
                 borderRadius: "0.75rem",
                 border: "none",
                 background: quizState._wasCorrect ? "#7D9471" : "#C0392B",
-                color: "#FDF6EC",
+                color: "var(--c-onFill)",
                 fontWeight: 700,
                 cursor: "pointer",
                 display: "flex",
@@ -3320,10 +3420,10 @@ function SpanishVocab() {
     const isMatched = (idx) => matchState.matched.includes(idx);
 
     const cardStyleFor = (matched, wrong, selected) => {
-      if (matched) return { bg: "#7D9471", border: "#5B7F5A", color: "#FDF6EC" };
-      if (wrong) return { bg: "#C0392B", border: "#96291D", color: "#FDF6EC" };
-      if (selected) return { bg: "#FBEDE3", border: "#E07A5F", color: "#B85C2E" };
-      return { bg: "#F9F1E6", border: "#ECDFCA", color: "#3A2E1F" };
+      if (matched) return { bg: "#7D9471", border: "#5B7F5A", color: "var(--c-onFill)" };
+      if (wrong) return { bg: "#C0392B", border: "#96291D", color: "var(--c-onFill)" };
+      if (selected) return { bg: "var(--c-primaryTint)", border: "var(--c-primary)", color: "var(--c-primaryDeep)" };
+      return { bg: "var(--c-surface)", border: "var(--c-line)", color: "var(--c-ink)" };
     };
 
     const renderCard = (side, idx) => {
@@ -3374,8 +3474,8 @@ function SpanishVocab() {
                 width: "2.3rem",
                 borderRadius: "0.65rem",
                 border: "none",
-                background: "#E9DFC4",
-                color: "#8A7A5E",
+                background: "var(--c-line2)",
+                color: "var(--c-muted)",
                 cursor: "pointer",
                 flexShrink: 0,
               }}
@@ -3389,7 +3489,7 @@ function SpanishVocab() {
     };
 
     return (
-      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="單字配對遊戲" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem" }}>
@@ -3397,7 +3497,7 @@ function SpanishVocab() {
               <Sparkles size={15} />
               連擊次數:{matchState.combo}
             </div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.8rem", color: "#8A7A5E", fontWeight: 600 }}>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.8rem", color: "var(--c-muted)", fontWeight: 600 }}>
               已配對 {matchState.matched.length} / {matchState.pairs.length}
             </div>
           </div>
@@ -3411,7 +3511,7 @@ function SpanishVocab() {
             </div>
           </div>
 
-          <div style={{ marginTop: "1.2rem", fontSize: "0.75rem", color: "#A99B85", textAlign: "center" }}>
+          <div style={{ marginTop: "1.2rem", fontSize: "0.75rem", color: "var(--c-muted2)", textAlign: "center" }}>
             左邊選一個中文意思,右邊選對應的西班牙文,配對正確會自動鎖定
           </div>
         </div>
@@ -3443,7 +3543,7 @@ function SpanishVocab() {
       <div
         style={{
           minHeight: "100vh",
-          background: "#FDF6EC",
+          background: "var(--c-bg)",
           fontFamily: "'Inter', sans-serif",
           display: "flex",
           flexDirection: "column",
@@ -3454,7 +3554,7 @@ function SpanishVocab() {
       >
         <div
           style={{
-            background: "#F9F1E6",
+            background: "var(--c-surface)",
             borderRadius: "1.2rem",
             padding: "2.2rem 1.6rem",
             width: "100%",
@@ -3462,23 +3562,23 @@ function SpanishVocab() {
             textAlign: "center",
           }}
         >
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "#3A2E1F" }}>
+          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>
             本關結算
           </div>
           <div style={{ marginTop: "1rem", display: "flex", justifyContent: "center", gap: "0.2rem" }}>
             {[0, 1, 2].map((i) => (
-              <Star key={i} size={26} fill={i < tier.stars ? tier.color : "none"} stroke={i < tier.stars ? tier.color : "#D8CBA8"} />
+              <Star key={i} size={26} fill={i < tier.stars ? tier.color : "none"} stroke={i < tier.stars ? tier.color : "var(--c-border)"} />
             ))}
           </div>
           <div style={{ fontSize: "0.9rem", color: tier.color, fontWeight: 700, marginTop: "0.4rem" }}>{tier.label}</div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.6rem", marginTop: "1.4rem" }}>
             {statItems.map((s) => (
-              <div key={s.label} style={{ background: "#EFE6D0", borderRadius: "0.7rem", padding: "0.7rem 0.4rem" }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.05rem", color: "#3A2E1F" }}>
+              <div key={s.label} style={{ background: "var(--c-surface2)", borderRadius: "0.7rem", padding: "0.7rem 0.4rem" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.05rem", color: "var(--c-ink)" }}>
                   {s.value}
                 </div>
-                <div style={{ fontSize: "0.62rem", color: "#8A7A5E", marginTop: "0.1rem" }}>{s.label}</div>
+                <div style={{ fontSize: "0.62rem", color: "var(--c-muted)", marginTop: "0.1rem" }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -3496,8 +3596,8 @@ function SpanishVocab() {
                 padding: "0.8rem",
                 borderRadius: "0.75rem",
                 border: "none",
-                background: "#3A2E1F",
-                color: "#F5EFE0",
+                background: "var(--c-ink)",
+                color: "var(--c-onInk)",
                 fontWeight: 700,
                 cursor: "pointer",
                 display: "flex",
@@ -3516,9 +3616,9 @@ function SpanishVocab() {
               width: "100%",
               padding: "0.8rem",
               borderRadius: "0.75rem",
-              border: "1px solid #D8CBA8",
+              border: "1px solid var(--c-border)",
               background: "transparent",
-              color: "#8A7A5E",
+              color: "var(--c-muted)",
               fontWeight: 600,
               cursor: "pointer",
             }}
@@ -3535,17 +3635,54 @@ function SpanishVocab() {
   // ---------------------------------------------------------------------
   if (screen === "info") {
     const Section = ({ title, children }) => (
-      <div style={{ background: "#F9F1E6", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" }}>
-        <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "#3A2E1F", marginBottom: "0.5rem" }}>
+      <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" }}>
+        <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.5rem" }}>
           {title}
         </div>
-        <div style={{ fontSize: "0.8rem", color: "#5C4E3A", lineHeight: 1.75 }}>{children}</div>
+        <div style={{ fontSize: "0.8rem", color: "var(--c-ink2)", lineHeight: 1.75 }}>{children}</div>
       </div>
     );
     return (
-      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="關於本 App" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
+          <Section title="🎨 配色">
+            點一下就換整個 App 的背景、卡片和按鈕顏色,會自動記住。答對綠、答錯紅和各分級的顏色不會變。
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.55rem", marginTop: "0.8rem" }}>
+              {COLOR_THEME_LIST.map((t) => {
+                const on = t.key === colorTheme;
+                return (
+                  <button
+                    key={t.key}
+                    onClick={() => setColorTheme(applyColorTheme(t.key))}
+                    aria-pressed={on}
+                    style={{
+                      padding: "0.55rem 0.4rem 0.5rem",
+                      borderRadius: "0.75rem",
+                      border: on ? `2px solid ${t.roles.ink}` : `1px solid ${t.roles.line}`,
+                      background: t.roles.bg,
+                      cursor: "pointer",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: "0.4rem",
+                    }}
+                  >
+                    <span style={{ display: "flex", width: "100%", height: "1.6rem", borderRadius: "0.45rem", overflow: "hidden", border: `1px solid ${t.roles.line}` }}>
+                      <span style={{ flex: 2, background: t.roles.surface }} />
+                      <span style={{ flex: 1, background: t.roles.primary }} />
+                      <span style={{ flex: 1, background: t.roles.ink }} />
+                    </span>
+                    <span style={{ fontSize: "0.72rem", fontWeight: on ? 700 : 500, color: t.roles.ink }}>
+                      {on ? "✓ " : ""}
+                      {t.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </Section>
+
           <Section title="📖 這是什麼">
             西文單字學習是一款單頁、純前端的西班牙文單字練習 App。透過「分級(CEFR
             A1–B2)」與「主題」兩種角度收錄單字,每 10 個字一個小關卡,搭配學習卡片與多種測驗題型(中譯西、西譯中、聽音辨義、拼寫、陰陽性判斷),
@@ -3626,8 +3763,8 @@ function SpanishVocab() {
           <Section title="📝 更新紀錄">
             {(changelogOpen ? CHANGELOG : CHANGELOG.slice(0, 1)).map((c, i) => (
               <div key={i} style={{ marginBottom: "0.7rem" }}>
-                <div style={{ fontWeight: 700, color: "#3A2E1F" }}>
-                  {c.version} <span style={{ fontWeight: 400, color: "#A99B85" }}>· {c.date}</span>
+                <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>
+                  {c.version} <span style={{ fontWeight: 400, color: "var(--c-muted2)" }}>· {c.date}</span>
                 </div>
                 <div>{c.notes}</div>
               </div>
@@ -3638,9 +3775,9 @@ function SpanishVocab() {
                 marginTop: "0.2rem",
                 padding: "0.4rem 0.8rem",
                 borderRadius: "0.6rem",
-                border: "1px solid #D8CBA8",
+                border: "1px solid var(--c-border)",
                 background: "transparent",
-                color: "#8A7A5E",
+                color: "var(--c-muted)",
                 fontWeight: 600,
                 fontSize: "0.75rem",
                 cursor: "pointer",
@@ -3671,13 +3808,13 @@ function SpanishVocab() {
   // ---------------------------------------------------------------------
   if (screen === "library") {
     const Section = ({ title, children }) => (
-      <div style={{ background: "#F9F1E6", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" }}>
+      <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" }}>
         {title && (
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "#3A2E1F", marginBottom: "0.5rem" }}>
+          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.5rem" }}>
             {title}
           </div>
         )}
-        <div style={{ fontSize: "0.8rem", color: "#5C4E3A", lineHeight: 1.75 }}>{children}</div>
+        <div style={{ fontSize: "0.8rem", color: "var(--c-ink2)", lineHeight: 1.75 }}>{children}</div>
       </div>
     );
     const ParadigmTable = ({ rows, cols }) => (
@@ -3688,13 +3825,13 @@ function SpanishVocab() {
             style={{
               display: "flex",
               alignItems: "center",
-              background: "#EFE6D0",
+              background: "var(--c-surface2)",
               borderRadius: "0.6rem",
               padding: "0.45rem 0.7rem",
               gap: "0.5rem",
             }}
           >
-            <div style={{ flex: "1.4", fontSize: "0.75rem", color: "#3A2E1F" }}>{r.label}</div>
+            <div style={{ flex: "1.4", fontSize: "0.75rem", color: "var(--c-ink)" }}>{r.label}</div>
             {cols.map((c) => (
               <div
                 key={c.key}
@@ -3703,7 +3840,7 @@ function SpanishVocab() {
                   fontFamily: "'IBM Plex Mono', monospace",
                   fontWeight: 700,
                   fontSize: "0.8rem",
-                  color: "#B85C2E",
+                  color: "var(--c-primaryDeep)",
                   textAlign: "right",
                 }}
               >
@@ -3722,10 +3859,10 @@ function SpanishVocab() {
     const RuleCards = ({ rules }) =>
       rules.map((r, i) => (
         <div key={i} style={{ marginBottom: i < rules.length - 1 ? "0.85rem" : 0 }}>
-          <div style={{ fontWeight: 700, color: "#3A2E1F" }}>{r.title}</div>
+          <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>{r.title}</div>
           <div>{r.body}</div>
           {r.examples.length > 0 && (
-            <div style={{ color: "#8A7A5E", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
+            <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
           )}
         </div>
       ));
@@ -3739,11 +3876,11 @@ function SpanishVocab() {
         content: () => (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.5rem" }}>
             {SPANISH_ALPHABET.map((l) => (
-              <div key={l.letter} style={{ background: "#EFE6D0", borderRadius: "0.6rem", padding: "0.5rem 0.6rem" }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.9rem", color: "#3A2E1F" }}>
-                  {l.letter} <span style={{ fontWeight: 400, color: "#8A7A5E", fontSize: "0.7rem" }}>{l.name}</span>
+              <div key={l.letter} style={{ background: "var(--c-surface2)", borderRadius: "0.6rem", padding: "0.5rem 0.6rem" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.9rem", color: "var(--c-ink)" }}>
+                  {l.letter} <span style={{ fontWeight: 400, color: "var(--c-muted)", fontSize: "0.7rem" }}>{l.name}</span>
                 </div>
-                <div style={{ fontSize: "0.68rem", color: "#8A7A5E", marginTop: "0.15rem" }}>{l.tip}</div>
+                <div style={{ fontSize: "0.68rem", color: "var(--c-muted)", marginTop: "0.15rem" }}>{l.tip}</div>
               </div>
             ))}
           </div>
@@ -3757,9 +3894,9 @@ function SpanishVocab() {
         content: () =>
           PRONUNCIATION_RULES.map((r, i) => (
             <div key={i} style={{ marginBottom: i < PRONUNCIATION_RULES.length - 1 ? "0.85rem" : 0 }}>
-              <div style={{ fontWeight: 700, color: "#3A2E1F" }}>{r.title}</div>
+              <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>{r.title}</div>
               <div>{r.body}</div>
-              <div style={{ color: "#8A7A5E", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
+              <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
             </div>
           )),
       },
@@ -3774,19 +3911,19 @@ function SpanishVocab() {
         content: () => (
           <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
             {CONSONANT_RULES.map((r) => (
-              <div key={r.letter} style={{ background: "#EFE6D0", borderRadius: "0.6rem", padding: "0.6rem 0.75rem" }}>
+              <div key={r.letter} style={{ background: "var(--c-surface2)", borderRadius: "0.6rem", padding: "0.6rem 0.75rem" }}>
                 <div
                   style={{
                     fontFamily: "'IBM Plex Mono', monospace",
                     fontWeight: 700,
                     fontSize: "0.85rem",
-                    color: "#B85C2E",
+                    color: "var(--c-primaryDeep)",
                     marginBottom: "0.2rem",
                   }}
                 >
                   {r.letter}
                 </div>
-                <div style={{ fontSize: "0.76rem", color: "#5C4E3A", lineHeight: 1.7 }}>{r.body}</div>
+                <div style={{ fontSize: "0.76rem", color: "var(--c-ink2)", lineHeight: 1.7 }}>{r.body}</div>
               </div>
             ))}
           </div>
@@ -3803,10 +3940,10 @@ function SpanishVocab() {
         content: () =>
           DIPHTHONG_RULES.map((r, i) => (
             <div key={i} style={{ marginBottom: i < DIPHTHONG_RULES.length - 1 ? "0.85rem" : 0 }}>
-              <div style={{ fontWeight: 700, color: "#3A2E1F" }}>{r.title}</div>
+              <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>{r.title}</div>
               <div>{r.body}</div>
               {r.examples.length > 0 && (
-                <div style={{ color: "#8A7A5E", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
+                <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
               )}
             </div>
           )),
@@ -3819,10 +3956,10 @@ function SpanishVocab() {
         content: () =>
           SYLLABLE_RULES.map((r, i) => (
             <div key={i} style={{ marginBottom: i < SYLLABLE_RULES.length - 1 ? "0.85rem" : 0 }}>
-              <div style={{ fontWeight: 700, color: "#3A2E1F" }}>{r.title}</div>
+              <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>{r.title}</div>
               <div>{r.body}</div>
               {r.examples.length > 0 && (
-                <div style={{ color: "#8A7A5E", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
+                <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
               )}
             </div>
           )),
@@ -3835,10 +3972,10 @@ function SpanishVocab() {
         content: () =>
           INTONATION_RULES.map((r, i) => (
             <div key={i} style={{ marginBottom: i < INTONATION_RULES.length - 1 ? "0.85rem" : 0 }}>
-              <div style={{ fontWeight: 700, color: "#3A2E1F" }}>{r.title}</div>
+              <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>{r.title}</div>
               <div>{r.body}</div>
               {r.examples.length > 0 && (
-                <div style={{ color: "#8A7A5E", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
+                <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
               )}
             </div>
           )),
@@ -3866,7 +4003,7 @@ function SpanishVocab() {
               rows={POSSESSIVE_ADJECTIVES.map((p) => ({ key: p.key, label: p.pronoun, note: p.note }))}
               cols={[{ key: "note", value: (r) => r.note }]}
             />
-            <div style={{ color: "#8A7A5E", fontSize: "0.72rem", marginTop: "0.5rem" }}>
+            <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.5rem" }}>
               只列基本形式;完整陰陽性/單複數變化(如 nuestro/nuestra/nuestros/nuestras)之後有需要再擴充。
             </div>
           </React.Fragment>
@@ -3883,7 +4020,7 @@ function SpanishVocab() {
               rows={REFLEXIVE_PRONOUNS.map((p) => ({ key: p.key, label: p.pronoun, reflexive: p.reflexive }))}
               cols={[{ key: "reflexive", value: (r) => r.reflexive }]}
             />
-            <div style={{ color: "#8A7A5E", fontSize: "0.72rem", marginTop: "0.5rem" }}>
+            <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.5rem" }}>
               常見反身動詞範例:llamarse(名叫)→ me llamo, te llamas, se llama...
             </div>
           </React.Fragment>
@@ -3918,7 +4055,7 @@ function SpanishVocab() {
       const topic = LIBRARY_TOPICS.find((t) => t.key === libraryTopic);
       if (topic) {
         return (
-          <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+          <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
             <TopBar title={topic.label} onBack={() => setLibraryTopic(null)} />
             <div style={{ padding: "0 1.25rem" }}>
               <Section>{topic.content()}</Section>
@@ -3933,7 +4070,7 @@ function SpanishVocab() {
     // -----------------------------------------------------------------
     const PillRow = ({ rowNum, rowLabel }) => (
       <React.Fragment>
-        <div style={{ fontSize: "0.72rem", color: "#B5674F", fontWeight: 700, margin: "0 0 0.5rem" }}>{rowLabel}</div>
+        <div style={{ fontSize: "0.72rem", color: "var(--c-primaryText)", fontWeight: 700, margin: "0 0 0.5rem" }}>{rowLabel}</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1.2rem" }}>
           {LIBRARY_TOPICS.filter((t) => t.row === rowNum).map((t) => (
             <button
@@ -3945,16 +4082,16 @@ function SpanishVocab() {
                 gap: "0.4rem",
                 padding: "0.55rem 0.9rem",
                 borderRadius: "9999px",
-                background: "#F9F1E6",
-                border: "1.5px solid #E07A5F",
-                color: "#B5674F",
+                background: "var(--c-surface)",
+                border: "1.5px solid var(--c-primary)",
+                color: "var(--c-primaryText)",
                 fontWeight: 600,
                 fontSize: "0.82rem",
                 cursor: "pointer",
                 whiteSpace: "nowrap",
               }}
             >
-              <t.Icon size={16} color="#E07A5F" stroke="#E07A5F" />
+              <t.Icon size={16} color="var(--c-primary)" style={{ stroke: "var(--c-primary)" }} />
               {t.label}
             </button>
           ))}
@@ -3963,7 +4100,7 @@ function SpanishVocab() {
     );
 
     return (
-      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="圖書館" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
           <PillRow rowNum={1} rowLabel="發音基礎" />
@@ -3991,8 +4128,8 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "#E07A5F",
-                color: "#FDF6EC",
+                background: "var(--c-primary)",
+                color: "var(--c-onFill)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
                 cursor: "pointer",
@@ -4014,8 +4151,8 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "#E07A5F",
-                color: "#FDF6EC",
+                background: "var(--c-primary)",
+                color: "var(--c-onFill)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
                 cursor: "pointer",
@@ -4037,8 +4174,8 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "#E07A5F",
-                color: "#FDF6EC",
+                background: "var(--c-primary)",
+                color: "var(--c-onFill)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
                 cursor: "pointer",
@@ -4060,8 +4197,8 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "#E07A5F",
-                color: "#FDF6EC",
+                background: "var(--c-primary)",
+                color: "var(--c-onFill)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
                 cursor: "pointer",
@@ -4093,7 +4230,7 @@ function SpanishVocab() {
         <div
           style={{
             minHeight: "100vh",
-            background: "#FDF6EC",
+            background: "var(--c-bg)",
             fontFamily: "'Inter', sans-serif",
             display: "flex",
             flexDirection: "column",
@@ -4102,20 +4239,20 @@ function SpanishVocab() {
             padding: "2rem",
           }}
         >
-          <div style={{ background: "#F9F1E6", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "#3A2E1F" }}>
+          <div style={{ background: "var(--c-surface)", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
+            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>
               ser / estar 練習結果
             </div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "#B85C2E", marginTop: "1rem" }}>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "var(--c-primaryDeep)", marginTop: "1rem" }}>
               {seState.firstTry} / {total}
             </div>
-            <div style={{ fontSize: "0.78rem", color: "#8A7A5E", marginTop: "0.3rem" }}>第一次就答對 {pct}%</div>
+            <div style={{ fontSize: "0.78rem", color: "var(--c-muted)", marginTop: "0.3rem" }}>第一次就答對 {pct}%</div>
             <div style={{ fontSize: "0.85rem", color: "#5B7F5A", fontWeight: 700, marginTop: "0.9rem" }}>
               {seState.earned > 0 ? `+${seState.earned} 點` : "今天的點數已經拿過了"}
             </div>
             <button
               onClick={startSerEstar}
-              style={{ marginTop: "1.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "none", background: "#3A2E1F", color: "#F5EFE0", fontWeight: 700, cursor: "pointer" }}
+              style={{ marginTop: "1.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "none", background: "var(--c-ink)", color: "var(--c-onInk)", fontWeight: 700, cursor: "pointer" }}
             >
               再練一輪
             </button>
@@ -4124,7 +4261,7 @@ function SpanishVocab() {
                 setSeState(null);
                 setScreen("library");
               }}
-              style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid #D8CBA8", background: "transparent", color: "#8A7A5E", fontWeight: 600, cursor: "pointer" }}
+              style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-muted)", fontWeight: 600, cursor: "pointer" }}
             >
               回圖書館
             </button>
@@ -4169,18 +4306,18 @@ function SpanishVocab() {
     };
 
     const FormButton = ({ form }) => {
-      let bg = "#F9F1E6";
-      let border = "#ECDFCA";
-      let color = "#3A2E1F";
+      let bg = "var(--c-surface)";
+      let border = "var(--c-line)";
+      let color = "var(--c-ink)";
       if (seState.showFeedback) {
         if (form === q.answer) {
           bg = "#7D9471";
           border = "#5B7F5A";
-          color = "#FDF6EC";
+          color = "var(--c-bg)";
         } else if (form === seState.selected) {
           bg = "#C0392B";
           border = "#96291D";
-          color = "#FDF6EC";
+          color = "var(--c-bg)";
         }
       }
       return (
@@ -4204,7 +4341,7 @@ function SpanishVocab() {
     };
     const Column = ({ label, forms }) => (
       <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.45rem" }}>
-        <div style={{ textAlign: "center", fontSize: "0.72rem", fontWeight: 700, color: "#B5674F", letterSpacing: "0.08em" }}>{label}</div>
+        <div style={{ textAlign: "center", fontSize: "0.72rem", fontWeight: 700, color: "var(--c-primaryText)", letterSpacing: "0.08em" }}>{label}</div>
         {forms.map((f) => (
           <FormButton key={f} form={f} />
         ))}
@@ -4212,7 +4349,7 @@ function SpanishVocab() {
     );
 
     return (
-      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
         <TopBar
           title="ser / estar 練習"
           onBack={() => {
@@ -4221,25 +4358,25 @@ function SpanishVocab() {
           }}
         />
         <div style={{ padding: "0 1.25rem" }}>
-          <div style={{ fontSize: "0.75rem", color: "#A99B85", marginBottom: "0.6rem" }}>
+          <div style={{ fontSize: "0.75rem", color: "var(--c-muted2)", marginBottom: "0.6rem" }}>
             {q.retry ? "再試一次" : `第 ${Math.min(seState.qIndex + 1, total)} / ${total} 題`}
           </div>
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.2rem", color: "#3A2E1F", lineHeight: 1.5 }}>
+          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--c-ink)", lineHeight: 1.5 }}>
             {before}
             <span
               style={{
                 display: "inline-block",
                 minWidth: "3.5rem",
-                borderBottom: "2px solid #E07A5F",
+                borderBottom: "2px solid var(--c-primary)",
                 textAlign: "center",
-                color: seState.showFeedback ? "#5B7F5A" : "#E07A5F",
+                color: seState.showFeedback ? "#5B7F5A" : "var(--c-primary)",
               }}
             >
               {seState.showFeedback ? q.answer : "?"}
             </span>
             {after}
           </div>
-          <div style={{ fontSize: "0.8rem", color: "#8A7A5E", margin: "0.35rem 0 1.1rem" }}>{q.zh}</div>
+          <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", margin: "0.35rem 0 1.1rem" }}>{q.zh}</div>
 
           <div style={{ display: "flex", gap: "0.6rem" }}>
             <Column label="SER" forms={SER_FORMS} />
@@ -4253,9 +4390,9 @@ function SpanishVocab() {
                   marginTop: "1rem",
                   padding: "0.7rem 0.9rem",
                   borderRadius: "0.7rem",
-                  background: seState.selected === q.answer ? "#E3EEE1" : "#F5E0D0",
+                  background: seState.selected === q.answer ? "#E3EEE1" : "var(--c-primaryLight)",
                   fontSize: "0.82rem",
-                  color: "#3A2E1F",
+                  color: "var(--c-ink)",
                   lineHeight: 1.6,
                 }}
               >
@@ -4271,8 +4408,8 @@ function SpanishVocab() {
                   padding: "0.75rem",
                   borderRadius: "0.7rem",
                   border: "none",
-                  background: "#3A2E1F",
-                  color: "#F5EFE0",
+                  background: "var(--c-ink)",
+                  color: "var(--c-onInk)",
                   fontWeight: 700,
                   cursor: "pointer",
                 }}
@@ -4316,7 +4453,7 @@ function SpanishVocab() {
         <div
           style={{
             minHeight: "100vh",
-            background: "#FDF6EC",
+            background: "var(--c-bg)",
             fontFamily: "'Inter', sans-serif",
             display: "flex",
             flexDirection: "column",
@@ -4325,12 +4462,12 @@ function SpanishVocab() {
             padding: "2rem",
           }}
         >
-          <div style={{ background: "#F9F1E6", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "#3A2E1F" }}>{rp.title}結果</div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "#B85C2E", marginTop: "1rem" }}>
+          <div style={{ background: "var(--c-surface)", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
+            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>{rp.title}結果</div>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "var(--c-primaryDeep)", marginTop: "1rem" }}>
               {artState.firstTry} / {total}
             </div>
-            <div style={{ fontSize: "0.78rem", color: "#8A7A5E", marginTop: "0.3rem" }}>第一次就答對 {pct}%</div>
+            <div style={{ fontSize: "0.78rem", color: "var(--c-muted)", marginTop: "0.3rem" }}>第一次就答對 {pct}%</div>
             <div style={{ fontSize: "0.85rem", color: "#5B7F5A", fontWeight: 700, marginTop: "0.9rem" }}>
               {artState.earned > 0 ? `+${artState.earned} 點` : "今天的點數已經拿過了"}
             </div>
@@ -4338,12 +4475,12 @@ function SpanishVocab() {
               {Object.keys(rp.cats)
                 .filter((c) => byCat[c])
                 .map((c) => (
-                  <div key={c} style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.75rem", color: "#3A2E1F" }}>
+                  <div key={c} style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.75rem", color: "var(--c-ink)" }}>
                     <span style={{ width: "6.2rem", flexShrink: 0 }}>{rp.cats[c]}</span>
-                    <span style={{ flex: 1, height: "0.45rem", background: "#ECDFCA", borderRadius: "9999px", overflow: "hidden" }}>
-                      <span style={{ display: "block", height: "100%", width: `${(byCat[c].ok / byCat[c].n) * 100}%`, background: byCat[c].ok === byCat[c].n ? "#7D9471" : "#E07A5F" }} />
+                    <span style={{ flex: 1, height: "0.45rem", background: "var(--c-line)", borderRadius: "9999px", overflow: "hidden" }}>
+                      <span style={{ display: "block", height: "100%", width: `${(byCat[c].ok / byCat[c].n) * 100}%`, background: byCat[c].ok === byCat[c].n ? "#7D9471" : "var(--c-primary)" }} />
                     </span>
-                    <span style={{ width: "2rem", textAlign: "right", fontFamily: "'IBM Plex Mono', monospace", color: "#8A7A5E" }}>
+                    <span style={{ width: "2rem", textAlign: "right", fontFamily: "'IBM Plex Mono', monospace", color: "var(--c-muted)" }}>
                       {byCat[c].ok}/{byCat[c].n}
                     </span>
                   </div>
@@ -4351,13 +4488,13 @@ function SpanishVocab() {
             </div>
             <button
               onClick={() => startRulePractice(artState.kind)}
-              style={{ marginTop: "1.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "none", background: "#3A2E1F", color: "#F5EFE0", fontWeight: 700, cursor: "pointer" }}
+              style={{ marginTop: "1.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "none", background: "var(--c-ink)", color: "var(--c-onInk)", fontWeight: 700, cursor: "pointer" }}
             >
               再練一輪
             </button>
             <button
               onClick={leave}
-              style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid #D8CBA8", background: "transparent", color: "#8A7A5E", fontWeight: 600, cursor: "pointer" }}
+              style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-muted)", fontWeight: 600, cursor: "pointer" }}
             >
               回圖書館
             </button>
@@ -4411,28 +4548,28 @@ function SpanishVocab() {
     const blankText = artState.showFeedback ? (q.answer === ARTICLE_NONE ? "∅" : q.answer) : "?";
 
     return (
-      <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
         <TopBar title={rp.title} onBack={leave} />
         <div style={{ padding: "0 1.25rem" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.6rem" }}>
-            <span style={{ fontSize: "0.75rem", color: "#A99B85" }}>{q.retry ? "再試一次" : `第 ${Math.min(artState.qIndex + 1, total)} / ${total} 題`}</span>
-            <span style={{ fontSize: "0.68rem", fontWeight: 700, color: "#B5674F", background: "#F5E0D0", borderRadius: "9999px", padding: "0.15rem 0.6rem" }}>
+            <span style={{ fontSize: "0.75rem", color: "var(--c-muted2)" }}>{q.retry ? "再試一次" : `第 ${Math.min(artState.qIndex + 1, total)} / ${total} 題`}</span>
+            <span style={{ fontSize: "0.68rem", fontWeight: 700, color: "var(--c-primaryText)", background: "var(--c-primaryLight)", borderRadius: "9999px", padding: "0.15rem 0.6rem" }}>
               {rp.cats[q.cat]}
             </span>
           </div>
-          <div style={{ fontSize: "0.75rem", color: "#8A7A5E", marginBottom: "0.3rem" }}>
+          <div style={{ fontSize: "0.75rem", color: "var(--c-muted)", marginBottom: "0.3rem" }}>
             {q.type === "fill" ? "選出空格裡正確的答案" : q.type === "mean" ? "這句話是什麼意思?" : "這句話對嗎?"}
           </div>
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.2rem", color: "#3A2E1F", lineHeight: 1.5 }}>
+          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--c-ink)", lineHeight: 1.5 }}>
             {before}
             {q.type === "fill" && (
               <span
                 style={{
                   display: "inline-block",
                   minWidth: "3.5rem",
-                  borderBottom: "2px solid #E07A5F",
+                  borderBottom: "2px solid var(--c-primary)",
                   textAlign: "center",
-                  color: artState.showFeedback ? "#5B7F5A" : "#E07A5F",
+                  color: artState.showFeedback ? "#5B7F5A" : "var(--c-primary)",
                 }}
               >
                 {blankText}
@@ -4440,22 +4577,22 @@ function SpanishVocab() {
             )}
             {after}
           </div>
-          <div style={{ fontSize: "0.8rem", color: "#8A7A5E", margin: "0.35rem 0 1.1rem" }}>{q.type === "mean" ? "\u00a0" : q.zh}</div>
+          <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", margin: "0.35rem 0 1.1rem" }}>{q.type === "mean" ? "\u00a0" : q.zh}</div>
 
           <div style={{ display: "grid", gridTemplateColumns: `repeat(${choiceCols}, minmax(0, 1fr))`, gap: "0.5rem" }}>
             {q.choices.map((c) => {
-              let bg = "#F9F1E6";
-              let border = "#ECDFCA";
-              let color = "#3A2E1F";
+              let bg = "var(--c-surface)";
+              let border = "var(--c-line)";
+              let color = "var(--c-ink)";
               if (artState.showFeedback) {
                 if (c === correctChoice) {
                   bg = "#7D9471";
                   border = "#5B7F5A";
-                  color = "#FDF6EC";
+                  color = "var(--c-bg)";
                 } else if (c === artState.selected) {
                   bg = "#C0392B";
                   border = "#96291D";
-                  color = "#FDF6EC";
+                  color = "var(--c-bg)";
                 }
               }
               return (
@@ -4487,9 +4624,9 @@ function SpanishVocab() {
                   marginTop: "1rem",
                   padding: "0.7rem 0.9rem",
                   borderRadius: "0.7rem",
-                  background: gotIt ? "#E3EEE1" : "#F5E0D0",
+                  background: gotIt ? "#E3EEE1" : "var(--c-primaryLight)",
                   fontSize: "0.82rem",
-                  color: "#3A2E1F",
+                  color: "var(--c-ink)",
                   lineHeight: 1.6,
                 }}
               >
@@ -4510,8 +4647,8 @@ function SpanishVocab() {
                   padding: "0.75rem",
                   borderRadius: "0.7rem",
                   border: "none",
-                  background: "#3A2E1F",
-                  color: "#F5EFE0",
+                  background: "var(--c-ink)",
+                  color: "var(--c-onInk)",
                   fontWeight: 700,
                   cursor: "pointer",
                 }}
@@ -4581,10 +4718,10 @@ function SpanishVocab() {
     // -----------------------------------------------------------------
     if (labStep === "pick") {
       return (
-        <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+        <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
           <TopBar title="代名詞變化練習" onBack={() => setScreen("library")} />
           <div style={{ padding: "0 1.25rem" }}>
-            <p style={{ fontSize: "0.8rem", color: "#8A7A5E", marginBottom: "0.8rem" }}>
+            <p style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginBottom: "0.8rem" }}>
               先選一層,再選一個動詞開始練習。
             </p>
             <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1.1rem" }}>
@@ -4602,9 +4739,9 @@ function SpanishVocab() {
                       flex: 1,
                       padding: "0.55rem 0.3rem",
                       borderRadius: "0.7rem",
-                      border: active ? "none" : "1px solid #ECDFCA",
-                      background: active ? "#E07A5F" : "transparent",
-                      color: active ? "#FDF6EC" : "#A99B85",
+                      border: active ? "none" : "1px solid var(--c-line)",
+                      background: active ? "var(--c-primary)" : "transparent",
+                      color: active ? "var(--c-onFill)" : "var(--c-muted2)",
                       fontWeight: 600,
                       fontSize: "0.72rem",
                       cursor: "pointer",
@@ -4624,15 +4761,15 @@ function SpanishVocab() {
                     textAlign: "left",
                     padding: "0.7rem 0.8rem",
                     borderRadius: "0.7rem",
-                    border: "1px solid #ECDFCA",
-                    background: "#F9F1E6",
+                    border: "1px solid var(--c-line)",
+                    background: "var(--c-surface)",
                     cursor: "pointer",
                   }}
                 >
-                  <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.9rem", color: "#3A2E1F" }}>
+                  <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.9rem", color: "var(--c-ink)" }}>
                     {v.es}
                   </div>
-                  <div style={{ fontSize: "0.68rem", color: "#8A7A5E", marginTop: "0.1rem" }}>
+                  <div style={{ fontSize: "0.68rem", color: "var(--c-muted)", marginTop: "0.1rem" }}>
                     {v.zh} · {v.type}
                   </div>
                 </button>
@@ -4667,10 +4804,10 @@ function SpanishVocab() {
         setLabT1((prev) => ({ ...prev, qIndex: prev.qIndex + 1, selectedIndex: null, showFeedback: false }));
       };
       return (
-        <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
+        <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
           <TopBar title={`${labVerb.es} · 變化練習`} onBack={backToLabPick} />
           <div style={{ padding: "0 1.25rem" }}>
-            <div style={{ fontSize: "0.75rem", color: "#A99B85", marginBottom: "0.6rem" }}>
+            <div style={{ fontSize: "0.75rem", color: "var(--c-muted2)", marginBottom: "0.6rem" }}>
               第 {labT1.qIndex + 1} / {labT1.questions.length} 題
             </div>
             <div
@@ -4678,7 +4815,7 @@ function SpanishVocab() {
                 fontFamily: "'Fraunces', serif",
                 fontWeight: 600,
                 fontSize: "1.3rem",
-                color: "#3A2E1F",
+                color: "var(--c-ink)",
                 marginBottom: "1.1rem",
               }}
             >
@@ -4706,8 +4843,8 @@ function SpanishVocab() {
                   padding: "0.75rem",
                   borderRadius: "0.7rem",
                   border: "none",
-                  background: "#3A2E1F",
-                  color: "#F5EFE0",
+                  background: "var(--c-ink)",
+                  color: "var(--c-onInk)",
                   fontWeight: 700,
                   cursor: "pointer",
                 }}
@@ -4728,7 +4865,7 @@ function SpanishVocab() {
         <div
           style={{
             minHeight: "100vh",
-            background: "#FDF6EC",
+            background: "var(--c-bg)",
             fontFamily: "'Inter', sans-serif",
             display: "flex",
             flexDirection: "column",
@@ -4737,22 +4874,22 @@ function SpanishVocab() {
             padding: "2rem",
           }}
         >
-          <div style={{ background: "#F9F1E6", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "#3A2E1F" }}>
+          <div style={{ background: "var(--c-surface)", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
+            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>
               {labVerb.es} 練習結果
             </div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "#B85C2E", marginTop: "1rem" }}>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "var(--c-primaryDeep)", marginTop: "1rem" }}>
               {labT1.correct} / {labT1.questions.length}
             </div>
             <button
               onClick={() => startTier1(labVerb)}
-              style={{ marginTop: "1.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "none", background: "#3A2E1F", color: "#F5EFE0", fontWeight: 700, cursor: "pointer" }}
+              style={{ marginTop: "1.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "none", background: "var(--c-ink)", color: "var(--c-onInk)", fontWeight: 700, cursor: "pointer" }}
             >
               重新測驗
             </button>
             <button
               onClick={backToLabPick}
-              style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid #D8CBA8", background: "transparent", color: "#8A7A5E", fontWeight: 600, cursor: "pointer" }}
+              style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-muted)", fontWeight: 600, cursor: "pointer" }}
             >
               換一個動詞 / 換一層
             </button>
@@ -4793,7 +4930,7 @@ function SpanishVocab() {
         : 0;
 
       return (
-        <div style={{ minHeight: "100vh", background: "#FDF6EC", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
+        <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
           <TopBar
             title={`${labVerb.es} · ${labStep === "tier2" ? "所有格填空" : "所有格+疑問詞+間接受語"}`}
             onBack={backToLabPick}
@@ -4801,7 +4938,7 @@ function SpanishVocab() {
           <div style={{ padding: "0 1.25rem" }}>
             <div style={{ overflowX: "auto" }}>
               <div style={{ minWidth: labStep === "tier3" ? "26rem" : "20rem" }}>
-                <div style={{ display: "flex", gap: "0.4rem", padding: "0 0.7rem 0.4rem", fontSize: "0.68rem", color: "#8A7A5E", fontWeight: 600 }}>
+                <div style={{ display: "flex", gap: "0.4rem", padding: "0 0.7rem 0.4rem", fontSize: "0.68rem", color: "var(--c-muted)", fontWeight: 600 }}>
                   <div style={{ flex: "1.4" }}>人稱</div>
                   {columns.map((c) => (
                     <div key={c.key} style={{ flex: 1, textAlign: "center" }}>
@@ -4817,12 +4954,12 @@ function SpanishVocab() {
                         display: "flex",
                         alignItems: "center",
                         gap: "0.4rem",
-                        background: "#F9F1E6",
+                        background: "var(--c-surface)",
                         borderRadius: "0.6rem",
                         padding: "0.4rem 0.7rem",
                       }}
                     >
-                      <div style={{ flex: "1.4", fontSize: "0.73rem", color: "#3A2E1F" }}>{p.es}</div>
+                      <div style={{ flex: "1.4", fontSize: "0.73rem", color: "var(--c-ink)" }}>{p.es}</div>
                       {columns.map((c) => {
                         const target = c.target(p.key);
                         const ok = labTableChecked && cellOk(p.key, c.key, target);
@@ -4839,8 +4976,8 @@ function SpanishVocab() {
                                 boxSizing: "border-box",
                                 padding: "0.35rem 0.4rem",
                                 borderRadius: "0.4rem",
-                                border: `1.5px solid ${ok ? "#5FA777" : bad ? "#C0392B" : "#ECDFCA"}`,
-                                background: ok ? "#E3F0E6" : bad ? "#F5D9D4" : "#FDF6EC",
+                                border: `1.5px solid ${ok ? "#5FA777" : bad ? "#C0392B" : "var(--c-line)"}`,
+                                background: ok ? "#E3F0E6" : bad ? "#F5D9D4" : "var(--c-bg)",
                                 fontSize: "0.75rem",
                                 textAlign: "center",
                               }}
@@ -4860,13 +4997,13 @@ function SpanishVocab() {
             </div>
 
             {labTableChecked ? (
-              <div style={{ marginTop: "0.9rem", fontWeight: 700, color: "#B85C2E", fontSize: "0.85rem" }}>
+              <div style={{ marginTop: "0.9rem", fontWeight: 700, color: "var(--c-primaryDeep)", fontSize: "0.85rem" }}>
                 填空表格:{tableCorrectCount} / {tableTotal} 格正確
               </div>
             ) : (
               <button
                 onClick={() => setLabTableChecked(true)}
-                style={{ marginTop: "1rem", width: "100%", padding: "0.7rem", borderRadius: "0.7rem", border: "none", background: "#E07A5F", color: "#FDF6EC", fontWeight: 700, fontSize: "0.85rem", cursor: "pointer" }}
+                style={{ marginTop: "1rem", width: "100%", padding: "0.7rem", borderRadius: "0.7rem", border: "none", background: "var(--c-primary)", color: "var(--c-onFill)", fontWeight: 700, fontSize: "0.85rem", cursor: "pointer" }}
               >
                 檢查答案
               </button>
@@ -4874,7 +5011,7 @@ function SpanishVocab() {
 
             {labStep === "tier3" && (
               <div style={{ marginTop: "1.4rem" }}>
-                <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "#3A2E1F", marginBottom: "0.6rem" }}>
+                <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.6rem" }}>
                   ❓ 疑問詞練習
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
@@ -4882,8 +5019,8 @@ function SpanishVocab() {
                     const ok = labQwChecked && checkSpellingAnswer(labQwAnswers[i] || "", item.answer);
                     const bad = labQwChecked && !ok;
                     return (
-                      <div key={i} style={{ background: "#F9F1E6", borderRadius: "0.6rem", padding: "0.5rem 0.7rem" }}>
-                        <div style={{ fontSize: "0.75rem", color: "#3A2E1F", marginBottom: "0.3rem" }}>{item.zh}</div>
+                      <div key={i} style={{ background: "var(--c-surface)", borderRadius: "0.6rem", padding: "0.5rem 0.7rem" }}>
+                        <div style={{ fontSize: "0.75rem", color: "var(--c-ink)", marginBottom: "0.3rem" }}>{item.zh}</div>
                         <input
                           value={labQwAnswers[i] || ""}
                           disabled={labQwChecked}
@@ -4894,8 +5031,8 @@ function SpanishVocab() {
                             boxSizing: "border-box",
                             padding: "0.4rem 0.5rem",
                             borderRadius: "0.4rem",
-                            border: `1.5px solid ${ok ? "#5FA777" : bad ? "#C0392B" : "#ECDFCA"}`,
-                            background: ok ? "#E3F0E6" : bad ? "#F5D9D4" : "#FDF6EC",
+                            border: `1.5px solid ${ok ? "#5FA777" : bad ? "#C0392B" : "var(--c-line)"}`,
+                            background: ok ? "#E3F0E6" : bad ? "#F5D9D4" : "var(--c-bg)",
                             fontSize: "0.78rem",
                           }}
                         />
@@ -4905,13 +5042,13 @@ function SpanishVocab() {
                   })}
                 </div>
                 {labQwChecked ? (
-                  <div style={{ marginTop: "0.7rem", fontWeight: 700, color: "#B85C2E", fontSize: "0.85rem" }}>
+                  <div style={{ marginTop: "0.7rem", fontWeight: 700, color: "var(--c-primaryDeep)", fontSize: "0.85rem" }}>
                     疑問詞:{qwCorrectCount} / {qwTotal} 題正確
                   </div>
                 ) : (
                   <button
                     onClick={() => setLabQwChecked(true)}
-                    style={{ marginTop: "0.8rem", width: "100%", padding: "0.7rem", borderRadius: "0.7rem", border: "none", background: "#E07A5F", color: "#FDF6EC", fontWeight: 700, fontSize: "0.85rem", cursor: "pointer" }}
+                    style={{ marginTop: "0.8rem", width: "100%", padding: "0.7rem", borderRadius: "0.7rem", border: "none", background: "var(--c-primary)", color: "var(--c-onFill)", fontWeight: 700, fontSize: "0.85rem", cursor: "pointer" }}
                   >
                     檢查疑問詞答案
                   </button>
@@ -4921,13 +5058,13 @@ function SpanishVocab() {
 
             <button
               onClick={() => (labStep === "tier2" ? startTier2(labVerb) : startTier3(labVerb))}
-              style={{ marginTop: "1.2rem", width: "100%", padding: "0.75rem", borderRadius: "0.7rem", border: "1px solid #D8CBA8", background: "transparent", color: "#8A7A5E", fontWeight: 600, cursor: "pointer" }}
+              style={{ marginTop: "1.2rem", width: "100%", padding: "0.75rem", borderRadius: "0.7rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-muted)", fontWeight: 600, cursor: "pointer" }}
             >
               清空重填
             </button>
             <button
               onClick={backToLabPick}
-              style={{ marginTop: "0.6rem", width: "100%", padding: "0.75rem", borderRadius: "0.7rem", border: "1px solid #D8CBA8", background: "transparent", color: "#8A7A5E", fontWeight: 600, cursor: "pointer" }}
+              style={{ marginTop: "0.6rem", width: "100%", padding: "0.75rem", borderRadius: "0.7rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-muted)", fontWeight: 600, cursor: "pointer" }}
             >
               換一個動詞 / 換一層
             </button>
@@ -4943,18 +5080,18 @@ function SpanishVocab() {
 }
 
 function OptionButton({ children, onClick, showState, isCorrect, isSelected }) {
-  let bg = "#F9F1E6";
-  let border = "#ECDFCA";
-  let color = "#3A2E1F";
+  let bg = "var(--c-surface)";
+  let border = "var(--c-line)";
+  let color = "var(--c-ink)";
   if (showState) {
     if (isCorrect) {
       bg = "#7D9471";
       border = "#5B7F5A";
-      color = "#FDF6EC";
+      color = "var(--c-bg)";
     } else if (isSelected) {
       bg = "#C0392B";
       border = "#96291D";
-      color = "#FDF6EC";
+      color = "var(--c-bg)";
     }
   }
   return (

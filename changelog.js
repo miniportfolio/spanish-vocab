@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.26.0";
+const APP_VERSION = "v4.27.0";
 const APP_UPDATED = "2026-12-08";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.27.0",
+    date: "2026-12-08",
+    notes: "【新功能:配色主題】「關於本 App」頁最上面新增「🎨 配色」,點一下就能換整個 App 的背景、卡片、按鈕和文字顏色,選擇會自動記住(跟學習進度分開存,清進度不會清掉配色)。共 6 組淺色主題:原本米色、抹茶和紙、瑞士海報、復古型錄、冰川、柑橘蘇打。答對綠、答錯紅、各分級與主題的分類色維持原本意義,不跟著換;主要文字與底色的對比都達到 WCAG AA(4.5:1),而且不低於原本米色。技術上:介面主體色從寫死的色碼改成 CSS 變數,之後要新增主題只要加一筆資料。",
+  },
   {
     version: "v4.26.0",
     date: "2026-12-08",
