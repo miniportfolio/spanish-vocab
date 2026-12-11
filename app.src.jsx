@@ -334,6 +334,43 @@ const MISTAKE_INFO = { label: "錯題本", color: "#C0392B", light: "#F5D9D4" };
 const LOCAL_STORAGE_KEY = "esVocabApp.v1";
 
 // ---------------------------------------------------------------------------
+// v4.29.0: 進度匯出／匯入
+// 匯出檔是 JSON:{ app, schema, exportedAt, appVersion, data:{...與 localStorage 同欄位} }。
+// 匯入前一律先驗證格式(validateProgressFile),不合格就整個拒絕、不改任何資料;
+// 通過後套用前,會把目前進度先備份到 BACKUP_STORAGE_KEY。
+// 之後若要加欄位:只能「加」不能改名/刪除(舊匯出檔缺欄位會用預設值補)。
+// ---------------------------------------------------------------------------
+const PROGRESS_FILE_APP = "esVocabApp";
+const BACKUP_STORAGE_KEY = "esVocabApp.v1.backupBeforeImport";
+const isPlainObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const isDateOrNull = (v) => v === null || v === undefined || (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v));
+function validateProgressFile(parsed) {
+  if (!isPlainObj(parsed) || parsed.app !== PROGRESS_FILE_APP || !isPlainObj(parsed.data)) return null;
+  const d = parsed.data;
+  for (const k of ["progress", "srs", "mistakes", "checkins", "bonusWeeks", "unlockedChapters"]) {
+    if (d[k] !== undefined && !isPlainObj(d[k])) return null;
+  }
+  if (d.points !== undefined && !(typeof d.points === "number" && isFinite(d.points) && d.points >= 0)) return null;
+  for (const k of ["matchGameDate", "serEstarDate", "articlesDate", "agreeDate", "reflexDate"]) {
+    if (!isDateOrNull(d[k])) return null;
+  }
+  return {
+    progress: d.progress || {},
+    srs: d.srs || {},
+    mistakes: d.mistakes || {},
+    checkins: d.checkins || {},
+    points: d.points || 0,
+    bonusWeeks: d.bonusWeeks || {},
+    unlockedChapters: d.unlockedChapters || {},
+    matchGameDate: d.matchGameDate || null,
+    serEstarDate: d.serEstarDate || null,
+    articlesDate: d.articlesDate || null,
+    agreeDate: d.agreeDate || null,
+    reflexDate: d.reflexDate || null,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 // v4.18.0 item①(純加單字不用碰 app.js): APP_MAKER/APP_VERSION/APP_UPDATED/
@@ -923,14 +960,8 @@ function savedColorThemeKey() {
 if (typeof document !== "undefined") applyColorTheme(savedColorThemeKey());
 
 function SpanishVocab() {
-  useEffect(() => {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href =
-      "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap";
-    document.head.appendChild(link);
-    return () => document.head.removeChild(link);
-  }, []);
+  // v4.29.0: 字型改為自託管(fonts/fonts.css,由 index.html 載入),不再從 Google Fonts 載入,
+  // 使用者的 IP 不會被傳給第三方,離線也能正常顯示。
 
   const [mode, setMode] = useState("level");
   const [level, setLevel] = useState("A1");
@@ -1045,6 +1076,113 @@ function SpanishVocab() {
       /* localStorage unavailable (private mode / storage full) — progress just won't persist */
     }
   }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate]);
+
+  // v4.29.0: 進度匯出／匯入(說明頁「💾 資料儲存」使用)
+  const [importPreview, setImportPreview] = useState(null); // { data, exportedAt, appVersion } | null
+  const [transferMsg, setTransferMsg] = useState(null); // { kind: "ok" | "error", text }
+
+  const currentSaveData = () => ({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate });
+
+  const applySaveData = (d) => {
+    setProgress(d.progress);
+    setSrs(d.srs);
+    setMistakes(d.mistakes);
+    setCheckins(d.checkins);
+    setPoints(d.points);
+    setBonusWeeks(d.bonusWeeks);
+    setUnlockedChapters(d.unlockedChapters);
+    setMatchGameDate(d.matchGameDate);
+    setSerEstarDate(d.serEstarDate);
+    setArticlesDate(d.articlesDate);
+    setAgreeDate(d.agreeDate);
+    setReflexDate(d.reflexDate);
+  };
+
+  const backupCurrentProgress = () => {
+    try {
+      localStorage.setItem(BACKUP_STORAGE_KEY, JSON.stringify({ app: PROGRESS_FILE_APP, savedAt: new Date().toISOString(), data: currentSaveData() }));
+    } catch (e) {
+      /* 空間不足就算了,不阻擋匯入 */
+    }
+  };
+
+  const readBackup = () => {
+    try {
+      const raw = localStorage.getItem(BACKUP_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      const clean = validateProgressFile(parsed);
+      return clean ? { data: clean, savedAt: parsed.savedAt || null } : null;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const exportProgress = () => {
+    try {
+      const payload = { app: PROGRESS_FILE_APP, schema: 1, exportedAt: new Date().toISOString(), appVersion: APP_VERSION, data: currentSaveData() };
+      const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `spanish-vocab-progress-${todayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      setTransferMsg({ kind: "ok", text: "已匯出。檔案會存在手機的「下載」資料夾,請保存好。" });
+    } catch (e) {
+      setTransferMsg({ kind: "error", text: "匯出失敗,請稍後再試。" });
+    }
+  };
+
+  const handleImportFile = (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setImportPreview(null);
+      setTransferMsg({ kind: "error", text: "這個檔案太大,不像是進度檔,沒有做任何變更。" });
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const clean = validateProgressFile(parsed);
+        if (!clean) throw new Error("invalid");
+        setImportPreview({ data: clean, exportedAt: parsed.exportedAt || null, appVersion: parsed.appVersion || null });
+        setTransferMsg(null);
+      } catch (e) {
+        setImportPreview(null);
+        setTransferMsg({ kind: "error", text: "這個檔案不是有效的進度檔,沒有做任何變更。" });
+      }
+    };
+    reader.onerror = () => {
+      setImportPreview(null);
+      setTransferMsg({ kind: "error", text: "讀取檔案失敗,沒有做任何變更。" });
+    };
+    reader.readAsText(file);
+  };
+
+  const confirmImport = () => {
+    if (!importPreview) return;
+    backupCurrentProgress();
+    applySaveData(importPreview.data);
+    setImportPreview(null);
+    setTransferMsg({ kind: "ok", text: "匯入完成!匯入前的進度已自動備份在這台裝置上,需要的話可以還原。" });
+  };
+
+  const restoreBackup = () => {
+    const b = readBackup();
+    if (!b) {
+      setTransferMsg({ kind: "error", text: "找不到可還原的備份。" });
+      return;
+    }
+    backupCurrentProgress();
+    applySaveData(b.data);
+    setTransferMsg({ kind: "ok", text: "已還原到匯入之前的進度。" });
+  };
 
   // Transient "還差 X 點解鎖" banner shown when tapping a locked level/chapter.
   // Auto-dismisses so it doesn't require an extra tap to clear.
@@ -1185,10 +1323,6 @@ function SpanishVocab() {
     if (weekComplete && !alreadyPaid) {
       setBonusWeeks((prev) => ({ ...prev, [wKey]: true }));
     }
-  };
-
-  const handleCheckin = () => {
-    performCheckin();
   };
 
   const stageProgKey = (stageWords) => progKeyFor(mode, activeKey, stageWords);
@@ -2499,37 +2633,36 @@ function SpanishVocab() {
             </div>
           </div>
 
-          <button
-            onClick={handleCheckin}
-            disabled={checkedInToday}
+          <div
+            role="status"
             style={{
               width: "100%",
               padding: "0.9rem",
               borderRadius: "0.8rem",
-              border: "none",
-              background: checkedInToday ? "var(--c-surface2)" : "var(--c-primary)",
-              color: checkedInToday ? "var(--c-muted)" : "var(--c-onFill)",
+              background: checkedInToday ? "var(--c-primaryTint2)" : "var(--c-surface2)",
+              color: checkedInToday ? "var(--c-primaryDeep)" : "var(--c-ink2)",
               fontWeight: 700,
               fontSize: "0.9rem",
+              lineHeight: 1.5,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               gap: "0.4rem",
-              cursor: checkedInToday ? "default" : "pointer",
+              textAlign: "center",
               boxSizing: "border-box",
               marginBottom: "1.3rem",
             }}
           >
             {checkedInToday ? (
               <React.Fragment>
-                <Check size={16} /> 今天已經打卡囉!
+                <Check size={16} /> 今天已經自動打卡囉!
               </React.Fragment>
             ) : (
               <React.Fragment>
-                <Flame size={16} /> 打卡(+{POINTS_CHECKIN} 點)
+                <Flame size={16} /> 完成任一個小關卡,就會自動打卡(+{POINTS_CHECKIN} 點)
               </React.Fragment>
             )}
-          </button>
+          </div>
 
           <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.6rem" }}>
             {monthLabel}
@@ -3727,10 +3860,10 @@ function SpanishVocab() {
           </Section>
 
           <Section title="🔥 打卡與點數">
-            點擊地圖上方的「連續 N 天 · 點數」小卡片可以打開打卡日曆,每天手動打卡一次可以拿 {POINTS_CHECKIN}{" "}
-            點;完成一次小關卡測驗(不含錯題複習跟複數形子關卡)也會拿 {POINTS_STAGE_COMPLETE} 點,每次都算、沒有每日上限。
+            點擊地圖上方的「連續 N 天 · 點數」小卡片可以打開打卡日曆。打卡是全自動的:每天完成一次小關卡測驗(不含錯題複習跟複數形子關卡),就會自動算作當天已打卡,並拿到 {POINTS_CHECKIN}{" "}
+            點打卡點數;每次完成小關卡測驗另外再拿 {POINTS_STAGE_COMPLETE} 點,每次都算、沒有每日上限。
             <br />
-            當天只要完成過一次小關卡測驗,就會自動算作已打卡(連 {POINTS_CHECKIN} 點打卡點數一起自動拿到),不用再另外手動點一次「打卡」——手動打卡只是留給沒有完成關卡、但還是想標記今天有來的日子用。
+            沒有手動打卡按鈕了——當天沒有完成任何關卡的話,那天就不會算打卡。
             <br />
             <br />
             連續打卡天數(streak)只要中斷一天就會歸零重新算;如果一整週(週一到週日)七天都有打卡,當週會額外拿到{" "}
@@ -3756,7 +3889,60 @@ function SpanishVocab() {
             所有學習進度、複習排程、錯題本,以及打卡紀錄跟點數,都只儲存在你目前使用的這個瀏覽器裡(localStorage),不會上傳到任何伺服器。
             <br />
             <br />
-            換一台裝置、換一個瀏覽器,或清除瀏覽器資料/隱私瀏覽模式,都會讓紀錄消失,請留意;目前版本沒有雲端同步或備份機制。
+            換一台裝置、換一個瀏覽器、換網址,或清除瀏覽器資料/隱私瀏覽模式,都會讓紀錄消失。目前沒有雲端同步,所以要搬進度請用下面的「匯出／匯入」:換之前先按「匯出進度」存成檔案,到新的裝置打開 App,再按「匯入進度」選那個檔案,就能接著學。
+            <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", marginTop: "0.8rem" }}>
+              <button
+                onClick={exportProgress}
+                style={{ padding: "0.6rem 1rem", borderRadius: "0.7rem", border: "none", background: "var(--c-primary)", color: "var(--c-onFill)", fontWeight: 700, fontSize: "0.8rem", cursor: "pointer" }}
+              >
+                匯出進度
+              </button>
+              <label
+                style={{ padding: "0.6rem 1rem", borderRadius: "0.7rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-ink)", fontWeight: 700, fontSize: "0.8rem", cursor: "pointer", display: "inline-block" }}
+              >
+                匯入進度
+                <input type="file" accept="application/json,.json" onChange={handleImportFile} style={{ display: "none" }} />
+              </label>
+            </div>
+            {importPreview && (
+              <div style={{ marginTop: "0.8rem", padding: "0.8rem", borderRadius: "0.7rem", background: "var(--c-surface2)", color: "var(--c-ink)" }}>
+                <div style={{ fontWeight: 700, marginBottom: "0.3rem" }}>確認要匯入嗎?</div>
+                匯入檔:點數 {importPreview.data.points}、打卡 {Object.keys(importPreview.data.checkins).length} 天、玩過 {Object.keys(importPreview.data.progress).length} 個關卡
+                {importPreview.exportedAt ? `(匯出時間 ${importPreview.exportedAt.slice(0, 10)})` : ""}。
+                <br />
+                這台裝置目前:點數 {points}、打卡 {Object.keys(checkins).length} 天、玩過 {Object.keys(progress).length} 個關卡。
+                <br />
+                匯入會「取代」目前的進度;匯入前會自動備份目前的進度。
+                <div style={{ display: "flex", gap: "0.6rem", marginTop: "0.6rem" }}>
+                  <button
+                    onClick={confirmImport}
+                    style={{ padding: "0.5rem 0.9rem", borderRadius: "0.6rem", border: "none", background: "var(--c-primary)", color: "var(--c-onFill)", fontWeight: 700, fontSize: "0.78rem", cursor: "pointer" }}
+                  >
+                    確認匯入
+                  </button>
+                  <button
+                    onClick={() => setImportPreview(null)}
+                    style={{ padding: "0.5rem 0.9rem", borderRadius: "0.6rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-ink)", fontWeight: 600, fontSize: "0.78rem", cursor: "pointer" }}
+                  >
+                    取消
+                  </button>
+                </div>
+              </div>
+            )}
+            {transferMsg && (
+              <div role="status" style={{ marginTop: "0.7rem", fontWeight: 600, color: transferMsg.kind === "ok" ? "#2E7D4F" : "#B3402F" }}>
+                {transferMsg.kind === "ok" ? "✔ " : "⚠ "}
+                {transferMsg.text}
+              </div>
+            )}
+            {readBackup() && (
+              <button
+                onClick={restoreBackup}
+                style={{ marginTop: "0.7rem", padding: "0.4rem 0.8rem", borderRadius: "0.6rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-muted)", fontWeight: 600, fontSize: "0.75rem", cursor: "pointer", display: "block" }}
+              >
+                還原到匯入之前的進度
+              </button>
+            )}
           </Section>
 
           <Section title="🛠️ 版本資訊">

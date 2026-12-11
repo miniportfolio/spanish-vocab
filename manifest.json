@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "西文單字學習",
   "short_name": "西文單字",
   "description": "西班牙文單字與文法學習 App，支援分級與主題式學習、間隔複習排程",
@@ -21,6 +22,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
