@@ -30,7 +30,7 @@
 //   大搬家）才需要手動改一下版本字串。平常改 word_bank.js 內容本身完全
 //   不用碰這個檔案。
 
-const CACHE_NAME = "xiwen-danci-cache-v3";
+const CACHE_NAME = "xiwen-danci-cache-v4";
 
 // App shell：開啟 App 必須要有的核心檔案，會在安裝階段預先下載存好
 const APP_SHELL = [
@@ -43,8 +43,17 @@ const APP_SHELL = [
   "./grammar_bank.js",
   "./changelog.js",
   "./app.js",
+  "./vendor/react-18.3.1.production.min.js",
+  "./vendor/react-dom-18.3.1.production.min.js",
+  "./fonts/fonts.css",
+  "./fonts/fraunces-latin-opsz-normal.woff2",
+  "./fonts/fraunces-latin-opsz-italic.woff2",
+  "./fonts/inter-latin-wght-normal.woff2",
+  "./fonts/ibm-plex-mono-latin-500-normal.woff2",
+  "./fonts/ibm-plex-mono-latin-600-normal.woff2",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon-180.png",
   "./icons/favicon.ico",
 ];

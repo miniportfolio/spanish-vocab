@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.28.0";
-const APP_UPDATED = "2026-12-08";
+const APP_VERSION = "v4.29.0";
+const APP_UPDATED = "2026-12-11";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.29.0",
+    date: "2026-12-11",
+    notes: "【搬家與上架準備】①「關於本 App」的資料儲存區新增「匯出進度／匯入進度」:換手機或換網址前先匯出成檔案,到新裝置匯入就能接著學(匯入前會檢查檔案格式、顯示預覽、自動備份目前進度,並可一鍵還原)。②React 與字型改為自託管,不再連到 unpkg 與 Google Fonts,離線更穩、也不會把使用者 IP 傳給第三方。③新增 Android 自適應(maskable)圖示與 manifest id。④打卡改為全自動:不再有手動打卡按鈕,每天完成任一個小關卡測驗就自動打卡。",
+  },
   {
     version: "v4.28.0",
     date: "2026-12-08",
