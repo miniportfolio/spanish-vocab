@@ -3622,3 +3622,22 @@ es-ES-ElviraNeural	ocupado
 es-ES-ElviraNeural	agachado
 es-ES-ElviraNeural	cerrado
 es-ES-ElviraNeural	concentrado
+es-ES-ElviraNeural	dependiente
+es-ES-ElviraNeural	albañil
+es-ES-ElviraNeural	bombero
+es-ES-ElviraNeural	peluquero
+es-ES-ElviraNeural	cartero
+es-ES-ElviraNeural	profesor
+es-ES-ElviraNeural	obrero
+es-ES-ElviraNeural	dedicarse
+es-ES-ElviraNeural	ama de casa
+es-ES-ElviraNeural	arquitectura
+es-ES-ElviraNeural	administración de empresas
+es-ES-ElviraNeural	filología
+es-ES-ElviraNeural	enfermería
+es-ES-ElviraNeural	finanzas
+es-ES-ElviraNeural	marketing
+es-ES-ElviraNeural	traducción
+es-ES-ElviraNeural	turismo
+es-ES-ElviraNeural	comercio internacional
+es-ES-ElviraNeural	educación
