@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.29.0";
-const APP_UPDATED = "2026-12-11";
+const APP_VERSION = "v4.30.0";
+const APP_UPDATED = "2026-12-13";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.30.0",
+    date: "2026-12-13",
+    notes: "【上架前整理】①配色精簡成三種(原本米色、抹茶和紙、瑞士海報),拿掉配色說明文字。②中文字一律改用系統黑體(iPhone 蘋方、Windows 微軟正黑體、Android 思源黑體),不再出現新細明體,線條粗細一致、比較清楚。③圖書館暫時隱藏「代名詞變化練習」。④圖書館「文法規則」新增「職業與工作」:怎麼問職業(¿A qué te dedicas?)、dedicarse a、Soy / Trabajo en / Trabajo como・de 的用法與差別。⑤「工作」主題補 19 個字:郵差、泥水匠、店員、美髮師、消防員、老師、工人、家庭主婦、dedicarse,以及企管、建築、護理、語文學、金融、行銷、翻譯、觀光、教育、國際貿易等科系。",
+  },
   {
     version: "v4.29.0",
     date: "2026-12-11",

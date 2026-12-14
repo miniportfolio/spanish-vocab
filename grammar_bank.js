@@ -1004,3 +1004,52 @@ const REFLEX_PRACTICE = [
   { type: "tf", cat: "err", sentence: "Ella se suscribe a muchos canales.", zh: "她訂閱很多頻道。", ok: true, reason: "suscribirse a algo,正確。" },
   { type: "tf", cat: "err", sentence: "Ellos se diverten en la fiesta.", zh: "他們在派對上玩得很開心。", ok: false, fix: "Ellos se divierten en la fiesta.", reason: "divertirse 變根 e → ie → se divierten。" },
 ];
+
+// v4.30.0: 職業與工作(來源:上課投影片「¿A qué te dedicas?」)
+const GRAMMAR_PROFESSIONS = [
+  {
+    title: "怎麼問「你是做什麼工作的?」",
+    body: "¿A qué te dedicas? 最自然、最道地,適合社交場合和日常聊天,問學生、退休或在工作的人都可以。¿Qué haces? 比較口語、範圍廣,容易被聽成「你現在在做什麼?」,除非已經在聊工作,不然少單獨用來問職業。¿Qué eres? 聽起來像在問「你是什麼東西?」,不建議用來問職業。",
+    examples: ["¿A qué te dedicas?(你從事什麼行業?)"],
+  },
+  {
+    title: "核心片語:dedicarse a = 從事於、以…為業",
+    body: "dedicar(奉獻、投入)+ se(反身代名詞,跟著主詞變)+ a(介系詞,後面接領域或動作)。a 後面可以接名詞(領域、行業),也可以接原形動詞(具體在做的事)。a + el 要合寫成 al。",
+    examples: ["Me dedico a la medicina.(我從事醫學工作)", "Me dedico a enseñar español.(我的工作是教西班牙文)", "Mi hermano se dedica al diseño gráfico."],
+  },
+  {
+    title: "反身代名詞跟著主詞變",
+    body: "yo → me、tú → te、él / ella / usted → se、nosotros/as → nos、vosotros/as → os、ellos / ellas / ustedes → se。疑問句因為 dedicarse 固定搭配 a,a 要放到 qué 前面,不要漏掉。",
+    examples: ["Te dedicas a algo.(你從事某件事)", "¿A qué te dedicas?", "¿A qué se dedica tu padre?"],
+  },
+  {
+    title: "其他問法:問工作、問第三人",
+    body: "¿En qué trabajas? 直接問有薪工作,適合熟人和日常對話。¿Cuál es tu profesión? 語氣較正式,常見於表格、面試或官方場合。問別人的家人時,用 se dedica / trabaja 搭配 su。",
+    examples: ["¿A qué se dedica su esposo?(最自然、禮貌)", "¿En qué trabaja su esposo?(日常直接)", "¿Cuál es la profesión de su esposo?(較正式)"],
+  },
+  {
+    title: "回答①:Trabajo en + 產業/領域、工作地點/公司",
+    body: "Trabajo en 後面可以接產業領域,也可以接工作地點或公司名稱。",
+    examples: ["Trabajo en tecnología.(我在科技業工作)", "Trabajo en marketing.(我做行銷)", "Trabajo en un hospital.(我在一家醫院工作)", "Trabajo en Google."],
+  },
+  {
+    title: "回答②:Soy + 職業(通常不加 un / una)",
+    body: "說自己的職業身分時,職業名詞前面通常不加冠詞。但職業前後再加形容詞描述時,就要加 un / una。",
+    examples: ["Soy profesora.(我是老師)", "Soy ingeniero.(我是工程師)", "Soy una profesora muy paciente.(加了形容詞 → 要加 una)"],
+  },
+  {
+    title: "回答③:Trabajo como / de + 職業",
+    body: "Trabajar como 較正式、專業,強調職能角色或專業頭銜,常見於履歷、面試、商務場合。Trabajar de 較口語、日常,偏向目前實際在做的工作、兼職或臨時工作。",
+    examples: ["Trabajo como diseñador.(我擔任設計師)", "Trabajo de cocinero.(我做廚師的工作)"],
+  },
+  {
+    title: "Soy 和 Trabajo de 有什麼不同?",
+    body: "Soy médico 強調核心專業身分,就算今天休假、暫時沒在醫院工作,仍然是醫生。Trabajo de camarero 強調目前正在做的具體工作崗位。Soy profesora 是職業身分,Trabajo en educación 是產業領域。",
+    examples: ["Soy abogado, pero ahora trabajo de camarero.(我是律師,但我現在在做服務生)"],
+  },
+  {
+    title: "把資訊組合起來,回答更完整",
+    body: "先說自己在哪個領域工作,再補充具體職稱或工作地點;也可以反過來,依對話情境選最想強調的資訊。",
+    examples: ["Soy médica, trabajo en un hospital.(我是醫生,在一家醫院工作)", "Trabajo en finanzas, soy contador.(我在金融業工作,是一名會計師)"],
+  },
+];

@@ -233,6 +233,16 @@ const IconGlobe = (props) =>
     React.createElement("path", { d: "M12 3 a14 14 0 0 1 0 18 a14 14 0 0 1 0 -18" })
   );
 
+// v4.30.0: 「職業與工作」文法卡用的公事包圖示。
+const IconBriefcase = (props) =>
+  React.createElement(
+    Icon,
+    props,
+    React.createElement("rect", { x: 3, y: 7, width: 18, height: 13, rx: 2 }),
+    React.createElement("path", { d: "M9 7 V5 a1 1 0 0 1 1 -1 h4 a1 1 0 0 1 1 1 V7" }),
+    React.createElement("path", { d: "M3 13 h18" })
+  );
+
 // v4.25.0: 冠詞卡用的圖示——直接寫「el」兩個字母,跟 IconInvertedQuestion 同一種做法。
 const IconArticle = ({ size = 16, color = "currentColor", ...props }) =>
   React.createElement(
@@ -931,9 +941,6 @@ const COLOR_THEME_LIST = [
   { key: "original", name: "原本米色", roles: ORIGINAL_ROLES },
   { key: "matcha", name: "抹茶和紙", roles: deriveRoles({ bg: "#F3EFE4", surface: "#FBF9F3", text: "#2B2A26", muted: "#8A8577", primary: "#5A7D4E", accent: "#C8553D", onPrimary: "#FFFFFF" }) },
   { key: "swiss", name: "瑞士海報", roles: deriveRoles({ bg: "#FFFFFF", surface: "#F2F2F2", text: "#111111", muted: "#6B6B6B", primary: "#E3241B", accent: "#1F4FD8", onPrimary: "#FFFFFF" }) },
-  { key: "catalog", name: "復古型錄", roles: deriveRoles({ bg: "#F6E7C8", surface: "#FFF6E3", text: "#2E2418", muted: "#7A6A55", primary: "#D9601A", accent: "#2F6F73", onPrimary: "#FFFFFF" }) },
-  { key: "glacier", name: "冰川", roles: deriveRoles({ bg: "#EAF2F5", surface: "#FFFFFF", text: "#12303D", muted: "#5E7A86", primary: "#1E6F8C", accent: "#F2A541", onPrimary: "#FFFFFF" }) },
-  { key: "citrus", name: "柑橘蘇打", roles: deriveRoles({ bg: "#FFF8E7", surface: "#FFFFFF", text: "#1A1A1A", muted: "#6E6A60", primary: "#FF7A00", accent: "#00A6A6", onPrimary: "#1A1A1A" }) },
 ];
 
 function applyColorTheme(key) {
@@ -1875,7 +1882,7 @@ function SpanishVocab() {
       </button>
       <h2
         style={{
-          fontFamily: "'Fraunces', serif",
+          fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
           fontWeight: 600,
           fontSize: "1.15rem",
           color: "var(--c-ink)",
@@ -1895,7 +1902,7 @@ function SpanishVocab() {
         style={{
           display: "inline-flex",
           alignItems: "center",
-          fontFamily: "'IBM Plex Mono', monospace",
+          fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
           fontSize: "0.68rem",
           fontWeight: 600,
           padding: "0.1rem 0.4rem",
@@ -1939,14 +1946,14 @@ function SpanishVocab() {
   // ---------------------------------------------------------------------
   if (screen === "map") {
     return (
-      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <div style={{ padding: "2.25rem 1.5rem 1.25rem" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem" }}>
               <BookOpenCheck size={22} color="var(--c-primary)" strokeWidth={2} />
               <h1
                 style={{
-                  fontFamily: "'Fraunces', serif",
+                  fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
                   fontWeight: 600,
                   fontSize: "1.6rem",
                   color: "var(--c-ink)",
@@ -2029,14 +2036,14 @@ function SpanishVocab() {
           >
             <span style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "var(--c-primaryDeep)" }}>
               <Flame size={15} />
-              <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.85rem" }}>
+              <span style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "0.85rem" }}>
                 連續 {computeStreak(checkins, todayStr())} 天
               </span>
             </span>
             <span style={{ width: "1px", height: "1rem", background: "var(--c-line)" }} />
             <span style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "#B98A2E" }}>
               <Sparkles size={15} />
-              <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.85rem" }}>
+              <span style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "0.85rem" }}>
                 {points} 點
               </span>
             </span>
@@ -2167,7 +2174,7 @@ function SpanishVocab() {
                     border: `2px dashed ${levelDueMap[l] ? "#C0392B" : active ? li.color : "var(--c-line)"}`,
                     background: active ? li.light : "transparent",
                     color: active ? li.color : "var(--c-muted2)",
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
                     fontWeight: 600,
                     fontSize: "0.95rem",
                     display: "flex",
@@ -2254,7 +2261,7 @@ function SpanishVocab() {
                     border: `1px solid ${locked ? "var(--c-line)" : chapterDueMap[c.index] ? "#C0392B" : active ? info.color : "var(--c-line)"}`,
                     background: active && !locked ? info.light : "transparent",
                     color: locked ? "var(--c-faint)" : active ? info.color : "var(--c-muted2)",
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
                     fontSize: "0.75rem",
                     fontWeight: 600,
                     cursor: "pointer",
@@ -2345,7 +2352,7 @@ function SpanishVocab() {
                     )}
                     <span
                       style={{
-                        fontFamily: "'IBM Plex Mono', monospace",
+                        fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
                         fontWeight: 700,
                         fontSize: "0.95rem",
                         color: prog ? info.color : "var(--c-faint)",
@@ -2382,7 +2389,7 @@ function SpanishVocab() {
                       <Sparkles size={17} color="#B98A2E" />
                       <span
                         style={{
-                          fontFamily: "'IBM Plex Mono', monospace",
+                          fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
                           fontWeight: 700,
                           fontSize: "0.78rem",
                           color: "var(--c-muted)",
@@ -2405,13 +2412,13 @@ function SpanishVocab() {
           <div style={{ padding: "0.5rem 1.5rem 0" }}>
             <div style={{ display: "flex", gap: "0.6rem", marginBottom: "1.1rem" }}>
               <div style={{ flex: 1, background: "var(--c-surface)", borderRadius: "0.8rem", padding: "0.7rem 0.6rem", textAlign: "center" }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.1rem", color: "var(--c-ink)" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.1rem", color: "var(--c-ink)" }}>
                   {mistakeList.length}
                 </div>
                 <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.1rem" }}>錯題本總數</div>
               </div>
               <div style={{ flex: 1, background: dueMistakeList.length > 0 ? MISTAKE_INFO.light : "var(--c-surface)", borderRadius: "0.8rem", padding: "0.7rem 0.6rem", textAlign: "center" }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.1rem", color: dueMistakeList.length > 0 ? MISTAKE_INFO.color : "var(--c-ink)" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.1rem", color: dueMistakeList.length > 0 ? MISTAKE_INFO.color : "var(--c-ink)" }}>
                   {dueMistakeList.length}
                 </div>
                 <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.1rem" }}>今日待複習</div>
@@ -2446,7 +2453,7 @@ function SpanishVocab() {
                         cursor: "pointer",
                       }}
                     >
-                      <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.85rem", color: MISTAKE_INFO.color }}>
+                      <span style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "0.85rem", color: MISTAKE_INFO.color }}>
                         錯題 {idx + 1}
                       </span>
                       <span style={{ fontSize: "0.62rem", color: "var(--c-muted)" }}>{chunk.length} 個字</span>
@@ -2482,7 +2489,7 @@ function SpanishVocab() {
                           }}
                         >
                           <div>
-                            <span style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 600, color: "var(--c-ink)" }}>
+                            <span style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontStyle: "italic", fontWeight: 600, color: "var(--c-ink)" }}>
                               {m.word.es}
                             </span>
                             <span style={{ color: "var(--c-muted)", marginLeft: "0.4rem" }}>{m.word.zh}</span>
@@ -2612,7 +2619,7 @@ function SpanishVocab() {
     }, 0);
 
     return (
-      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="打卡日曆" onBack={() => setScreen("map")} />
 
         <div style={{ padding: "0 1.25rem" }}>
@@ -2620,14 +2627,14 @@ function SpanishVocab() {
             <div style={{ flex: 1, background: "var(--c-primaryTint2)", borderRadius: "0.9rem", padding: "0.9rem 0.7rem", textAlign: "center" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", color: "var(--c-primaryDeep)" }}>
                 <Flame size={16} />
-                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.15rem" }}>{streak}</span>
+                <span style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.15rem" }}>{streak}</span>
               </div>
               <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>連續打卡天數</div>
             </div>
             <div style={{ flex: 1, background: "#F6EAD3", borderRadius: "0.9rem", padding: "0.9rem 0.7rem", textAlign: "center" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", color: "#B98A2E" }}>
                 <Sparkles size={16} />
-                <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.15rem" }}>{points}</span>
+                <span style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.15rem" }}>{points}</span>
               </div>
               <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>目前點數</div>
             </div>
@@ -2664,7 +2671,7 @@ function SpanishVocab() {
             )}
           </div>
 
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.6rem" }}>
+          <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.6rem" }}>
             {monthLabel}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: "0.35rem", marginBottom: "0.3rem" }}>
@@ -2690,7 +2697,7 @@ function SpanishVocab() {
                     alignItems: "center",
                     justifyContent: "center",
                     fontSize: "0.72rem",
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
                     fontWeight: checked || isToday ? 700 : 400,
                     background: checked ? "#B98A2E" : "var(--c-surface)",
                     color: checked ? "var(--c-onFill)" : isToday ? "var(--c-primary)" : "var(--c-muted2)",
@@ -2732,7 +2739,7 @@ function SpanishVocab() {
         ? activeStage.stageLabel
         : `${info.label} · ${activeStage.stageLabel}`;
     return (
-      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "9.5rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "9.5rem" }}>
         <TopBar title={lessonTitle} onBack={backToMap} />
         {activeStage.kind === "plural" && (
           <div style={{ padding: "0 1.25rem 0.7rem" }}>
@@ -2757,7 +2764,7 @@ function SpanishVocab() {
                 <div style={{ display: "flex", alignItems: "baseline", gap: "0.3rem", flexWrap: "wrap" }}>
                   <span
                     style={{
-                      fontFamily: "'Fraunces', serif",
+                      fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
                       fontStyle: "italic",
                       fontWeight: 500,
                       fontSize: "1.3rem",
@@ -2915,7 +2922,7 @@ function SpanishVocab() {
                   <div style={{ fontSize: "0.8rem", color: "var(--c-muted)" }}>複數形式</div>
                   <div
                     style={{
-                      fontFamily: "'Fraunces', serif",
+                      fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
                       fontStyle: "italic",
                       fontWeight: 600,
                       fontSize: "1.6rem",
@@ -2948,7 +2955,7 @@ function SpanishVocab() {
                   <div style={{ fontSize: "0.8rem", color: "var(--c-muted)" }}>例句</div>
                   <div
                     style={{
-                      fontFamily: "'Fraunces', serif",
+                      fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
                       fontStyle: "italic",
                       fontSize: "1rem",
                       color: "var(--c-ink)",
@@ -3045,7 +3052,7 @@ function SpanishVocab() {
       promptNode = (
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
+            <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
               {q.word.es}
             </div>
             <button
@@ -3111,7 +3118,7 @@ function SpanishVocab() {
           {quizState.showFeedback && (
             <div
               style={{
-                fontFamily: "'Fraunces', serif",
+                fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
                 fontStyle: "italic",
                 fontWeight: 500,
                 fontSize: "1.3rem",
@@ -3202,7 +3209,7 @@ function SpanishVocab() {
                     border: "1px solid var(--c-line3)",
                     background: "var(--c-soft)",
                     color: "var(--c-primaryText)",
-                    fontFamily: "'Fraunces', serif",
+                    fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
                     fontSize: "1rem",
                     cursor: "pointer",
                   }}
@@ -3266,7 +3273,7 @@ function SpanishVocab() {
       promptNode = (
         <div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
+            <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
               {q.word.es}
             </div>
             <button
@@ -3311,7 +3318,7 @@ function SpanishVocab() {
       promptNode = (
         <div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
+            <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
               {q.word.es}
             </div>
             <button
@@ -3356,7 +3363,7 @@ function SpanishVocab() {
       promptNode = (
         <div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
+            <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontStyle: "italic", fontWeight: 500, fontSize: "1.7rem", color: "var(--c-ink)" }}>
               {q.word.es}
             </div>
             <button
@@ -3418,7 +3425,7 @@ function SpanishVocab() {
                     border: "1px solid var(--c-line3)",
                     background: "var(--c-soft)",
                     color: "var(--c-primaryText)",
-                    fontFamily: "'Fraunces', serif",
+                    fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
                     fontSize: "1rem",
                     cursor: "pointer",
                   }}
@@ -3479,7 +3486,7 @@ function SpanishVocab() {
     }
 
     return (
-      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif" }}>
         <TopBar title={quizTitle} onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
           <div style={{ height: "0.4rem", background: "var(--c-surface)", borderRadius: "9999px", overflow: "hidden" }}>
@@ -3586,7 +3593,7 @@ function SpanishVocab() {
             fontSize: side === "right" ? "0.95rem" : "0.88rem",
             fontWeight: 600,
             fontStyle: side === "right" ? "italic" : "normal",
-            fontFamily: side === "right" ? "'Fraunces', serif" : "'Inter', sans-serif",
+            fontFamily: side === "right" ? "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif" : "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
             cursor: matched ? "default" : "pointer",
             opacity: matched ? 0.6 : 1,
             textAlign: "center",
@@ -3629,7 +3636,7 @@ function SpanishVocab() {
     };
 
     return (
-      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="單字配對遊戲" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem" }}>
@@ -3637,7 +3644,7 @@ function SpanishVocab() {
               <Sparkles size={15} />
               連擊次數:{matchState.combo}
             </div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.8rem", color: "var(--c-muted)", fontWeight: 600 }}>
+            <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontSize: "0.8rem", color: "var(--c-muted)", fontWeight: 600 }}>
               已配對 {matchState.matched.length} / {matchState.pairs.length}
             </div>
           </div>
@@ -3684,7 +3691,7 @@ function SpanishVocab() {
         style={{
           minHeight: "100vh",
           background: "var(--c-bg)",
-          fontFamily: "'Inter', sans-serif",
+          fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -3702,7 +3709,7 @@ function SpanishVocab() {
             textAlign: "center",
           }}
         >
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>
+          <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>
             本關結算
           </div>
           <div style={{ marginTop: "1rem", display: "flex", justifyContent: "center", gap: "0.2rem" }}>
@@ -3715,7 +3722,7 @@ function SpanishVocab() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.6rem", marginTop: "1.4rem" }}>
             {statItems.map((s) => (
               <div key={s.label} style={{ background: "var(--c-surface2)", borderRadius: "0.7rem", padding: "0.7rem 0.4rem" }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.05rem", color: "var(--c-ink)" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.05rem", color: "var(--c-ink)" }}>
                   {s.value}
                 </div>
                 <div style={{ fontSize: "0.62rem", color: "var(--c-muted)", marginTop: "0.1rem" }}>{s.label}</div>
@@ -3776,18 +3783,17 @@ function SpanishVocab() {
   if (screen === "info") {
     const Section = ({ title, children }) => (
       <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" }}>
-        <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.5rem" }}>
+        <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.5rem" }}>
           {title}
         </div>
         <div style={{ fontSize: "0.8rem", color: "var(--c-ink2)", lineHeight: 1.75 }}>{children}</div>
       </div>
     );
     return (
-      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="關於本 App" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
           <Section title="🎨 配色">
-            點一下就換整個 App 的背景、卡片和按鈕顏色,會自動記住。答對綠、答錯紅和各分級的顏色不會變。
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.55rem", marginTop: "0.8rem" }}>
               {COLOR_THEME_LIST.map((t) => {
                 const on = t.key === colorTheme;
@@ -3878,11 +3884,8 @@ function SpanishVocab() {
             組(優先抽錯題本跟今天待複習到期的字,不夠的話從其他已學過的字補滿),左邊中文、右邊西班牙文,點兩邊各一張卡片配對,全部配對成功可以拿 {POINTS_MATCH_GAME} 點,不影響任何關卡的複習排程。
           </Section>
 
-          <Section title="📚 圖書館與代名詞變化練習">
-            點頂部書本圖示可以打開「圖書館」,裡面是字母表、發音規則、人稱代名詞/所有格/反身代名詞/疑問詞的參考表,以及「代名詞變化練習」——選一個動詞,分三層練習現在式變化、所有格填空、疑問詞與間接受語填空。「ser / estar 練習」每輪 10 題,從 12 個 ser/estar 變化中選出正確的一個,每天第一次完成拿 10 點。
-            <br />
-            <br />
-            這個練習模組是獨立的教學小工具,不計分、不影響點數或複習排程,單純讓你多練習文法規則。
+          <Section title="📚 圖書館">
+            點頂部書本圖示可以打開「圖書館」,裡面是字母表、發音規則、人稱代名詞/所有格/反身代名詞/疑問詞的參考表,以及 ser 與 estar、反身動詞、職業與工作等文法規則卡。「ser / estar 練習」每輪 10 題,從 12 個 ser/estar 變化中選出正確的一個,每天第一次完成拿 10 點。
           </Section>
 
           <Section title="💾 資料儲存">
@@ -4003,7 +4006,7 @@ function SpanishVocab() {
     const Section = ({ title, children }) => (
       <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" }}>
         {title && (
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.5rem" }}>
+          <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.5rem" }}>
             {title}
           </div>
         )}
@@ -4030,7 +4033,7 @@ function SpanishVocab() {
                 key={c.key}
                 style={{
                   flex: "1",
-                  fontFamily: "'IBM Plex Mono', monospace",
+                  fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
                   fontWeight: 700,
                   fontSize: "0.8rem",
                   color: "var(--c-primaryDeep)",
@@ -4070,7 +4073,7 @@ function SpanishVocab() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.5rem" }}>
             {SPANISH_ALPHABET.map((l) => (
               <div key={l.letter} style={{ background: "var(--c-surface2)", borderRadius: "0.6rem", padding: "0.5rem 0.6rem" }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.9rem", color: "var(--c-ink)" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "0.9rem", color: "var(--c-ink)" }}>
                   {l.letter} <span style={{ fontWeight: 400, color: "var(--c-muted)", fontSize: "0.7rem" }}>{l.name}</span>
                 </div>
                 <div style={{ fontSize: "0.68rem", color: "var(--c-muted)", marginTop: "0.15rem" }}>{l.tip}</div>
@@ -4107,7 +4110,7 @@ function SpanishVocab() {
               <div key={r.letter} style={{ background: "var(--c-surface2)", borderRadius: "0.6rem", padding: "0.6rem 0.75rem" }}>
                 <div
                   style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
                     fontWeight: 700,
                     fontSize: "0.85rem",
                     color: "var(--c-primaryDeep)",
@@ -4239,6 +4242,7 @@ function SpanishVocab() {
       { key: "nationality", label: "國籍與語言", row: 3, Icon: IconGlobe, content: () => <RuleCards rules={GRAMMAR_NATIONALITY} /> },
       { key: "articles", label: "冠詞", row: 3, Icon: IconArticle, content: () => <RuleCards rules={GRAMMAR_ARTICLES} /> },
       { key: "adjectives", label: "形容詞", row: 3, Icon: IconAdjective, content: () => <RuleCards rules={GRAMMAR_ADJECTIVES} /> },
+      { key: "professions", label: "職業與工作", row: 3, Icon: IconBriefcase, content: () => <RuleCards rules={GRAMMAR_PROFESSIONS} /> },
     ];
 
     // -----------------------------------------------------------------
@@ -4248,7 +4252,7 @@ function SpanishVocab() {
       const topic = LIBRARY_TOPICS.find((t) => t.key === libraryTopic);
       if (topic) {
         return (
-          <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+          <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
             <TopBar title={topic.label} onBack={() => setLibraryTopic(null)} />
             <div style={{ padding: "0 1.25rem" }}>
               <Section>{topic.content()}</Section>
@@ -4293,44 +4297,15 @@ function SpanishVocab() {
     );
 
     return (
-      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="圖書館" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
           <PillRow rowNum={1} rowLabel="發音基礎" />
           <PillRow rowNum={2} rowLabel="文法參考" />
           <PillRow rowNum={3} rowLabel="文法規則" />
 
-          <Section title="✍️ 代名詞變化練習">
-            分三層,由淺入深:①選一個動詞,測驗六個人稱的現在式變化。②動詞變化
-            +所有格,填空表格。③再加上疑問詞跟間接受語代名詞,更完整的填空表格。
-            <button
-              onClick={() => {
-                setLabStep("pick");
-                setLabVerb(null);
-                setLabT1(null);
-                setLabTableAnswers({});
-                setLabTableChecked(false);
-                setLabQwAnswers({});
-                setLabQwChecked(false);
-                setScreen("pronounLab");
-              }}
-              style={{
-                display: "block",
-                marginTop: "0.7rem",
-                width: "100%",
-                padding: "0.7rem",
-                borderRadius: "0.7rem",
-                border: "none",
-                background: "var(--c-primary)",
-                color: "var(--c-onFill)",
-                fontWeight: 700,
-                fontSize: "0.85rem",
-                cursor: "pointer",
-              }}
-            >
-              開始練習
-            </button>
-          </Section>
+          {/* v4.30.0: 代名詞變化練習先隱藏(上架前)。練習本身的程式碼還在(screen === "pronounLab"),
+              只拿掉這裡的入口按鈕;要開回來,從 v4.29.0 的這個位置把「✍️ 代名詞變化練習」Section 貼回來即可。 */}
 
           <Section title="⚖️ ser / estar 練習">
             看句子選出正確的動詞變化,12 個選項(ser 6 個 + estar 6 個)一次練到「用哪個動詞」跟「主詞配哪個變位」。一輪 10 題,答錯的題目會在最後再出一次。
@@ -4447,7 +4422,7 @@ function SpanishVocab() {
           style={{
             minHeight: "100vh",
             background: "var(--c-bg)",
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -4456,10 +4431,10 @@ function SpanishVocab() {
           }}
         >
           <div style={{ background: "var(--c-surface)", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>
+            <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>
               ser / estar 練習結果
             </div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "var(--c-primaryDeep)", marginTop: "1rem" }}>
+            <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.6rem", color: "var(--c-primaryDeep)", marginTop: "1rem" }}>
               {seState.firstTry} / {total}
             </div>
             <div style={{ fontSize: "0.78rem", color: "var(--c-muted)", marginTop: "0.3rem" }}>第一次就答對 {pct}%</div>
@@ -4545,7 +4520,7 @@ function SpanishVocab() {
             border: `1.5px solid ${border}`,
             background: bg,
             color,
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
             fontWeight: 700,
             fontSize: "0.95rem",
             cursor: "pointer",
@@ -4565,7 +4540,7 @@ function SpanishVocab() {
     );
 
     return (
-      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "6rem" }}>
         <TopBar
           title="ser / estar 練習"
           onBack={() => {
@@ -4577,7 +4552,7 @@ function SpanishVocab() {
           <div style={{ fontSize: "0.75rem", color: "var(--c-muted2)", marginBottom: "0.6rem" }}>
             {q.retry ? "再試一次" : `第 ${Math.min(seState.qIndex + 1, total)} / ${total} 題`}
           </div>
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--c-ink)", lineHeight: 1.5 }}>
+          <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--c-ink)", lineHeight: 1.5 }}>
             {before}
             <span
               style={{
@@ -4670,7 +4645,7 @@ function SpanishVocab() {
           style={{
             minHeight: "100vh",
             background: "var(--c-bg)",
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -4679,8 +4654,8 @@ function SpanishVocab() {
           }}
         >
           <div style={{ background: "var(--c-surface)", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>{rp.title}結果</div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "var(--c-primaryDeep)", marginTop: "1rem" }}>
+            <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>{rp.title}結果</div>
+            <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.6rem", color: "var(--c-primaryDeep)", marginTop: "1rem" }}>
               {artState.firstTry} / {total}
             </div>
             <div style={{ fontSize: "0.78rem", color: "var(--c-muted)", marginTop: "0.3rem" }}>第一次就答對 {pct}%</div>
@@ -4696,7 +4671,7 @@ function SpanishVocab() {
                     <span style={{ flex: 1, height: "0.45rem", background: "var(--c-line)", borderRadius: "9999px", overflow: "hidden" }}>
                       <span style={{ display: "block", height: "100%", width: `${(byCat[c].ok / byCat[c].n) * 100}%`, background: byCat[c].ok === byCat[c].n ? "#7D9471" : "var(--c-primary)" }} />
                     </span>
-                    <span style={{ width: "2rem", textAlign: "right", fontFamily: "'IBM Plex Mono', monospace", color: "var(--c-muted)" }}>
+                    <span style={{ width: "2rem", textAlign: "right", fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", color: "var(--c-muted)" }}>
                       {byCat[c].ok}/{byCat[c].n}
                     </span>
                   </div>
@@ -4764,7 +4739,7 @@ function SpanishVocab() {
     const blankText = artState.showFeedback ? (q.answer === ARTICLE_NONE ? "∅" : q.answer) : "?";
 
     return (
-      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "6rem" }}>
         <TopBar title={rp.title} onBack={leave} />
         <div style={{ padding: "0 1.25rem" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.6rem" }}>
@@ -4776,7 +4751,7 @@ function SpanishVocab() {
           <div style={{ fontSize: "0.75rem", color: "var(--c-muted)", marginBottom: "0.3rem" }}>
             {q.type === "fill" ? "選出空格裡正確的答案" : q.type === "mean" ? "這句話是什麼意思?" : "這句話對嗎?"}
           </div>
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--c-ink)", lineHeight: 1.5 }}>
+          <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--c-ink)", lineHeight: 1.5 }}>
             {before}
             {q.type === "fill" && (
               <span
@@ -4821,7 +4796,7 @@ function SpanishVocab() {
                     border: `1.5px solid ${border}`,
                     background: bg,
                     color,
-                    fontFamily: q.type === "fill" && c !== ARTICLE_NONE ? "'IBM Plex Mono', monospace" : "'Inter', sans-serif",
+                    fontFamily: q.type === "fill" && c !== ARTICLE_NONE ? "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace" : "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
                     fontWeight: 700,
                     fontSize: "0.95rem",
                     cursor: "pointer",
@@ -4934,7 +4909,7 @@ function SpanishVocab() {
     // -----------------------------------------------------------------
     if (labStep === "pick") {
       return (
-        <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "3rem" }}>
+        <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
           <TopBar title="代名詞變化練習" onBack={() => setScreen("library")} />
           <div style={{ padding: "0 1.25rem" }}>
             <p style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginBottom: "0.8rem" }}>
@@ -4982,7 +4957,7 @@ function SpanishVocab() {
                     cursor: "pointer",
                   }}
                 >
-                  <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "0.9rem", color: "var(--c-ink)" }}>
+                  <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "0.9rem", color: "var(--c-ink)" }}>
                     {v.es}
                   </div>
                   <div style={{ fontSize: "0.68rem", color: "var(--c-muted)", marginTop: "0.1rem" }}>
@@ -5020,7 +4995,7 @@ function SpanishVocab() {
         setLabT1((prev) => ({ ...prev, qIndex: prev.qIndex + 1, selectedIndex: null, showFeedback: false }));
       };
       return (
-        <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
+        <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "6rem" }}>
           <TopBar title={`${labVerb.es} · 變化練習`} onBack={backToLabPick} />
           <div style={{ padding: "0 1.25rem" }}>
             <div style={{ fontSize: "0.75rem", color: "var(--c-muted2)", marginBottom: "0.6rem" }}>
@@ -5028,7 +5003,7 @@ function SpanishVocab() {
             </div>
             <div
               style={{
-                fontFamily: "'Fraunces', serif",
+                fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
                 fontWeight: 600,
                 fontSize: "1.3rem",
                 color: "var(--c-ink)",
@@ -5082,7 +5057,7 @@ function SpanishVocab() {
           style={{
             minHeight: "100vh",
             background: "var(--c-bg)",
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -5091,10 +5066,10 @@ function SpanishVocab() {
           }}
         >
           <div style={{ background: "var(--c-surface)", borderRadius: "1.2rem", padding: "2.2rem 1.6rem", width: "100%", maxWidth: "22rem", textAlign: "center" }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>
+            <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "1.3rem", color: "var(--c-ink)" }}>
               {labVerb.es} 練習結果
             </div>
-            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 700, fontSize: "1.6rem", color: "var(--c-primaryDeep)", marginTop: "1rem" }}>
+            <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.6rem", color: "var(--c-primaryDeep)", marginTop: "1rem" }}>
               {labT1.correct} / {labT1.questions.length}
             </div>
             <button
@@ -5146,7 +5121,7 @@ function SpanishVocab() {
         : 0;
 
       return (
-        <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', sans-serif", paddingBottom: "6rem" }}>
+        <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "6rem" }}>
           <TopBar
             title={`${labVerb.es} · ${labStep === "tier2" ? "所有格填空" : "所有格+疑問詞+間接受語"}`}
             onBack={backToLabPick}
@@ -5227,7 +5202,7 @@ function SpanishVocab() {
 
             {labStep === "tier3" && (
               <div style={{ marginTop: "1.4rem" }}>
-                <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.6rem" }}>
+                <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.6rem" }}>
                   ❓ 疑問詞練習
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
