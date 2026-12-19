@@ -1977,27 +1977,26 @@ function SpanishVocab() {
     return (
       <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <div style={{ padding: "2.25rem 1.5rem 1.25rem" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem" }}>
-              <BookOpenCheck size={22} color="var(--c-primary)" strokeWidth={2} />
-              <h1
-                style={{
-                  fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
-                  fontWeight: 600,
-                  fontSize: "1.2rem",
-                  lineHeight: 1.3,
-                  textWrap: "balance",
-                  color: "var(--c-ink)",
-                  letterSpacing: "-0.01em",
-                  margin: 0,
-                }}
-              >
-                西班牙文：
-                <br />
-                單字與文法小遊戲
-              </h1>
-            </div>
-            <div style={{ display: "flex", gap: "0.5rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+            <BookOpenCheck size={22} color="var(--c-primary)" strokeWidth={2} />
+            <h1
+              style={{
+                fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
+                fontWeight: 600,
+                fontSize: "1.2rem",
+                lineHeight: 1.3,
+                color: "var(--c-ink)",
+                letterSpacing: "-0.01em",
+                margin: 0,
+                whiteSpace: "nowrap",
+              }}
+            >
+              西班牙文：單字與文法小遊戲
+            </h1>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "0.8rem", gap: "0.5rem" }}>
+            <p style={{ color: "var(--c-muted2)", fontSize: "0.85rem", margin: 0 }}>選分級或主題,開始今天的練習</p>
+            <div style={{ display: "flex", gap: "0.5rem", flexShrink: 0 }}>
               {/* v4.20.0(改動G): 圖書館入口——刻意放在跟「關於本App」同一
                   排的獨立圖示按鈕,不是塞進分級/主題/錯題本那排 mode 分頁,
                   因為圖書館內容(字母/發音規則/代名詞參考)不是單字關卡,不
@@ -2061,9 +2060,6 @@ function SpanishVocab() {
               </button>
             </div>
           </div>
-          <p style={{ color: "var(--c-muted2)", fontSize: "0.85rem", marginTop: "0.35rem" }}>
-            選一個分級或主題,進入關卡地圖開始複習。
-          </p>
         </div>
 
         {/* v4.9.0 item③④: always-visible streak/points summary, tap to open
