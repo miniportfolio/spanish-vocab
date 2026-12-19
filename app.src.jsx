@@ -947,6 +947,7 @@ const ORIGINAL_ROLES = {
   blk1: "#E07A5F", blk2: "#7D9471", blk3: "#C49A3C", blk4: "#5C86A3",
   blk1Bg: "#FAE6DC", blk2Bg: "#E8EDE1", blk3Bg: "#F5EAD0", blk4Bg: "#E1EAF0",
   blk1Text: "#B85C2E", blk2Text: "#4F7A52", blk3Text: "#8A6A1E", blk4Text: "#3E6E8E",
+  blkLine: "transparent", blkBar: "5px",
 };
 
 // 在 bg 上挑對比最高的字色:優先用指定色,不夠 4.5 就改用白或文字色
@@ -956,7 +957,7 @@ function pickOn(pref, fill, text) {
   return cands.sort((a, b) => contrastRatio(b, fill) - contrastRatio(a, fill))[0];
 }
 
-function deriveRoles({ bg, surface, text, muted, primary, accent, onPrimary }) {
+function deriveRoles({ bg, surface, raised, text, muted, primary, accent, onPrimary, blocks }) {
   const mix = mixHex;
   const dark = hexLuminance(bg) < 0.2;
   // 灰色系(框線、虛線圈、次要字)在 v4.34.0 加深:框線比例拉高,次要字保證對比
@@ -976,7 +977,7 @@ function deriveRoles({ bg, surface, text, muted, primary, accent, onPrimary }) {
     primaryDeep: ensureContrast(mix(primary, text, 0.3), surface, text),
     primaryTint: mix(surface, primary, 0.17), primaryTint2: mix(surface, primary, 0.2),
     primaryLight: mix(surface, primary, 0.28), primaryLine: mix(surface, primary, 0.5),
-    ...blockRoles(surface, text, primary, dark),
+    ...blockRoles(surface, text, primary, dark, blocks, raised),
   };
 }
 
@@ -1003,15 +1004,21 @@ function hslToHex(h, s, l) {
   const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
   return "#" + [f(0), f(8), f(4)].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
 }
-function blockRoles(surface, text, primary, dark) {
-  const [h, s0] = hexToHsl(primary);
-  const s = Math.min(0.62, Math.max(0.42, s0));
-  const l = dark ? 0.62 : 0.45;
-  const bars = [primary, 95, 190, 285].map((x, i) => (i === 0 ? x : hslToHex(h + x, s, l)));
-  const t = dark ? 0.3 : 0.22;
-  const o = {};
+function blockRoles(surface, text, primary, dark, blocks, raised) {
+  let bars = blocks;
+  if (!bars) {
+    // 沒指定色塊顏色時:以主色為第一塊,鄰近色相(±30°、+60°)為其餘三塊
+    const [h, s0] = hexToHsl(primary);
+    const s = Math.min(0.55, Math.max(0.4, s0));
+    const l = dark ? 0.62 : 0.43;
+    bars = [primary, hslToHex(h - 30, s, l), hslToHex(h + 30, s, l), hslToHex(h + 60, s, l)];
+  }
+  // 淺色主題:色塊底是卡片色混入一點色條色。深色主題:四塊共用同一個「raised」底色,
+  // 只靠左邊細色條與標題字顏色區分,質感比較精緻、不花。
+  const o = { blkLine: dark ? mixHex(surface, text, 0.17) : "transparent", blkBar: dark ? "3px" : "5px" };
+  const darkBase = raised || mixHex(surface, text, 0.08);
   bars.forEach((c, i) => {
-    const bgc = mixHex(surface, c, t);
+    const bgc = dark ? darkBase : mixHex(surface, c, 0.2);
     o[`blk${i + 1}`] = c;
     o[`blk${i + 1}Bg`] = bgc;
     o[`blk${i + 1}Text`] = ensureContrast(c, bgc, text, 4.5);
@@ -1021,14 +1028,14 @@ function blockRoles(surface, text, primary, dark) {
 
 const COLOR_THEME_LIST = [
   { key: "original", name: "原本米色", mood: "溫暖", roles: { ...ORIGINAL_ROLES, dark: false } },
-  { key: "botanical", name: "憂鬱植物藍", mood: "沉靜", roles: deriveRoles({ bg: "#E8EEEE", surface: "#F6F8F8", text: "#283C43", muted: "#5C6C71", primary: "#1D6C98", accent: "#89B8CD", onPrimary: "#FFFFFF" }) },
-  { key: "mist", name: "薄霧綠", mood: "清新", roles: deriveRoles({ bg: "#D0EBE0", surface: "#ECF7F3", text: "#0E3E1E", muted: "#436D53", primary: "#008C6A", accent: "#7AC4AD", onPrimary: "#FFFFFF" }) },
-  { key: "retro", name: "復古紅藍", mood: "復古", roles: deriveRoles({ bg: "#F9E6DA", surface: "#FDF5F0", text: "#2C3F2C", muted: "#606A59", primary: "#D03642", accent: "#314A8C", onPrimary: "#FFFFFF" }) },
-  { key: "raspberry", name: "覆盆莓塔", mood: "甜點", roles: deriveRoles({ bg: "#E9E2BA", surface: "#F5F1DA", text: "#3B3857", muted: "#6F6A70", primary: "#9C1A28", accent: "#747AA8", onPrimary: "#FFFFFF" }) },
-  { key: "western", name: "西部風格", mood: "質樸", roles: deriveRoles({ bg: "#EAE8E0", surface: "#F7F6F3", text: "#35140D", muted: "#77625A", primary: "#A46843", accent: "#BE8E63", onPrimary: "#FFFFFF" }) },
-  { key: "tundra", name: "老虎與苔原", mood: "溫柔", roles: deriveRoles({ bg: "#EFDDBE", surface: "#F9F0DE", text: "#614322", muted: "#7F623F", primary: "#6D8DB7", accent: "#9FA2AC", onPrimary: "#FFFFFF" }) },
-  { key: "inkgold", name: "墨藍金箔", mood: "典雅", roles: deriveRoles({ bg: "#0F1B2D", surface: "#172A44", text: "#F3EEE2", muted: "#9AA6B8", primary: "#E0B45A", accent: "#E86A4F", onPrimary: "#0F1B2D" }) },
-  { key: "harbor", name: "地中海的船舶", mood: "深邃", roles: deriveRoles({ bg: "#0A142A", surface: "#1B2439", text: "#FEE2BF", muted: "#9C9083", primary: "#57CAEA", accent: "#395B7E", onPrimary: "#0A142A" }) },
+  { key: "botanical", name: "憂鬱植物藍", mood: "沉靜", roles: deriveRoles({ bg: "#E8EEEE", surface: "#F6F8F8", text: "#283C43", muted: "#5C6C71", primary: "#1D6C98", accent: "#89B8CD", onPrimary: "#FFFFFF" , blocks: ["#1D6C98", "#5B6FB0", "#3E8F95", "#7A8FA3"]}) },
+  { key: "mist", name: "薄霧綠", mood: "清新", roles: deriveRoles({ bg: "#D0EBE0", surface: "#ECF7F3", text: "#0E3E1E", muted: "#436D53", primary: "#008C6A", accent: "#7AC4AD", onPrimary: "#FFFFFF" , blocks: ["#008C6A", "#2FB5B0", "#8CC152", "#5AA7D6"]}) },
+  { key: "retro", name: "復古紅藍", mood: "復古", roles: deriveRoles({ bg: "#F9E6DA", surface: "#FDF5F0", text: "#2C3F2C", muted: "#606A59", primary: "#D03642", accent: "#314A8C", onPrimary: "#FFFFFF" , blocks: ["#D03642", "#D9A02E", "#2F7A78", "#3F4F8C"]}) },
+  { key: "raspberry", name: "覆盆莓塔", mood: "甜點", roles: deriveRoles({ bg: "#E9E2BA", surface: "#F5F1DA", text: "#3B3857", muted: "#6F6A70", primary: "#9C1A28", accent: "#747AA8", onPrimary: "#FFFFFF" , blocks: ["#9C1A28", "#3F55B0", "#E0A81A", "#7B4FA8"]}) },
+  { key: "western", name: "西部風格", mood: "質樸", roles: deriveRoles({ bg: "#EAE8E0", surface: "#F7F6F3", text: "#35140D", muted: "#77625A", primary: "#A46843", accent: "#BE8E63", onPrimary: "#FFFFFF" , blocks: ["#A46843", "#8E8A72", "#C48F5A", "#6E4630"]}) },
+  { key: "tundra", name: "老虎與苔原", mood: "溫柔", roles: deriveRoles({ bg: "#EFDDBE", surface: "#F9F0DE", text: "#614322", muted: "#7F623F", primary: "#6D8DB7", accent: "#9FA2AC", onPrimary: "#FFFFFF" , blocks: ["#6D8DB7", "#B8883A", "#A16F39", "#8A8D99"]}) },
+  { key: "inkgold", name: "墨藍金箔", mood: "典雅", roles: deriveRoles({ bg: "#0F1B2D", surface: "#172A44", text: "#F3EEE2", muted: "#9AA6B8", primary: "#E0B45A", accent: "#E86A4F", onPrimary: "#0F1B2D" , raised: "#22385A", blocks: ["#E0B45A", "#9AA6B8", "#E86A4F", "#C9B58A"]}) },
+  { key: "harbor", name: "地中海的船舶", mood: "深邃", roles: deriveRoles({ bg: "#0A142A", surface: "#1B2439", text: "#FEE2BF", muted: "#9C9083", primary: "#57CAEA", accent: "#395B7E", onPrimary: "#0A142A" , raised: "#2C3548", blocks: ["#57CAEA", "#FCB65E", "#6F9FC8", "#D9BE9A"]}) },
 ];
 
 function applyColorTheme(key) {
@@ -2759,7 +2766,7 @@ function SpanishVocab() {
                 <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--c-ink)", marginBottom: "0.7rem" }}>學習歷程</div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.5rem" }}>
                   {tiles.map((t, i) => (
-                    <div key={t.l} style={{ background: `var(--c-blk${(i % 4) + 1}Bg)`, boxShadow: `inset 0 4px 0 var(--c-blk${(i % 4) + 1})`, borderRadius: "0.7rem", padding: "0.85rem 0.4rem 0.6rem", textAlign: "center" }}>
+                    <div key={t.l} style={{ background: `var(--c-blk${(i % 4) + 1}Bg)`, boxShadow: `inset 0 4px 0 var(--c-blk${(i % 4) + 1})`, border: "1px solid var(--c-blkLine)", borderRadius: "0.7rem", padding: "0.85rem 0.4rem 0.6rem", textAlign: "center" }}>
                       <div style={{ color: `var(--c-blk${(i % 4) + 1}Text)`, fontWeight: 700 }}>
                         <span style={{ fontSize: "1.25rem" }}>{t.v}</span>
                         <span style={{ fontSize: "0.7rem", marginLeft: "0.15rem", fontWeight: 500 }}>{t.u}</span>
@@ -4223,7 +4230,8 @@ function SpanishVocab() {
               key={i}
               style={{
                 background: `var(--c-blk${n}Bg)`,
-                boxShadow: `inset 5px 0 0 var(--c-blk${n})`,
+                boxShadow: `inset var(--c-blkBar) 0 0 var(--c-blk${n})`,
+                border: "1px solid var(--c-blkLine)",
                 borderRadius: "0.75rem",
                 padding: "0.8rem 0.9rem 0.8rem 1.15rem",
               }}
