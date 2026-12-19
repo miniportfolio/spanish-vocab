@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "西文單字學習",
-  "short_name": "西文單字",
+  "name": "西班牙文：單字與文法小遊戲",
+  "short_name": "西文單字文法",
   "description": "西班牙文單字與文法學習 App，支援分級與主題式學習、間隔複習排程",
   "start_url": "./index.html",
   "scope": "./",

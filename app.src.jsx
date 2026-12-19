@@ -128,6 +128,17 @@ const Lock = (props) =>
     React.createElement("path", { d: "M7 11V7a5 5 0 0 1 10 0v4" })
   );
 
+// v4.32.0: 「遊戲區」入口用的遊戲手把線條圖示
+const IconGamepad = (props) =>
+  React.createElement(
+    Icon,
+    props,
+    React.createElement("path", { d: "M6 11h4 M8 9v4" }),
+    React.createElement("line", { x1: 15, y1: 12, x2: 15.01, y2: 12 }),
+    React.createElement("line", { x1: 18, y1: 10, x2: 18.01, y2: 10 }),
+    React.createElement("path", { d: "M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.6 7.2a2.5 2.5 0 0 0 4.2 2.3L7.8 15h8.4l2.4 2.7a2.5 2.5 0 0 0 4.2-2.3l-1.6-7.2A4 4 0 0 0 17.3 5z" })
+  );
+
 // v4.20.0(改動G): 「圖書館」大單元的導覽用圖示(單純開書造型，跟標題用的
 // BookOpenCheck 區分開來，避免兩個按鈕視覺太像)。
 const BookOpen = (props) =>
@@ -919,16 +930,26 @@ const ORIGINAL_ROLES = {
   primaryTint: "#FBEDE3", primaryTint2: "#FBEFE4", primaryLight: "#F5E0D0", primaryLine: "#F0C4A8",
 };
 
+// 在 bg 上挑對比最高的字色:優先用指定色,不夠 4.5 就改用白或文字色
+function pickOn(pref, fill, text) {
+  if (contrastRatio(pref, fill) >= 4.5) return pref;
+  const cands = ["#FFFFFF", text, "#111111"];
+  return cands.sort((a, b) => contrastRatio(b, fill) - contrastRatio(a, fill))[0];
+}
+
 function deriveRoles({ bg, surface, text, muted, primary, accent, onPrimary }) {
   const mix = mixHex;
+  const dark = hexLuminance(bg) < 0.2;
   return {
+    dark,
     bg, surface,
     surface2: mix(surface, text, 0.07), soft: mix(bg, primary, 0.08), soft2: mix(bg, accent, 0.12),
     line: mix(surface, text, 0.1), line2: mix(surface, text, 0.12), line3: mix(surface, text, 0.17),
     border: mix(surface, text, 0.2), dashed: mix(surface, text, 0.35),
     ink: text, ink2: mix(text, muted, 0.3), ink3: mix(text, muted, 0.45),
     muted: ensureContrast(muted, bg, text), muted2: mix(muted, bg, 0.25), faint: mix(muted, bg, 0.5),
-    onInk: mix(surface, "#FFFFFF", 0.5), onFill: onPrimary,
+    // 放在 ink(文字色)底上的字:深色主題 ink 是亮色,所以要用深的 bg
+    onInk: dark ? bg : mix(surface, "#FFFFFF", 0.5), onFill: pickOn(onPrimary, primary, text),
     primary,
     primaryText: ensureContrast(mix(primary, text, 0.2), bg, text),
     primaryDeep: ensureContrast(mix(primary, text, 0.3), surface, text),
@@ -937,10 +958,17 @@ function deriveRoles({ bg, surface, text, muted, primary, accent, onPrimary }) {
   };
 }
 
+// mood:設定頁顯示的心情標籤。group:light/dark 只影響設定頁分組。
 const COLOR_THEME_LIST = [
-  { key: "original", name: "原本米色", roles: ORIGINAL_ROLES },
-  { key: "matcha", name: "抹茶和紙", roles: deriveRoles({ bg: "#F3EFE4", surface: "#FBF9F3", text: "#2B2A26", muted: "#8A8577", primary: "#5A7D4E", accent: "#C8553D", onPrimary: "#FFFFFF" }) },
-  { key: "swiss", name: "瑞士海報", roles: deriveRoles({ bg: "#FFFFFF", surface: "#F2F2F2", text: "#111111", muted: "#6B6B6B", primary: "#E3241B", accent: "#1F4FD8", onPrimary: "#FFFFFF" }) },
+  { key: "original", name: "原本米色", mood: "溫暖", roles: { ...ORIGINAL_ROLES, dark: false } },
+  { key: "botanical", name: "憂鬱植物藍", mood: "沉靜", roles: deriveRoles({ bg: "#E8EEEE", surface: "#F6F8F8", text: "#283C43", muted: "#5C6C71", primary: "#1D6C98", accent: "#89B8CD", onPrimary: "#FFFFFF" }) },
+  { key: "mist", name: "薄霧綠", mood: "清新", roles: deriveRoles({ bg: "#D0EBE0", surface: "#ECF7F3", text: "#0E3E1E", muted: "#436D53", primary: "#008C6A", accent: "#7AC4AD", onPrimary: "#FFFFFF" }) },
+  { key: "retro", name: "復古紅藍", mood: "復古", roles: deriveRoles({ bg: "#F9E6DA", surface: "#FDF5F0", text: "#2C3F2C", muted: "#606A59", primary: "#D03642", accent: "#314A8C", onPrimary: "#FFFFFF" }) },
+  { key: "raspberry", name: "覆盆莓塔", mood: "甜點", roles: deriveRoles({ bg: "#F8EEB3", surface: "#FCF8E1", text: "#3B3857", muted: "#6F6A70", primary: "#9C1A28", accent: "#747AA8", onPrimary: "#FFFFFF" }) },
+  { key: "western", name: "西部風格", mood: "質樸", roles: deriveRoles({ bg: "#EAE8E0", surface: "#F7F6F3", text: "#35140D", muted: "#77625A", primary: "#A46843", accent: "#BE8E63", onPrimary: "#FFFFFF" }) },
+  { key: "tundra", name: "老虎與苔原", mood: "溫柔", roles: deriveRoles({ bg: "#FFE6B9", surface: "#FFF5E3", text: "#614322", muted: "#7F623F", primary: "#6D8DB7", accent: "#9FA2AC", onPrimary: "#FFFFFF" }) },
+  { key: "inkgold", name: "墨藍金箔", mood: "典雅", roles: deriveRoles({ bg: "#0F1B2D", surface: "#172A44", text: "#F3EEE2", muted: "#9AA6B8", primary: "#E0B45A", accent: "#E86A4F", onPrimary: "#0F1B2D" }) },
+  { key: "harbor", name: "地中海的船舶", mood: "深邃", roles: deriveRoles({ bg: "#0A142A", surface: "#1B2439", text: "#FEE2BF", muted: "#9C9083", primary: "#57CAEA", accent: "#395B7E", onPrimary: "#0A142A" }) },
 ];
 
 function applyColorTheme(key) {
@@ -948,6 +976,7 @@ function applyColorTheme(key) {
   const root = document.documentElement;
   Object.entries(theme.roles).forEach(([role, value]) => root.style.setProperty(`--c-${role}`, value));
   document.body && (document.body.style.background = theme.roles.bg);
+  root.style.colorScheme = theme.roles.dark ? "dark" : "light";
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", theme.roles.bg);
   try {
@@ -1948,23 +1977,26 @@ function SpanishVocab() {
     return (
       <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <div style={{ padding: "2.25rem 1.5rem 1.25rem" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem" }}>
-              <BookOpenCheck size={22} color="var(--c-primary)" strokeWidth={2} />
-              <h1
-                style={{
-                  fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
-                  fontWeight: 600,
-                  fontSize: "1.6rem",
-                  color: "var(--c-ink)",
-                  letterSpacing: "-0.01em",
-                  margin: 0,
-                }}
-              >
-                西文單字學習
-              </h1>
-            </div>
-            <div style={{ display: "flex", gap: "0.5rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+            <BookOpenCheck size={22} color="var(--c-primary)" strokeWidth={2} />
+            <h1
+              style={{
+                fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
+                fontWeight: 600,
+                fontSize: "1.2rem",
+                lineHeight: 1.3,
+                color: "var(--c-ink)",
+                letterSpacing: "-0.01em",
+                margin: 0,
+                whiteSpace: "nowrap",
+              }}
+            >
+              西班牙文：單字與文法小遊戲
+            </h1>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "0.8rem", gap: "0.5rem" }}>
+            <p style={{ color: "var(--c-muted2)", fontSize: "0.85rem", margin: 0 }}>選分級或主題,開始今天的練習</p>
+            <div style={{ display: "flex", gap: "0.5rem", flexShrink: 0 }}>
               {/* v4.20.0(改動G): 圖書館入口——刻意放在跟「關於本App」同一
                   排的獨立圖示按鈕,不是塞進分級/主題/錯題本那排 mode 分頁,
                   因為圖書館內容(字母/發音規則/代名詞參考)不是單字關卡,不
@@ -1989,6 +2021,25 @@ function SpanishVocab() {
                 <BookOpen size={16} />
               </button>
               <button
+                onClick={() => setScreen("games")}
+                aria-label="遊戲區"
+                style={{
+                  background: "var(--c-surface)",
+                  border: "1px solid var(--c-line)",
+                  borderRadius: "9999px",
+                  width: "2.1rem",
+                  height: "2.1rem",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "var(--c-muted)",
+                  cursor: "pointer",
+                  flexShrink: 0,
+                }}
+              >
+                <IconGamepad size={16} />
+              </button>
+              <button
                 onClick={() => setScreen("info")}
                 aria-label="關於本 App"
                 style={{
@@ -2009,9 +2060,6 @@ function SpanishVocab() {
               </button>
             </div>
           </div>
-          <p style={{ color: "var(--c-muted2)", fontSize: "0.85rem", marginTop: "0.35rem" }}>
-            選一個分級或主題,進入關卡地圖開始複習。
-          </p>
         </div>
 
         {/* v4.9.0 item③④: always-visible streak/points summary, tap to open
@@ -3534,7 +3582,7 @@ function SpanishVocab() {
                 borderRadius: "0.75rem",
                 border: "none",
                 background: quizState._wasCorrect ? "#7D9471" : "#C0392B",
-                color: "var(--c-onFill)",
+                color: "#FFFFFF",
                 fontWeight: 700,
                 cursor: "pointer",
                 display: "flex",
@@ -3568,7 +3616,7 @@ function SpanishVocab() {
 
     const cardStyleFor = (matched, wrong, selected) => {
       if (matched) return { bg: "#7D9471", border: "#5B7F5A", color: "var(--c-onFill)" };
-      if (wrong) return { bg: "#C0392B", border: "#96291D", color: "var(--c-onFill)" };
+      if (wrong) return { bg: "#C0392B", border: "#96291D", color: "#FFFFFF" };
       if (selected) return { bg: "var(--c-primaryTint)", border: "var(--c-primary)", color: "var(--c-primaryDeep)" };
       return { bg: "var(--c-surface)", border: "var(--c-line)", color: "var(--c-ink)" };
     };
@@ -3793,44 +3841,51 @@ function SpanishVocab() {
       <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="關於本 App" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
-          <Section title="🎨 配色">
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.55rem", marginTop: "0.8rem" }}>
-              {COLOR_THEME_LIST.map((t) => {
-                const on = t.key === colorTheme;
-                return (
-                  <button
-                    key={t.key}
-                    onClick={() => setColorTheme(applyColorTheme(t.key))}
-                    aria-pressed={on}
-                    style={{
-                      padding: "0.55rem 0.4rem 0.5rem",
-                      borderRadius: "0.75rem",
-                      border: on ? `2px solid ${t.roles.ink}` : `1px solid ${t.roles.line}`,
-                      background: t.roles.bg,
-                      cursor: "pointer",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      gap: "0.4rem",
-                    }}
-                  >
-                    <span style={{ display: "flex", width: "100%", height: "1.6rem", borderRadius: "0.45rem", overflow: "hidden", border: `1px solid ${t.roles.line}` }}>
-                      <span style={{ flex: 2, background: t.roles.surface }} />
-                      <span style={{ flex: 1, background: t.roles.primary }} />
-                      <span style={{ flex: 1, background: t.roles.ink }} />
-                    </span>
-                    <span style={{ fontSize: "0.72rem", fontWeight: on ? 700 : 500, color: t.roles.ink }}>
-                      {on ? "✓ " : ""}
-                      {t.name}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+          <Section title="🎨 配色・選一個今天的心情">
+            {[{ label: "淺色", dark: false }, { label: "深色", dark: true }].map((grp) => (
+              <div key={grp.label}>
+                <div style={{ fontSize: "0.72rem", color: "var(--c-muted)", margin: "0.9rem 0 0.4rem" }}>{grp.label}</div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.55rem" }}>
+                  {COLOR_THEME_LIST.filter((t) => !!t.roles.dark === grp.dark).map((t) => {
+                    const on = t.key === colorTheme;
+                    return (
+                      <button
+                        key={t.key}
+                        onClick={() => setColorTheme(applyColorTheme(t.key))}
+                        aria-pressed={on}
+                        style={{
+                          padding: "0.55rem 0.4rem 0.5rem",
+                          borderRadius: "0.75rem",
+                          border: on ? `2px solid ${t.roles.ink}` : `1px solid ${t.roles.line}`,
+                          background: t.roles.bg,
+                          cursor: "pointer",
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          gap: "0.35rem",
+                        }}
+                      >
+                        <span style={{ display: "flex", width: "100%", height: "1.6rem", borderRadius: "0.45rem", overflow: "hidden", border: `1px solid ${t.roles.line}` }}>
+                          <span style={{ flex: 2, background: t.roles.surface }} />
+                          <span style={{ flex: 1, background: t.roles.primary }} />
+                          <span style={{ flex: 1, background: t.roles.primaryLight }} />
+                          <span style={{ flex: 1, background: t.roles.ink }} />
+                        </span>
+                        <span style={{ fontSize: "0.72rem", fontWeight: on ? 700 : 500, color: t.roles.ink, textAlign: "center", lineHeight: 1.25 }}>
+                          {on ? "✓ " : ""}
+                          {t.name}
+                        </span>
+                        <span style={{ fontSize: "0.65rem", color: t.roles.muted }}>{t.mood}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </Section>
 
           <Section title="📖 這是什麼">
-            西文單字學習是一款單頁、純前端的西班牙文單字練習 App。透過「分級(CEFR
+            「西班牙文：單字與文法小遊戲」是一款單頁、純前端的西班牙文單字與文法練習 App。透過「分級(CEFR
             A1–B2)」與「主題」兩種角度收錄單字,每 10 個字一個小關卡,搭配學習卡片與多種測驗題型(中譯西、西譯中、聽音辨義、拼寫、陰陽性判斷),
             幫助你循序漸進地記憶單字。
           </Section>
@@ -3885,7 +3940,11 @@ function SpanishVocab() {
           </Section>
 
           <Section title="📚 圖書館">
-            點頂部書本圖示可以打開「圖書館」,裡面是字母表、發音規則、人稱代名詞/所有格/反身代名詞/疑問詞的參考表,以及 ser 與 estar、反身動詞、職業與工作等文法規則卡。「ser / estar 練習」每輪 10 題,從 12 個 ser/estar 變化中選出正確的一個,每天第一次完成拿 10 點。
+            點頂部書本圖示可以打開「圖書館」,裡面是字母表、發音規則、人稱代名詞/所有格/反身代名詞/疑問詞的參考表,以及 ser 與 estar、反身動詞、職業與工作等文法規則卡。
+          </Section>
+
+          <Section title="🎮 遊戲區">
+            點頂部手把圖示可以打開「遊戲區」,裡面是 ser / estar、冠詞、一致性、反身動詞四個練習。每輪 10 題,答錯的題目會在最後再出一次,每個練習每天第一次完成拿 10 點。
           </Section>
 
           <Section title="💾 資料儲存">
@@ -4307,6 +4366,32 @@ function SpanishVocab() {
           {/* v4.30.0: 代名詞變化練習先隱藏(上架前)。練習本身的程式碼還在(screen === "pronounLab"),
               只拿掉這裡的入口按鈕;要開回來,從 v4.29.0 的這個位置把「✍️ 代名詞變化練習」Section 貼回來即可。 */}
 
+        </div>
+      </div>
+    );
+  }
+
+
+  // ---------------------------------------------------------------------
+  // Screen: GAMES 遊戲區 (v4.32.0)
+  // 從「圖書館」搬出來的練習小遊戲(ser/estar、冠詞、一致性、反身動詞)。圖書館保留
+  // 純參考內容;之後新增的小遊戲都加在這一頁。
+  // ---------------------------------------------------------------------
+  if (screen === "games") {
+    const Section = ({ title, children }) => (
+      <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" }}>
+        {title && (
+          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.5rem" }}>
+            {title}
+          </div>
+        )}
+        <div style={{ fontSize: "0.8rem", color: "var(--c-ink2)", lineHeight: 1.75 }}>{children}</div>
+      </div>
+    );
+    return (
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
+        <TopBar title="遊戲區" onBack={backToMap} />
+        <div style={{ padding: "0 1.25rem" }}>
           <Section title="⚖️ ser / estar 練習">
             看句子選出正確的動詞變化,12 個選項(ser 6 個 + estar 6 個)一次練到「用哪個動詞」跟「主詞配哪個變位」。一輪 10 題,答錯的題目會在最後再出一次。
             {serEstarDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_SER_ESTAR} 點。`}
@@ -4450,11 +4535,11 @@ function SpanishVocab() {
             <button
               onClick={() => {
                 setSeState(null);
-                setScreen("library");
+                setScreen("games");
               }}
               style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-muted)", fontWeight: 600, cursor: "pointer" }}
             >
-              回圖書館
+              回遊戲區
             </button>
           </div>
         </div>
@@ -4508,7 +4593,7 @@ function SpanishVocab() {
         } else if (form === seState.selected) {
           bg = "#C0392B";
           border = "#96291D";
-          color = "var(--c-bg)";
+          color = "#FFFFFF";
         }
       }
       return (
@@ -4545,7 +4630,7 @@ function SpanishVocab() {
           title="ser / estar 練習"
           onBack={() => {
             setSeState(null);
-            setScreen("library");
+            setScreen("games");
           }}
         />
         <div style={{ padding: "0 1.25rem" }}>
@@ -4629,7 +4714,7 @@ function SpanishVocab() {
     const done = artState.qIndex >= artState.queue.length;
     const leave = () => {
       setArtState(null);
-      setScreen("library");
+      setScreen("games");
     };
 
     if (done) {
@@ -4687,7 +4772,7 @@ function SpanishVocab() {
               onClick={leave}
               style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-muted)", fontWeight: 600, cursor: "pointer" }}
             >
-              回圖書館
+              回遊戲區
             </button>
           </div>
         </div>
@@ -4783,7 +4868,7 @@ function SpanishVocab() {
                 } else if (c === artState.selected) {
                   bg = "#C0392B";
                   border = "#96291D";
-                  color = "var(--c-bg)";
+                  color = "#FFFFFF";
                 }
               }
               return (
@@ -4910,7 +4995,7 @@ function SpanishVocab() {
     if (labStep === "pick") {
       return (
         <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
-          <TopBar title="代名詞變化練習" onBack={() => setScreen("library")} />
+          <TopBar title="代名詞變化練習" onBack={() => setScreen("games")} />
           <div style={{ padding: "0 1.25rem" }}>
             <p style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginBottom: "0.8rem" }}>
               先選一層,再選一個動詞開始練習。
@@ -5282,7 +5367,7 @@ function OptionButton({ children, onClick, showState, isCorrect, isSelected }) {
     } else if (isSelected) {
       bg = "#C0392B";
       border = "#96291D";
-      color = "var(--c-bg)";
+      color = "#FFFFFF";
     }
   }
   return (
