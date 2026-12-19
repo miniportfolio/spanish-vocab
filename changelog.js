@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.33.0";
+const APP_VERSION = "v4.34.0";
 const APP_UPDATED = "2026-12-19";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.34.0",
+    date: "2026-12-19",
+    notes: "【配色可讀性調整】①灰色框線、虛線圈、次要文字(含深色主題的「未挑戰」)全面加深。②連續打卡、目前點數、自動打卡提示等淡底色加深。③圖書館色塊與學習歷程改成四種色相明顯不同的顏色,標題與數字用同色系的深色字。④覆盆莓塔、老虎與苔原的黃底降低亮度,不再刺眼。",
+  },
   {
     version: "v4.33.0",
     date: "2026-12-19",

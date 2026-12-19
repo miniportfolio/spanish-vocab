@@ -946,6 +946,7 @@ const ORIGINAL_ROLES = {
   // v4.33.0: 內容色塊(圖書館/學習歷程)。blk1~4 是色條,blk1Bg~blk4Bg 是對應的淡底色
   blk1: "#E07A5F", blk2: "#7D9471", blk3: "#C49A3C", blk4: "#5C86A3",
   blk1Bg: "#FAE6DC", blk2Bg: "#E8EDE1", blk3Bg: "#F5EAD0", blk4Bg: "#E1EAF0",
+  blk1Text: "#B85C2E", blk2Text: "#4F7A52", blk3Text: "#8A6A1E", blk4Text: "#3E6E8E",
 };
 
 // 在 bg 上挑對比最高的字色:優先用指定色,不夠 4.5 就改用白或文字色
@@ -958,46 +959,74 @@ function pickOn(pref, fill, text) {
 function deriveRoles({ bg, surface, text, muted, primary, accent, onPrimary }) {
   const mix = mixHex;
   const dark = hexLuminance(bg) < 0.2;
+  // 灰色系(框線、虛線圈、次要字)在 v4.34.0 加深:框線比例拉高,次要字保證對比
+  const m2 = ensureContrast(mix(muted, bg, 0.12), bg, text, 4.2);
   return {
     dark,
     bg, surface,
-    surface2: mix(surface, text, 0.07), soft: mix(bg, primary, 0.08), soft2: mix(bg, accent, 0.12),
-    line: mix(surface, text, 0.1), line2: mix(surface, text, 0.12), line3: mix(surface, text, 0.17),
-    border: mix(surface, text, 0.2), dashed: mix(surface, text, 0.35),
+    surface2: mix(surface, text, 0.1), soft: mix(bg, primary, 0.13), soft2: mix(bg, accent, 0.2),
+    line: mix(surface, text, 0.17), line2: mix(surface, text, 0.2), line3: mix(surface, text, 0.25),
+    border: mix(surface, text, 0.32), dashed: mix(surface, text, 0.5),
     ink: text, ink2: mix(text, muted, 0.3), ink3: mix(text, muted, 0.45),
-    muted: ensureContrast(muted, bg, text), muted2: mix(muted, bg, 0.25), faint: mix(muted, bg, 0.5),
+    muted: ensureContrast(muted, bg, text, 5), muted2: m2, faint: ensureContrast(mix(muted, bg, 0.35), bg, text, 3.2),
     // 放在 ink(文字色)底上的字:深色主題 ink 是亮色,所以要用深的 bg
     onInk: dark ? bg : mix(surface, "#FFFFFF", 0.5), onFill: pickOn(onPrimary, primary, text),
     primary,
     primaryText: ensureContrast(mix(primary, text, 0.2), bg, text),
     primaryDeep: ensureContrast(mix(primary, text, 0.3), surface, text),
-    primaryTint: mix(surface, primary, 0.1), primaryTint2: mix(surface, primary, 0.08),
-    primaryLight: mix(surface, primary, 0.18), primaryLine: mix(surface, primary, 0.4),
-    ...blockRoles(surface, text, primary, accent, dark),
+    primaryTint: mix(surface, primary, 0.17), primaryTint2: mix(surface, primary, 0.2),
+    primaryLight: mix(surface, primary, 0.28), primaryLine: mix(surface, primary, 0.5),
+    ...blockRoles(surface, text, primary, dark),
   };
 }
 
-// 四個內容色塊:主色、點綴色、兩者之間、點綴色往文字色偏。淡底色是卡片色混入色條色。
-function blockRoles(surface, text, primary, accent, dark) {
-  const bars = [primary, accent, mixHex(primary, accent, 0.5), mixHex(accent, text, 0.45)];
-  const t = dark ? 0.24 : 0.17;
+// 四個內容色塊(圖書館、學習歷程):以主色為第一塊,其餘三塊把色相各轉 95°,
+// 飽和度與明度固定在好讀的範圍,四塊一眼分得開。淡底色是卡片色混入色條色,
+// blkNText 是「在淡底色上對比夠」的深色版,用在數字與標題。
+function hexToHsl(h) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  const l = (mx + mn) / 2;
+  let hh = 0, ss = 0;
+  if (mx !== mn) {
+    const d = mx - mn;
+    ss = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+    hh = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    hh *= 60;
+  }
+  return [hh, ss, l];
+}
+function hslToHex(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  const k = (n) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return "#" + [f(0), f(8), f(4)].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+function blockRoles(surface, text, primary, dark) {
+  const [h, s0] = hexToHsl(primary);
+  const s = Math.min(0.62, Math.max(0.42, s0));
+  const l = dark ? 0.62 : 0.45;
+  const bars = [primary, 95, 190, 285].map((x, i) => (i === 0 ? x : hslToHex(h + x, s, l)));
+  const t = dark ? 0.3 : 0.22;
   const o = {};
   bars.forEach((c, i) => {
+    const bgc = mixHex(surface, c, t);
     o[`blk${i + 1}`] = c;
-    o[`blk${i + 1}Bg`] = mixHex(surface, c, t);
+    o[`blk${i + 1}Bg`] = bgc;
+    o[`blk${i + 1}Text`] = ensureContrast(c, bgc, text, 4.5);
   });
   return o;
 }
 
-// mood:設定頁顯示的心情標籤。group:light/dark 只影響設定頁分組。
 const COLOR_THEME_LIST = [
   { key: "original", name: "原本米色", mood: "溫暖", roles: { ...ORIGINAL_ROLES, dark: false } },
   { key: "botanical", name: "憂鬱植物藍", mood: "沉靜", roles: deriveRoles({ bg: "#E8EEEE", surface: "#F6F8F8", text: "#283C43", muted: "#5C6C71", primary: "#1D6C98", accent: "#89B8CD", onPrimary: "#FFFFFF" }) },
   { key: "mist", name: "薄霧綠", mood: "清新", roles: deriveRoles({ bg: "#D0EBE0", surface: "#ECF7F3", text: "#0E3E1E", muted: "#436D53", primary: "#008C6A", accent: "#7AC4AD", onPrimary: "#FFFFFF" }) },
   { key: "retro", name: "復古紅藍", mood: "復古", roles: deriveRoles({ bg: "#F9E6DA", surface: "#FDF5F0", text: "#2C3F2C", muted: "#606A59", primary: "#D03642", accent: "#314A8C", onPrimary: "#FFFFFF" }) },
-  { key: "raspberry", name: "覆盆莓塔", mood: "甜點", roles: deriveRoles({ bg: "#F8EEB3", surface: "#FCF8E1", text: "#3B3857", muted: "#6F6A70", primary: "#9C1A28", accent: "#747AA8", onPrimary: "#FFFFFF" }) },
+  { key: "raspberry", name: "覆盆莓塔", mood: "甜點", roles: deriveRoles({ bg: "#E9E2BA", surface: "#F5F1DA", text: "#3B3857", muted: "#6F6A70", primary: "#9C1A28", accent: "#747AA8", onPrimary: "#FFFFFF" }) },
   { key: "western", name: "西部風格", mood: "質樸", roles: deriveRoles({ bg: "#EAE8E0", surface: "#F7F6F3", text: "#35140D", muted: "#77625A", primary: "#A46843", accent: "#BE8E63", onPrimary: "#FFFFFF" }) },
-  { key: "tundra", name: "老虎與苔原", mood: "溫柔", roles: deriveRoles({ bg: "#FFE6B9", surface: "#FFF5E3", text: "#614322", muted: "#7F623F", primary: "#6D8DB7", accent: "#9FA2AC", onPrimary: "#FFFFFF" }) },
+  { key: "tundra", name: "老虎與苔原", mood: "溫柔", roles: deriveRoles({ bg: "#EFDDBE", surface: "#F9F0DE", text: "#614322", muted: "#7F623F", primary: "#6D8DB7", accent: "#9FA2AC", onPrimary: "#FFFFFF" }) },
   { key: "inkgold", name: "墨藍金箔", mood: "典雅", roles: deriveRoles({ bg: "#0F1B2D", surface: "#172A44", text: "#F3EEE2", muted: "#9AA6B8", primary: "#E0B45A", accent: "#E86A4F", onPrimary: "#0F1B2D" }) },
   { key: "harbor", name: "地中海的船舶", mood: "深邃", roles: deriveRoles({ bg: "#0A142A", surface: "#1B2439", text: "#FEE2BF", muted: "#9C9083", primary: "#57CAEA", accent: "#395B7E", onPrimary: "#0A142A" }) },
 ];
@@ -2255,9 +2284,9 @@ function SpanishVocab() {
                     width: "3.6rem",
                     height: "3.6rem",
                     borderRadius: "9999px",
-                    border: `2px dashed ${levelDueMap[l] ? "#C0392B" : active ? li.color : "var(--c-line)"}`,
+                    border: `2px dashed ${levelDueMap[l] ? "#C0392B" : active ? li.color : "var(--c-line3)"}`,
                     background: active ? li.light : "transparent",
-                    color: active ? li.color : "var(--c-muted2)",
+                    color: active ? li.color : "var(--c-ink3)",
                     fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
                     fontWeight: 600,
                     fontSize: "0.95rem",
@@ -2303,7 +2332,7 @@ function SpanishVocab() {
                         gap: "0.35rem",
                         padding: "0.5rem 0.8rem",
                         borderRadius: "9999px",
-                        border: `1.5px solid ${themeDueMap[t] ? "#C0392B" : active ? ti.color : "var(--c-line)"}`,
+                        border: `1.5px solid ${themeDueMap[t] ? "#C0392B" : active ? ti.color : "var(--c-line3)"}`,
                         background: active ? ti.light : "transparent",
                         color: active ? ti.color : "var(--c-muted2)",
                         fontWeight: 600,
@@ -2342,7 +2371,7 @@ function SpanishVocab() {
                     gap: "0.3rem",
                     padding: "0.45rem 0.8rem",
                     borderRadius: "0.6rem",
-                    border: `1px solid ${locked ? "var(--c-line)" : chapterDueMap[c.index] ? "#C0392B" : active ? info.color : "var(--c-line)"}`,
+                    border: `1px solid ${locked ? "var(--c-line)" : chapterDueMap[c.index] ? "#C0392B" : active ? info.color : "var(--c-line3)"}`,
                     background: active && !locked ? info.light : "transparent",
                     color: locked ? "var(--c-faint)" : active ? info.color : "var(--c-muted2)",
                     fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
@@ -2409,7 +2438,7 @@ function SpanishVocab() {
                       width: "100%",
                       position: "relative",
                       background: prog ? info.light : "var(--c-surface)",
-                      border: `1.5px solid ${isDue ? "#C0392B" : prog ? info.color : "var(--c-line)"}`,
+                      border: `1.5px solid ${isDue ? "#C0392B" : prog ? info.color : "var(--c-line3)"}`,
                       borderRadius: "0.85rem",
                       padding: "0.75rem 0.5rem",
                       display: "flex",
@@ -2730,8 +2759,8 @@ function SpanishVocab() {
                 <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--c-ink)", marginBottom: "0.7rem" }}>學習歷程</div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.5rem" }}>
                   {tiles.map((t, i) => (
-                    <div key={t.l} style={{ background: `var(--c-blk${(i % 4) + 1}Bg)`, boxShadow: `inset 0 3px 0 var(--c-blk${(i % 4) + 1})`, borderRadius: "0.7rem", padding: "0.75rem 0.4rem 0.6rem", textAlign: "center" }}>
-                      <div style={{ color: "var(--c-ink)", fontWeight: 700 }}>
+                    <div key={t.l} style={{ background: `var(--c-blk${(i % 4) + 1}Bg)`, boxShadow: `inset 0 4px 0 var(--c-blk${(i % 4) + 1})`, borderRadius: "0.7rem", padding: "0.85rem 0.4rem 0.6rem", textAlign: "center" }}>
+                      <div style={{ color: `var(--c-blk${(i % 4) + 1}Text)`, fontWeight: 700 }}>
                         <span style={{ fontSize: "1.25rem" }}>{t.v}</span>
                         <span style={{ fontSize: "0.7rem", marginLeft: "0.15rem", fontWeight: 500 }}>{t.u}</span>
                       </div>
@@ -2751,8 +2780,8 @@ function SpanishVocab() {
               </div>
               <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>連續打卡天數</div>
             </div>
-            <div style={{ flex: 1, background: "#F6EAD3", borderRadius: "0.9rem", padding: "0.9rem 0.7rem", textAlign: "center" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", color: "#B98A2E" }}>
+            <div style={{ flex: 1, background: "var(--c-blk3Bg)", borderRadius: "0.9rem", padding: "0.9rem 0.7rem", textAlign: "center" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", color: "var(--c-blk3Text)" }}>
                 <Sparkles size={16} />
                 <span style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.15rem" }}>{points}</span>
               </div>
@@ -4199,8 +4228,8 @@ function SpanishVocab() {
                 padding: "0.8rem 0.9rem 0.8rem 1.15rem",
               }}
             >
-              <div style={{ fontWeight: 700, color: "var(--c-ink)", fontSize: "0.88rem" }}>{r.title}</div>
-              <div style={{ marginTop: "0.25rem", color: "var(--c-ink2)", lineHeight: 1.75 }}>{r.body}</div>
+              <div style={{ fontWeight: 700, color: `var(--c-blk${n}Text)`, fontSize: "0.9rem" }}>{r.title}</div>
+              <div style={{ marginTop: "0.25rem", color: "var(--c-ink)", lineHeight: 1.75 }}>{r.body}</div>
               {r.examples && r.examples.length > 0 && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginTop: "0.55rem" }}>
                   {r.examples.map((ex, j) => (
