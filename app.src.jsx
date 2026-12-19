@@ -368,7 +368,7 @@ const isDateOrNull = (v) => v === null || v === undefined || (typeof v === "stri
 function validateProgressFile(parsed) {
   if (!isPlainObj(parsed) || parsed.app !== PROGRESS_FILE_APP || !isPlainObj(parsed.data)) return null;
   const d = parsed.data;
-  for (const k of ["progress", "srs", "mistakes", "checkins", "bonusWeeks", "unlockedChapters"]) {
+  for (const k of ["progress", "srs", "mistakes", "checkins", "bonusWeeks", "unlockedChapters", "gamePlays"]) {
     if (d[k] !== undefined && !isPlainObj(d[k])) return null;
   }
   if (d.points !== undefined && !(typeof d.points === "number" && isFinite(d.points) && d.points >= 0)) return null;
@@ -388,6 +388,7 @@ function validateProgressFile(parsed) {
     articlesDate: d.articlesDate || null,
     agreeDate: d.agreeDate || null,
     reflexDate: d.reflexDate || null,
+    gamePlays: d.gamePlays || {},
   };
 }
 
@@ -694,6 +695,20 @@ function computeStreak(checkins, today) {
   return streak;
 }
 
+// v4.33.0: 歷史最高連續打卡天數(從打卡紀錄的日期算出最長的一段連續日期)
+function computeBestStreak(checkins) {
+  const days = Object.keys(checkins).filter((d) => checkins[d]).sort();
+  let best = 0;
+  let run = 0;
+  let prev = null;
+  days.forEach((d) => {
+    run = prev && addDaysStr(prev, 1) === d ? run + 1 : 1;
+    if (run > best) best = run;
+    prev = d;
+  });
+  return best;
+}
+
 // v4.9.0 item④/⑤: point values, finalized with the user via AskUserQuestion
 // on 2026-08-20 (see project doc for the derivation).
 const POINTS_CHECKIN = 10;
@@ -928,6 +943,9 @@ const ORIGINAL_ROLES = {
   onInk: "#F5EFE0", onFill: "#FDF6EC",
   primary: "#E07A5F", primaryText: "#B5674F", primaryDeep: "#B85C2E",
   primaryTint: "#FBEDE3", primaryTint2: "#FBEFE4", primaryLight: "#F5E0D0", primaryLine: "#F0C4A8",
+  // v4.33.0: 內容色塊(圖書館/學習歷程)。blk1~4 是色條,blk1Bg~blk4Bg 是對應的淡底色
+  blk1: "#E07A5F", blk2: "#7D9471", blk3: "#C49A3C", blk4: "#5C86A3",
+  blk1Bg: "#FAE6DC", blk2Bg: "#E8EDE1", blk3Bg: "#F5EAD0", blk4Bg: "#E1EAF0",
 };
 
 // 在 bg 上挑對比最高的字色:優先用指定色,不夠 4.5 就改用白或文字色
@@ -955,7 +973,20 @@ function deriveRoles({ bg, surface, text, muted, primary, accent, onPrimary }) {
     primaryDeep: ensureContrast(mix(primary, text, 0.3), surface, text),
     primaryTint: mix(surface, primary, 0.1), primaryTint2: mix(surface, primary, 0.08),
     primaryLight: mix(surface, primary, 0.18), primaryLine: mix(surface, primary, 0.4),
+    ...blockRoles(surface, text, primary, accent, dark),
   };
+}
+
+// 四個內容色塊:主色、點綴色、兩者之間、點綴色往文字色偏。淡底色是卡片色混入色條色。
+function blockRoles(surface, text, primary, accent, dark) {
+  const bars = [primary, accent, mixHex(primary, accent, 0.5), mixHex(accent, text, 0.45)];
+  const t = dark ? 0.24 : 0.17;
+  const o = {};
+  bars.forEach((c, i) => {
+    o[`blk${i + 1}`] = c;
+    o[`blk${i + 1}Bg`] = mixHex(surface, c, t);
+  });
+  return o;
 }
 
 // mood:設定頁顯示的心情標籤。group:light/dark 只影響設定頁分組。
@@ -1087,6 +1118,9 @@ function SpanishVocab() {
   const [agreeDate, setAgreeDate] = useState(savedState.agreeDate || null);
   // v4.28.0: 反身動詞練習——reflexDate 存進 localStorage(判斷今天拿過點數沒)。
   const [reflexDate, setReflexDate] = useState(savedState.reflexDate || null);
+  // v4.33.0: 各遊戲「完整玩完一輪」的累計次數(學習歷程用),從這個版本開始累積。
+  const [gamePlays, setGamePlays] = useState(savedState.gamePlays || {});
+  const bumpPlay = (k) => setGamePlays((p) => ({ ...p, [k]: (p[k] || 0) + 1 }));
 
   // ---------------------------------------------------------------------
   // v4.20.0(改動H2): 代名詞變化練習模組專用 state。刻意完全獨立於上面的
@@ -1106,18 +1140,18 @@ function SpanishVocab() {
     try {
       localStorage.setItem(
         LOCAL_STORAGE_KEY,
-        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate })
+        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate, gamePlays })
       );
     } catch (e) {
       /* localStorage unavailable (private mode / storage full) — progress just won't persist */
     }
-  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate]);
+  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate, gamePlays]);
 
   // v4.29.0: 進度匯出／匯入(說明頁「💾 資料儲存」使用)
   const [importPreview, setImportPreview] = useState(null); // { data, exportedAt, appVersion } | null
   const [transferMsg, setTransferMsg] = useState(null); // { kind: "ok" | "error", text }
 
-  const currentSaveData = () => ({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate });
+  const currentSaveData = () => ({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate, gamePlays });
 
   const applySaveData = (d) => {
     setProgress(d.progress);
@@ -1132,6 +1166,7 @@ function SpanishVocab() {
     setArticlesDate(d.articlesDate);
     setAgreeDate(d.agreeDate);
     setReflexDate(d.reflexDate);
+    setGamePlays(d.gamePlays || {});
   };
 
   const backupCurrentProgress = () => {
@@ -1598,6 +1633,7 @@ function SpanishVocab() {
       const accuracy = Math.round((prev.pairs.length / totalAttempts) * 100);
       setPoints((p) => p + POINTS_MATCH_GAME);
       setMatchGameDate(todayStr());
+      bumpPlay("match");
       setResultData({
         correct: prev.pairs.length,
         total: totalAttempts,
@@ -2671,6 +2707,42 @@ function SpanishVocab() {
         <TopBar title="打卡日曆" onBack={() => setScreen("map")} />
 
         <div style={{ padding: "0 1.25rem" }}>
+          {/* v4.33.0: 學習歷程——把連續天數、最高連續、關卡與遊戲次數集中成一張卡,增加成就感 */}
+          {(() => {
+            const bestStreak = Math.max(computeBestStreak(checkins), streak);
+            const stageList = Object.values(progress);
+            const stagePlays = stageList.reduce((n, p) => n + (p.plays || 0), 0);
+            const masteredStages = stageList.filter((p) => (p.bestAccuracy || 0) >= 80).length;
+            const gameTotal = Object.values(gamePlays).reduce((n, v) => n + (v || 0), 0);
+            const totalDays = Object.keys(checkins).filter((d) => checkins[d]).length;
+            const tiles = [
+              { v: streak, u: "天", l: "目前連續打卡" },
+              { v: bestStreak, u: "天", l: "最高連續打卡" },
+              { v: totalDays, u: "天", l: "累計打卡" },
+              { v: masteredStages, u: "關", l: "熟練關卡(80%+)" },
+              { v: stagePlays, u: "次", l: "關卡練習次數" },
+              { v: gameTotal, u: "次", l: "遊戲玩過" },
+            ];
+            const names = { match: "配對", serEstar: "ser/estar", articles: "冠詞", agree: "一致性", reflex: "反身動詞" };
+            const detail = Object.keys(names).filter((k) => gamePlays[k]).map((k) => `${names[k]} ${gamePlays[k]}`).join(" · ");
+            return (
+              <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1rem 1rem 0.9rem", marginBottom: "1.1rem" }}>
+                <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--c-ink)", marginBottom: "0.7rem" }}>學習歷程</div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.5rem" }}>
+                  {tiles.map((t, i) => (
+                    <div key={t.l} style={{ background: `var(--c-blk${(i % 4) + 1}Bg)`, boxShadow: `inset 0 3px 0 var(--c-blk${(i % 4) + 1})`, borderRadius: "0.7rem", padding: "0.75rem 0.4rem 0.6rem", textAlign: "center" }}>
+                      <div style={{ color: "var(--c-ink)", fontWeight: 700 }}>
+                        <span style={{ fontSize: "1.25rem" }}>{t.v}</span>
+                        <span style={{ fontSize: "0.7rem", marginLeft: "0.15rem", fontWeight: 500 }}>{t.u}</span>
+                      </div>
+                      <div style={{ fontSize: "0.64rem", color: "var(--c-ink2)", marginTop: "0.2rem", lineHeight: 1.3 }}>{t.l}</div>
+                    </div>
+                  ))}
+                </div>
+                {detail && <div style={{ fontSize: "0.68rem", color: "var(--c-muted)", marginTop: "0.6rem" }}>遊戲:{detail}(從現在開始累計)</div>}
+              </div>
+            );
+          })()}
           <div style={{ display: "flex", gap: "0.6rem", marginBottom: "1.1rem" }}>
             <div style={{ flex: 1, background: "var(--c-primaryTint2)", borderRadius: "0.9rem", padding: "0.9rem 0.7rem", textAlign: "center" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", color: "var(--c-primaryDeep)" }}>
@@ -4111,16 +4183,48 @@ function SpanishVocab() {
     // 哪一排 pill（1 = 發音基礎，2 = 文法參考）。content 是一個 render
     // function，回傳該分類的內容（沿用原本各 Section 裡的內容，只是拆開）。
     // v4.23.0: 通用「規則卡」渲染——跟發音規則同樣的 title/body/examples 格式。
-    const RuleCards = ({ rules }) =>
-      rules.map((r, i) => (
-        <div key={i} style={{ marginBottom: i < rules.length - 1 ? "0.85rem" : 0 }}>
-          <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>{r.title}</div>
-          <div>{r.body}</div>
-          {r.examples.length > 0 && (
-            <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
-          )}
-        </div>
-      ));
+    // v4.33.0: 每一條規則一個色塊(四色輪流):左邊色條 + 淡底色,標題加粗,例子拆成小標籤,
+    // 一眼就能分出「哪些字是同一組」。顏色全部跟著配色主題走。
+    const RuleCards = ({ rules }) => (
+      <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+        {rules.map((r, i) => {
+          const n = (i % 4) + 1;
+          return (
+            <div
+              key={i}
+              style={{
+                background: `var(--c-blk${n}Bg)`,
+                boxShadow: `inset 5px 0 0 var(--c-blk${n})`,
+                borderRadius: "0.75rem",
+                padding: "0.8rem 0.9rem 0.8rem 1.15rem",
+              }}
+            >
+              <div style={{ fontWeight: 700, color: "var(--c-ink)", fontSize: "0.88rem" }}>{r.title}</div>
+              <div style={{ marginTop: "0.25rem", color: "var(--c-ink2)", lineHeight: 1.75 }}>{r.body}</div>
+              {r.examples && r.examples.length > 0 && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginTop: "0.55rem" }}>
+                  {r.examples.map((ex, j) => (
+                    <span
+                      key={j}
+                      style={{
+                        background: "var(--c-surface)",
+                        border: "1px solid var(--c-line)",
+                        borderRadius: "0.45rem",
+                        padding: "0.15rem 0.5rem",
+                        fontSize: "0.74rem",
+                        color: "var(--c-ink)",
+                      }}
+                    >
+                      {ex}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    );
 
     const LIBRARY_TOPICS = [
       {
@@ -4146,14 +4250,7 @@ function SpanishVocab() {
         label: "發音規則",
         row: 1,
         Icon: IconSoundwave,
-        content: () =>
-          PRONUNCIATION_RULES.map((r, i) => (
-            <div key={i} style={{ marginBottom: i < PRONUNCIATION_RULES.length - 1 ? "0.85rem" : 0 }}>
-              <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>{r.title}</div>
-              <div>{r.body}</div>
-              <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
-            </div>
-          )),
+        content: () => <RuleCards rules={PRONUNCIATION_RULES} />,
       },
       {
         // v4.21.0(改動I): 「子音規則」——逐字母(B~R)查閱用的完整參考表，跟
@@ -4192,48 +4289,21 @@ function SpanishVocab() {
         label: "母音與雙三母音",
         row: 1,
         Icon: IconVowelPair,
-        content: () =>
-          DIPHTHONG_RULES.map((r, i) => (
-            <div key={i} style={{ marginBottom: i < DIPHTHONG_RULES.length - 1 ? "0.85rem" : 0 }}>
-              <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>{r.title}</div>
-              <div>{r.body}</div>
-              {r.examples.length > 0 && (
-                <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
-              )}
-            </div>
-          )),
+        content: () => <RuleCards rules={DIPHTHONG_RULES} />,
       },
       {
         key: "syllables",
         label: "音節劃分",
         row: 1,
         Icon: IconSyllableSplit,
-        content: () =>
-          SYLLABLE_RULES.map((r, i) => (
-            <div key={i} style={{ marginBottom: i < SYLLABLE_RULES.length - 1 ? "0.85rem" : 0 }}>
-              <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>{r.title}</div>
-              <div>{r.body}</div>
-              {r.examples.length > 0 && (
-                <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
-              )}
-            </div>
-          )),
+        content: () => <RuleCards rules={SYLLABLE_RULES} />,
       },
       {
         key: "intonation",
         label: "語調與連音",
         row: 1,
         Icon: IconIntonationCurve,
-        content: () =>
-          INTONATION_RULES.map((r, i) => (
-            <div key={i} style={{ marginBottom: i < INTONATION_RULES.length - 1 ? "0.85rem" : 0 }}>
-              <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>{r.title}</div>
-              <div>{r.body}</div>
-              {r.examples.length > 0 && (
-                <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.15rem" }}>例:{r.examples.join("、")}</div>
-              )}
-            </div>
-          )),
+        content: () => <RuleCards rules={INTONATION_RULES} />,
       },
       {
         key: "pronouns",
@@ -4567,6 +4637,7 @@ function SpanishVocab() {
     };
     const next = () => {
       const finishing = seState.qIndex + 1 >= seState.queue.length;
+      if (finishing) bumpPlay("serEstar");
       const award = finishing && serEstarDate !== todayStr();
       if (award) {
         setPoints((p) => p + POINTS_SER_ESTAR);
@@ -4802,6 +4873,7 @@ function SpanishVocab() {
     };
     const next = () => {
       const finishing = artState.qIndex + 1 >= artState.queue.length;
+      if (finishing) bumpPlay(artState.kind);
       const award = finishing && rp.doneDate !== todayStr();
       if (award) {
         setPoints((p) => p + rp.points);

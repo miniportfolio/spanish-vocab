@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.32.0";
+const APP_VERSION = "v4.33.0";
 const APP_UPDATED = "2026-12-19";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.33.0",
+    date: "2026-12-19",
+    notes: "【色塊與學習歷程】①圖書館的發音、母音、音節、語調與連音,以及所有文法規則頁,每一條規則改成一個色塊(四色輪流、跟著配色主題走),例子拆成小標籤,更好找、更好讀。②打卡頁新增「學習歷程」:目前/最高連續打卡、累計打卡、熟練關卡、關卡練習次數、遊戲玩過幾次(遊戲次數從這版開始累計,也會跟著進度匯出/匯入)。",
+  },
   {
     version: "v4.32.0",
     date: "2026-12-19",
