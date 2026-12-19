@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.36.0";
+const APP_VERSION = "v4.37.0";
 const APP_UPDATED = "2026-12-19";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.37.0",
+    date: "2026-12-19",
+    notes: "【遊戲區與圖書館配色】遊戲區每個遊戲改成色塊框(淡底色、左色條、同色標題與按鈕);圖書館的分類按鈕依「發音基礎、文法參考、文法規則」三排各用一種顏色。",
+  },
   {
     version: "v4.36.0",
     date: "2026-12-19",
