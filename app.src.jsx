@@ -919,16 +919,26 @@ const ORIGINAL_ROLES = {
   primaryTint: "#FBEDE3", primaryTint2: "#FBEFE4", primaryLight: "#F5E0D0", primaryLine: "#F0C4A8",
 };
 
+// 在 bg 上挑對比最高的字色:優先用指定色,不夠 4.5 就改用白或文字色
+function pickOn(pref, fill, text) {
+  if (contrastRatio(pref, fill) >= 4.5) return pref;
+  const cands = ["#FFFFFF", text, "#111111"];
+  return cands.sort((a, b) => contrastRatio(b, fill) - contrastRatio(a, fill))[0];
+}
+
 function deriveRoles({ bg, surface, text, muted, primary, accent, onPrimary }) {
   const mix = mixHex;
+  const dark = hexLuminance(bg) < 0.2;
   return {
+    dark,
     bg, surface,
     surface2: mix(surface, text, 0.07), soft: mix(bg, primary, 0.08), soft2: mix(bg, accent, 0.12),
     line: mix(surface, text, 0.1), line2: mix(surface, text, 0.12), line3: mix(surface, text, 0.17),
     border: mix(surface, text, 0.2), dashed: mix(surface, text, 0.35),
     ink: text, ink2: mix(text, muted, 0.3), ink3: mix(text, muted, 0.45),
     muted: ensureContrast(muted, bg, text), muted2: mix(muted, bg, 0.25), faint: mix(muted, bg, 0.5),
-    onInk: mix(surface, "#FFFFFF", 0.5), onFill: onPrimary,
+    // 放在 ink(文字色)底上的字:深色主題 ink 是亮色,所以要用深的 bg
+    onInk: dark ? bg : mix(surface, "#FFFFFF", 0.5), onFill: pickOn(onPrimary, primary, text),
     primary,
     primaryText: ensureContrast(mix(primary, text, 0.2), bg, text),
     primaryDeep: ensureContrast(mix(primary, text, 0.3), surface, text),
@@ -937,10 +947,17 @@ function deriveRoles({ bg, surface, text, muted, primary, accent, onPrimary }) {
   };
 }
 
+// mood:設定頁顯示的心情標籤。group:light/dark 只影響設定頁分組。
 const COLOR_THEME_LIST = [
-  { key: "original", name: "原本米色", roles: ORIGINAL_ROLES },
-  { key: "matcha", name: "抹茶和紙", roles: deriveRoles({ bg: "#F3EFE4", surface: "#FBF9F3", text: "#2B2A26", muted: "#8A8577", primary: "#5A7D4E", accent: "#C8553D", onPrimary: "#FFFFFF" }) },
-  { key: "swiss", name: "瑞士海報", roles: deriveRoles({ bg: "#FFFFFF", surface: "#F2F2F2", text: "#111111", muted: "#6B6B6B", primary: "#E3241B", accent: "#1F4FD8", onPrimary: "#FFFFFF" }) },
+  { key: "original", name: "原本米色", mood: "溫暖", roles: { ...ORIGINAL_ROLES, dark: false } },
+  { key: "botanical", name: "憂鬱植物藍", mood: "沉靜", roles: deriveRoles({ bg: "#E8EEEE", surface: "#F6F8F8", text: "#283C43", muted: "#5C6C71", primary: "#1D6C98", accent: "#89B8CD", onPrimary: "#FFFFFF" }) },
+  { key: "mist", name: "薄霧綠", mood: "清新", roles: deriveRoles({ bg: "#D0EBE0", surface: "#ECF7F3", text: "#0E3E1E", muted: "#436D53", primary: "#008C6A", accent: "#7AC4AD", onPrimary: "#FFFFFF" }) },
+  { key: "retro", name: "復古紅藍", mood: "復古", roles: deriveRoles({ bg: "#F9E6DA", surface: "#FDF5F0", text: "#2C3F2C", muted: "#606A59", primary: "#D03642", accent: "#314A8C", onPrimary: "#FFFFFF" }) },
+  { key: "raspberry", name: "覆盆莓塔", mood: "甜點", roles: deriveRoles({ bg: "#F8EEB3", surface: "#FCF8E1", text: "#3B3857", muted: "#6F6A70", primary: "#9C1A28", accent: "#747AA8", onPrimary: "#FFFFFF" }) },
+  { key: "western", name: "西部風格", mood: "質樸", roles: deriveRoles({ bg: "#EAE8E0", surface: "#F7F6F3", text: "#35140D", muted: "#77625A", primary: "#A46843", accent: "#BE8E63", onPrimary: "#FFFFFF" }) },
+  { key: "tundra", name: "老虎與苔原", mood: "溫柔", roles: deriveRoles({ bg: "#FFE6B9", surface: "#FFF5E3", text: "#614322", muted: "#7F623F", primary: "#6D8DB7", accent: "#9FA2AC", onPrimary: "#FFFFFF" }) },
+  { key: "inkgold", name: "墨藍金箔", mood: "典雅", roles: deriveRoles({ bg: "#0F1B2D", surface: "#172A44", text: "#F3EEE2", muted: "#9AA6B8", primary: "#E0B45A", accent: "#E86A4F", onPrimary: "#0F1B2D" }) },
+  { key: "harbor", name: "地中海的船舶", mood: "深邃", roles: deriveRoles({ bg: "#0A142A", surface: "#1B2439", text: "#FEE2BF", muted: "#9C9083", primary: "#57CAEA", accent: "#395B7E", onPrimary: "#0A142A" }) },
 ];
 
 function applyColorTheme(key) {
@@ -948,6 +965,7 @@ function applyColorTheme(key) {
   const root = document.documentElement;
   Object.entries(theme.roles).forEach(([role, value]) => root.style.setProperty(`--c-${role}`, value));
   document.body && (document.body.style.background = theme.roles.bg);
+  root.style.colorScheme = theme.roles.dark ? "dark" : "light";
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", theme.roles.bg);
   try {
@@ -1955,13 +1973,15 @@ function SpanishVocab() {
                 style={{
                   fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
                   fontWeight: 600,
-                  fontSize: "1.6rem",
+                  fontSize: "1.2rem",
+                  lineHeight: 1.3,
+                  textWrap: "balance",
                   color: "var(--c-ink)",
                   letterSpacing: "-0.01em",
                   margin: 0,
                 }}
               >
-                西文單字學習
+                西班牙文：單字與文法小遊戲
               </h1>
             </div>
             <div style={{ display: "flex", gap: "0.5rem" }}>
@@ -3793,44 +3813,51 @@ function SpanishVocab() {
       <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="關於本 App" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
-          <Section title="🎨 配色">
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.55rem", marginTop: "0.8rem" }}>
-              {COLOR_THEME_LIST.map((t) => {
-                const on = t.key === colorTheme;
-                return (
-                  <button
-                    key={t.key}
-                    onClick={() => setColorTheme(applyColorTheme(t.key))}
-                    aria-pressed={on}
-                    style={{
-                      padding: "0.55rem 0.4rem 0.5rem",
-                      borderRadius: "0.75rem",
-                      border: on ? `2px solid ${t.roles.ink}` : `1px solid ${t.roles.line}`,
-                      background: t.roles.bg,
-                      cursor: "pointer",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      gap: "0.4rem",
-                    }}
-                  >
-                    <span style={{ display: "flex", width: "100%", height: "1.6rem", borderRadius: "0.45rem", overflow: "hidden", border: `1px solid ${t.roles.line}` }}>
-                      <span style={{ flex: 2, background: t.roles.surface }} />
-                      <span style={{ flex: 1, background: t.roles.primary }} />
-                      <span style={{ flex: 1, background: t.roles.ink }} />
-                    </span>
-                    <span style={{ fontSize: "0.72rem", fontWeight: on ? 700 : 500, color: t.roles.ink }}>
-                      {on ? "✓ " : ""}
-                      {t.name}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+          <Section title="🎨 配色・選一個今天的心情">
+            {[{ label: "淺色", dark: false }, { label: "深色", dark: true }].map((grp) => (
+              <div key={grp.label}>
+                <div style={{ fontSize: "0.72rem", color: "var(--c-muted)", margin: "0.9rem 0 0.4rem" }}>{grp.label}</div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "0.55rem" }}>
+                  {COLOR_THEME_LIST.filter((t) => !!t.roles.dark === grp.dark).map((t) => {
+                    const on = t.key === colorTheme;
+                    return (
+                      <button
+                        key={t.key}
+                        onClick={() => setColorTheme(applyColorTheme(t.key))}
+                        aria-pressed={on}
+                        style={{
+                          padding: "0.55rem 0.4rem 0.5rem",
+                          borderRadius: "0.75rem",
+                          border: on ? `2px solid ${t.roles.ink}` : `1px solid ${t.roles.line}`,
+                          background: t.roles.bg,
+                          cursor: "pointer",
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          gap: "0.35rem",
+                        }}
+                      >
+                        <span style={{ display: "flex", width: "100%", height: "1.6rem", borderRadius: "0.45rem", overflow: "hidden", border: `1px solid ${t.roles.line}` }}>
+                          <span style={{ flex: 2, background: t.roles.surface }} />
+                          <span style={{ flex: 1, background: t.roles.primary }} />
+                          <span style={{ flex: 1, background: t.roles.primaryLight }} />
+                          <span style={{ flex: 1, background: t.roles.ink }} />
+                        </span>
+                        <span style={{ fontSize: "0.72rem", fontWeight: on ? 700 : 500, color: t.roles.ink, textAlign: "center", lineHeight: 1.25 }}>
+                          {on ? "✓ " : ""}
+                          {t.name}
+                        </span>
+                        <span style={{ fontSize: "0.65rem", color: t.roles.muted }}>{t.mood}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </Section>
 
           <Section title="📖 這是什麼">
-            西文單字學習是一款單頁、純前端的西班牙文單字練習 App。透過「分級(CEFR
+            「西班牙文：單字與文法小遊戲」是一款單頁、純前端的西班牙文單字與文法練習 App。透過「分級(CEFR
             A1–B2)」與「主題」兩種角度收錄單字,每 10 個字一個小關卡,搭配學習卡片與多種測驗題型(中譯西、西譯中、聽音辨義、拼寫、陰陽性判斷),
             幫助你循序漸進地記憶單字。
           </Section>

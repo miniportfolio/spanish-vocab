@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.30.0";
-const APP_UPDATED = "2026-12-13";
+const APP_VERSION = "v4.31.0";
+const APP_UPDATED = "2026-12-19";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.31.0",
+    date: "2026-12-19",
+    notes: "【名稱統一與配色擴充】①App 名稱統一為「西班牙文：單字與文法小遊戲」(標題、說明頁、安裝名稱)。②配色從 3 種擴充為 9 種(原本米色、憂鬱植物藍、薄霧綠、復古紅藍、覆盆莓塔、西部風格、老虎與苔原,以及深色的墨藍金箔、地中海的船舶),設定頁依淺色/深色分組並標示心情。每組配色整組更換,深色主題支援。",
+  },
   {
     version: "v4.30.0",
     date: "2026-12-13",
