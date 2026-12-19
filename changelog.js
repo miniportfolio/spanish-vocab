@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.31.0";
+const APP_VERSION = "v4.32.0";
 const APP_UPDATED = "2026-12-19";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.32.0",
+    date: "2026-12-19",
+    notes: "【遊戲區】①新增「遊戲區」(首頁圖書館旁的手把圖示),把 ser / estar、冠詞、一致性、反身動詞四個練習從圖書館搬過去,圖書館只保留參考內容,之後新的小遊戲都加在遊戲區。②答錯時紅色底上的字一律改白色,深色與淺色配色都看得清楚。",
+  },
   {
     version: "v4.31.0",
     date: "2026-12-19",

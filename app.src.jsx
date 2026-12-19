@@ -128,6 +128,17 @@ const Lock = (props) =>
     React.createElement("path", { d: "M7 11V7a5 5 0 0 1 10 0v4" })
   );
 
+// v4.32.0: 「遊戲區」入口用的遊戲手把線條圖示
+const IconGamepad = (props) =>
+  React.createElement(
+    Icon,
+    props,
+    React.createElement("path", { d: "M6 11h4 M8 9v4" }),
+    React.createElement("line", { x1: 15, y1: 12, x2: 15.01, y2: 12 }),
+    React.createElement("line", { x1: 18, y1: 10, x2: 18.01, y2: 10 }),
+    React.createElement("path", { d: "M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.6 7.2a2.5 2.5 0 0 0 4.2 2.3L7.8 15h8.4l2.4 2.7a2.5 2.5 0 0 0 4.2-2.3l-1.6-7.2A4 4 0 0 0 17.3 5z" })
+  );
+
 // v4.20.0(改動G): 「圖書館」大單元的導覽用圖示(單純開書造型，跟標題用的
 // BookOpenCheck 區分開來，避免兩個按鈕視覺太像)。
 const BookOpen = (props) =>
@@ -1981,7 +1992,9 @@ function SpanishVocab() {
                   margin: 0,
                 }}
               >
-                西班牙文：單字與文法小遊戲
+                西班牙文：
+                <br />
+                單字與文法小遊戲
               </h1>
             </div>
             <div style={{ display: "flex", gap: "0.5rem" }}>
@@ -2007,6 +2020,25 @@ function SpanishVocab() {
                 }}
               >
                 <BookOpen size={16} />
+              </button>
+              <button
+                onClick={() => setScreen("games")}
+                aria-label="遊戲區"
+                style={{
+                  background: "var(--c-surface)",
+                  border: "1px solid var(--c-line)",
+                  borderRadius: "9999px",
+                  width: "2.1rem",
+                  height: "2.1rem",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "var(--c-muted)",
+                  cursor: "pointer",
+                  flexShrink: 0,
+                }}
+              >
+                <IconGamepad size={16} />
               </button>
               <button
                 onClick={() => setScreen("info")}
@@ -3554,7 +3586,7 @@ function SpanishVocab() {
                 borderRadius: "0.75rem",
                 border: "none",
                 background: quizState._wasCorrect ? "#7D9471" : "#C0392B",
-                color: "var(--c-onFill)",
+                color: "#FFFFFF",
                 fontWeight: 700,
                 cursor: "pointer",
                 display: "flex",
@@ -3588,7 +3620,7 @@ function SpanishVocab() {
 
     const cardStyleFor = (matched, wrong, selected) => {
       if (matched) return { bg: "#7D9471", border: "#5B7F5A", color: "var(--c-onFill)" };
-      if (wrong) return { bg: "#C0392B", border: "#96291D", color: "var(--c-onFill)" };
+      if (wrong) return { bg: "#C0392B", border: "#96291D", color: "#FFFFFF" };
       if (selected) return { bg: "var(--c-primaryTint)", border: "var(--c-primary)", color: "var(--c-primaryDeep)" };
       return { bg: "var(--c-surface)", border: "var(--c-line)", color: "var(--c-ink)" };
     };
@@ -3912,7 +3944,11 @@ function SpanishVocab() {
           </Section>
 
           <Section title="📚 圖書館">
-            點頂部書本圖示可以打開「圖書館」,裡面是字母表、發音規則、人稱代名詞/所有格/反身代名詞/疑問詞的參考表,以及 ser 與 estar、反身動詞、職業與工作等文法規則卡。「ser / estar 練習」每輪 10 題,從 12 個 ser/estar 變化中選出正確的一個,每天第一次完成拿 10 點。
+            點頂部書本圖示可以打開「圖書館」,裡面是字母表、發音規則、人稱代名詞/所有格/反身代名詞/疑問詞的參考表,以及 ser 與 estar、反身動詞、職業與工作等文法規則卡。
+          </Section>
+
+          <Section title="🎮 遊戲區">
+            點頂部手把圖示可以打開「遊戲區」,裡面是 ser / estar、冠詞、一致性、反身動詞四個練習。每輪 10 題,答錯的題目會在最後再出一次,每個練習每天第一次完成拿 10 點。
           </Section>
 
           <Section title="💾 資料儲存">
@@ -4334,6 +4370,32 @@ function SpanishVocab() {
           {/* v4.30.0: 代名詞變化練習先隱藏(上架前)。練習本身的程式碼還在(screen === "pronounLab"),
               只拿掉這裡的入口按鈕;要開回來,從 v4.29.0 的這個位置把「✍️ 代名詞變化練習」Section 貼回來即可。 */}
 
+        </div>
+      </div>
+    );
+  }
+
+
+  // ---------------------------------------------------------------------
+  // Screen: GAMES 遊戲區 (v4.32.0)
+  // 從「圖書館」搬出來的練習小遊戲(ser/estar、冠詞、一致性、反身動詞)。圖書館保留
+  // 純參考內容;之後新增的小遊戲都加在這一頁。
+  // ---------------------------------------------------------------------
+  if (screen === "games") {
+    const Section = ({ title, children }) => (
+      <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" }}>
+        {title && (
+          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.5rem" }}>
+            {title}
+          </div>
+        )}
+        <div style={{ fontSize: "0.8rem", color: "var(--c-ink2)", lineHeight: 1.75 }}>{children}</div>
+      </div>
+    );
+    return (
+      <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
+        <TopBar title="遊戲區" onBack={backToMap} />
+        <div style={{ padding: "0 1.25rem" }}>
           <Section title="⚖️ ser / estar 練習">
             看句子選出正確的動詞變化,12 個選項(ser 6 個 + estar 6 個)一次練到「用哪個動詞」跟「主詞配哪個變位」。一輪 10 題,答錯的題目會在最後再出一次。
             {serEstarDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_SER_ESTAR} 點。`}
@@ -4477,11 +4539,11 @@ function SpanishVocab() {
             <button
               onClick={() => {
                 setSeState(null);
-                setScreen("library");
+                setScreen("games");
               }}
               style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-muted)", fontWeight: 600, cursor: "pointer" }}
             >
-              回圖書館
+              回遊戲區
             </button>
           </div>
         </div>
@@ -4535,7 +4597,7 @@ function SpanishVocab() {
         } else if (form === seState.selected) {
           bg = "#C0392B";
           border = "#96291D";
-          color = "var(--c-bg)";
+          color = "#FFFFFF";
         }
       }
       return (
@@ -4572,7 +4634,7 @@ function SpanishVocab() {
           title="ser / estar 練習"
           onBack={() => {
             setSeState(null);
-            setScreen("library");
+            setScreen("games");
           }}
         />
         <div style={{ padding: "0 1.25rem" }}>
@@ -4656,7 +4718,7 @@ function SpanishVocab() {
     const done = artState.qIndex >= artState.queue.length;
     const leave = () => {
       setArtState(null);
-      setScreen("library");
+      setScreen("games");
     };
 
     if (done) {
@@ -4714,7 +4776,7 @@ function SpanishVocab() {
               onClick={leave}
               style={{ marginTop: "0.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "1px solid var(--c-border)", background: "transparent", color: "var(--c-muted)", fontWeight: 600, cursor: "pointer" }}
             >
-              回圖書館
+              回遊戲區
             </button>
           </div>
         </div>
@@ -4810,7 +4872,7 @@ function SpanishVocab() {
                 } else if (c === artState.selected) {
                   bg = "#C0392B";
                   border = "#96291D";
-                  color = "var(--c-bg)";
+                  color = "#FFFFFF";
                 }
               }
               return (
@@ -4937,7 +4999,7 @@ function SpanishVocab() {
     if (labStep === "pick") {
       return (
         <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
-          <TopBar title="代名詞變化練習" onBack={() => setScreen("library")} />
+          <TopBar title="代名詞變化練習" onBack={() => setScreen("games")} />
           <div style={{ padding: "0 1.25rem" }}>
             <p style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginBottom: "0.8rem" }}>
               先選一層,再選一個動詞開始練習。
@@ -5309,7 +5371,7 @@ function OptionButton({ children, onClick, showState, isCorrect, isSelected }) {
     } else if (isSelected) {
       bg = "#C0392B";
       border = "#96291D";
-      color = "var(--c-bg)";
+      color = "#FFFFFF";
     }
   }
   return (
