@@ -963,7 +963,7 @@ function pickOn(pref, fill, text) {
   return cands.sort((a, b) => contrastRatio(b, fill) - contrastRatio(a, fill))[0];
 }
 
-function deriveRoles({ bg, surface, raised, text, muted, primary, accent, onPrimary, blocks }) {
+function deriveRoles({ bg, surface, raised, text, muted, primary, accent, onPrimary, blocks, onMin }) {
   const mix = mixHex;
   const dark = hexLuminance(bg) < 0.2;
   // 灰色系(框線、虛線圈、次要字)在 v4.34.0 加深:框線比例拉高,次要字保證對比
@@ -983,7 +983,7 @@ function deriveRoles({ bg, surface, raised, text, muted, primary, accent, onPrim
     primaryDeep: ensureContrast(mix(primary, text, 0.3), surface, text),
     primaryTint: mix(surface, primary, 0.17), primaryTint2: mix(surface, primary, 0.2),
     primaryLight: mix(surface, primary, 0.28), primaryLine: mix(surface, primary, 0.5),
-    ...blockRoles(surface, text, primary, dark, blocks, raised),
+    ...blockRoles(surface, text, primary, dark, blocks, raised, onMin),
   };
 }
 
@@ -1010,7 +1010,7 @@ function hslToHex(h, s, l) {
   const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
   return "#" + [f(0), f(8), f(4)].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
 }
-function blockRoles(surface, text, primary, dark, blocks, raised) {
+function blockRoles(surface, text, primary, dark, blocks, raised, onMin) {
   let bars = blocks;
   if (!bars) {
     // 沒指定色塊顏色時:以主色為第一塊,鄰近色相(±30°、+60°)為其餘三塊
@@ -1028,7 +1028,10 @@ function blockRoles(surface, text, primary, dark, blocks, raised) {
     o[`blk${i + 1}`] = c;
     o[`blk${i + 1}Bg`] = bgc;
     o[`blk${i + 1}Text`] = ensureContrast(c, bgc, text, 4.5);
-    o[`blk${i + 1}On`] = pickOn("#FFFFFF", c, text);
+    // v4.38.0: 淺色主題的色塊按鈕,白字對比 ≥2.4 就用白字(原本要 4.5 才用白字,結果很多綠色、棕色底配黑字不清楚);
+    // 深色主題維持原判斷。onMin 可由單一主題覆寫(老虎與苔原維持舊判斷)。
+    const need = onMin != null ? onMin : dark ? 4.5 : 2.4;
+    o[`blk${i + 1}On`] = contrastRatio("#FFFFFF", c) >= need ? "#FFFFFF" : pickOn("#FFFFFF", c, text);
   });
   return o;
 }
@@ -1040,7 +1043,7 @@ const COLOR_THEME_LIST = [
   { key: "retro", name: "復古紅藍", mood: "復古", roles: deriveRoles({ bg: "#F9E6DA", surface: "#FDF5F0", text: "#2C3F2C", muted: "#606A59", primary: "#D03642", accent: "#314A8C", onPrimary: "#FFFFFF" , blocks: ["#D03642", "#D9A02E", "#2F7A78", "#3F4F8C"]}) },
   { key: "raspberry", name: "覆盆莓塔", mood: "甜點", roles: deriveRoles({ bg: "#E9E2BA", surface: "#F5F1DA", text: "#3B3857", muted: "#6F6A70", primary: "#9C1A28", accent: "#747AA8", onPrimary: "#FFFFFF" , blocks: ["#9C1A28", "#3F55B0", "#E0A81A", "#7B4FA8"]}) },
   { key: "western", name: "西部風格", mood: "質樸", roles: deriveRoles({ bg: "#EAE8E0", surface: "#F7F6F3", text: "#35140D", muted: "#77625A", primary: "#A46843", accent: "#BE8E63", onPrimary: "#FFFFFF" , blocks: ["#A46843", "#8E8A72", "#C48F5A", "#6E4630"]}) },
-  { key: "tundra", name: "老虎與苔原", mood: "溫柔", roles: deriveRoles({ bg: "#EFDDBE", surface: "#F9F0DE", text: "#614322", muted: "#7F623F", primary: "#6D8DB7", accent: "#9FA2AC", onPrimary: "#FFFFFF" , blocks: ["#6D8DB7", "#B8883A", "#A16F39", "#8A8D99"]}) },
+  { key: "tundra", name: "老虎與苔原", mood: "溫柔", roles: deriveRoles({ bg: "#EFDDBE", surface: "#F9F0DE", text: "#614322", muted: "#7F623F", primary: "#6D8DB7", accent: "#9FA2AC", onPrimary: "#FFFFFF" , blocks: ["#6D8DB7", "#B8883A", "#A16F39", "#8A8D99"], onMin: 4.5}) },
   { key: "inkgold", name: "墨藍金箔", mood: "典雅", roles: deriveRoles({ bg: "#0F1B2D", surface: "#172A44", text: "#F3EEE2", muted: "#9AA6B8", primary: "#E0B45A", accent: "#E86A4F", onPrimary: "#0F1B2D" , raised: "#22385A", blocks: ["#E0B45A", "#9AA6B8", "#E86A4F", "#C9B58A"]}) },
   { key: "harbor", name: "地中海的船舶", mood: "深邃", roles: deriveRoles({ bg: "#0A142A", surface: "#1B2439", text: "#FEE2BF", muted: "#9C9083", primary: "#57CAEA", accent: "#395B7E", onPrimary: "#0A142A" , raised: "#2C3548", blocks: ["#57CAEA", "#FCB65E", "#6F9FC8", "#D9BE9A"]}) },
 ];
