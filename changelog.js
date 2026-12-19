@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.34.0";
+const APP_VERSION = "v4.35.0";
 const APP_UPDATED = "2026-12-19";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.35.0",
+    date: "2026-12-19",
+    notes: "【色塊配色調整】圖書館色塊與學習歷程的四種顏色,改成各配色自己的協調色系(植物藍偏冷、薄霧綠偏清新、復古紅藍偏復古、覆盆莓塔用高飽和紅藍黃紫);深色主題(墨藍金箔、地中海的船舶)改成同一底色加細色條與彩色標題,質感更精緻。",
+  },
   {
     version: "v4.34.0",
     date: "2026-12-19",
