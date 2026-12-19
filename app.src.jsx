@@ -952,6 +952,8 @@ const ORIGINAL_ROLES = {
   blk1Bg: "#FAE6DC", blk2Bg: "#E8EDE1", blk3Bg: "#F5EAD0", blk4Bg: "#E1EAF0",
   blk1Text: "#B85C2E", blk2Text: "#4F7A52", blk3Text: "#8A6A1E", blk4Text: "#3E6E8E",
   blkLine: "transparent", blkBar: "5px",
+  blk1On: pickOn("#FFFFFF", "#E07A5F", "#3A2E1F"), blk2On: pickOn("#FFFFFF", "#7D9471", "#3A2E1F"),
+  blk3On: pickOn("#FFFFFF", "#C49A3C", "#3A2E1F"), blk4On: pickOn("#FFFFFF", "#5C86A3", "#3A2E1F"),
 };
 
 // 在 bg 上挑對比最高的字色:優先用指定色,不夠 4.5 就改用白或文字色
@@ -1026,6 +1028,7 @@ function blockRoles(surface, text, primary, dark, blocks, raised) {
     o[`blk${i + 1}`] = c;
     o[`blk${i + 1}Bg`] = bgc;
     o[`blk${i + 1}Text`] = ensureContrast(c, bgc, text, 4.5);
+    o[`blk${i + 1}On`] = pickOn("#FFFFFF", c, text);
   });
   return o;
 }
@@ -4459,7 +4462,7 @@ function SpanishVocab() {
     // -----------------------------------------------------------------
     const PillRow = ({ rowNum, rowLabel }) => (
       <React.Fragment>
-        <div style={{ fontSize: "0.72rem", color: "var(--c-primaryText)", fontWeight: 700, margin: "0 0 0.5rem" }}>{rowLabel}</div>
+        <div style={{ fontSize: "0.72rem", color: `var(--c-blk${rowNum}Text)`, fontWeight: 700, margin: "0 0 0.5rem" }}>{rowLabel}</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "1.2rem" }}>
           {LIBRARY_TOPICS.filter((t) => t.row === rowNum).map((t) => (
             <button
@@ -4471,16 +4474,16 @@ function SpanishVocab() {
                 gap: "0.4rem",
                 padding: "0.55rem 0.9rem",
                 borderRadius: "9999px",
-                background: "var(--c-surface)",
-                border: "1.5px solid var(--c-primary)",
-                color: "var(--c-primaryText)",
+                background: `var(--c-blk${rowNum}Bg)`,
+                border: `1.5px solid var(--c-blk${rowNum})`,
+                color: `var(--c-blk${rowNum}Text)`,
                 fontWeight: 600,
                 fontSize: "0.82rem",
                 cursor: "pointer",
                 whiteSpace: "nowrap",
               }}
             >
-              <t.Icon size={16} color="var(--c-primary)" style={{ stroke: "var(--c-primary)" }} />
+              <t.Icon size={16} color={`var(--c-blk${rowNum})`} style={{ stroke: `var(--c-blk${rowNum})` }} />
               {t.label}
             </button>
           ))}
@@ -4511,21 +4514,33 @@ function SpanishVocab() {
   // 純參考內容;之後新增的小遊戲都加在這一頁。
   // ---------------------------------------------------------------------
   if (screen === "games") {
-    const Section = ({ title, children }) => (
-      <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" }}>
+    // v4.37.0: 每個遊戲一個色塊(跟圖書館色塊同一套顏色):淡底色 + 左色條 + 同色標題與按鈕。
+    const Section = ({ title, tone = 1, children }) => (
+      <div
+        style={{
+          background: `var(--c-blk${tone}Bg)`,
+          boxShadow: `inset var(--c-blkBar) 0 0 var(--c-blk${tone})`,
+          border: "1px solid var(--c-blkLine)",
+          borderRadius: "0.9rem",
+          padding: "1.1rem 1.15rem 1.1rem 1.4rem",
+          marginBottom: "0.9rem",
+          "--tone": `var(--c-blk${tone})`,
+          "--toneOn": `var(--c-blk${tone}On)`,
+        }}
+      >
         {title && (
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.5rem" }}>
+          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: `var(--c-blk${tone}Text)`, marginBottom: "0.5rem" }}>
             {title}
           </div>
         )}
-        <div style={{ fontSize: "0.8rem", color: "var(--c-ink2)", lineHeight: 1.75 }}>{children}</div>
+        <div style={{ fontSize: "0.8rem", color: "var(--c-ink)", lineHeight: 1.75 }}>{children}</div>
       </div>
     );
     return (
       <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="遊戲區" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
-          <Section title="🎓 綜合小考">
+          <Section title="🎓 綜合小考" tone={1}>
             ser / estar、冠詞、一致性、反身動詞四類各抽 5 題,共 20 題,答完顯示各類答對率與最需要加強的地方。每題都有解析,答錯的題目最後會再出一次。
             {examDate === todayStr() ? " 今天的 20 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_EXAM} 點。`}
             <button
@@ -4537,8 +4552,8 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "var(--c-primary)",
-                color: "var(--c-onFill)",
+                background: "var(--tone)",
+                color: "var(--toneOn)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
                 cursor: "pointer",
@@ -4548,7 +4563,7 @@ function SpanishVocab() {
             </button>
           </Section>
 
-          <Section title="⚖️ ser / estar 練習">
+          <Section title="⚖️ ser / estar 練習" tone={2}>
             看句子選出正確的動詞變化,12 個選項(ser 6 個 + estar 6 個)一次練到「用哪個動詞」跟「主詞配哪個變位」。一輪 10 題,答錯的題目會在最後再出一次。
             {serEstarDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_SER_ESTAR} 點。`}
             <button
@@ -4560,8 +4575,8 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "var(--c-primary)",
-                color: "var(--c-onFill)",
+                background: "var(--tone)",
+                color: "var(--toneOn)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
                 cursor: "pointer",
@@ -4571,7 +4586,7 @@ function SpanishVocab() {
             </button>
           </Section>
 
-          <Section title="📝 冠詞練習">
+          <Section title="📝 冠詞練習" tone={3}>
             el / la / un / una / lo / al / del 該用哪一個?填空選冠詞,或判斷句子對不對,答完顯示規則解析(規則整理在上面「冠詞」卡)。一輪 10 題,答錯的題目會在最後再出一次,結束時看各類規則的答對率。
             {articlesDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_ARTICLES} 點。`}
             <button
@@ -4583,8 +4598,8 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "var(--c-primary)",
-                color: "var(--c-onFill)",
+                background: "var(--tone)",
+                color: "var(--toneOn)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
                 cursor: "pointer",
@@ -4594,7 +4609,7 @@ function SpanishVocab() {
             </button>
           </Section>
 
-          <Section title="🔗 一致性練習">
+          <Section title="🔗 一致性練習" tone={4}>
             形容詞、指示詞(este / ese / aquel)、所有格(mi / nuestro…)要跟名詞的性別和單複數一致;另外練 buen / gran 字尾省略,以及形容詞放前放後意思會變(規則整理在上面「形容詞」卡)。一輪 10 題,答錯的題目會在最後再出一次,結束時看各類規則的答對率。
             {agreeDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_AGREE} 點。`}
             <button
@@ -4606,8 +4621,8 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "var(--c-primary)",
-                color: "var(--c-onFill)",
+                background: "var(--tone)",
+                color: "var(--toneOn)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
                 cursor: "pointer",
@@ -4617,7 +4632,7 @@ function SpanishVocab() {
             </button>
           </Section>
 
-          <Section title="🪞 反身動詞練習">
+          <Section title="🪞 反身動詞練習" tone={1}>
             練習 App 字庫裡全部 43 個反身動詞,四種題型混合出題:選出正確的反身代名詞＋變位(含變根動詞和命令句)、判斷要不要加 se、分辨動作(me siento)還是狀態(estoy sentada)、挑出錯句。一輪 10 題,答錯的題目會在最後再出一次,結束時看各類題型的答對率。
             {reflexDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_REFLEX} 點。`}
             <button
@@ -4629,8 +4644,8 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "#E07A5F",
-                color: "#FDF6EC",
+                background: "var(--tone)",
+                color: "var(--toneOn)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
                 cursor: "pointer",
