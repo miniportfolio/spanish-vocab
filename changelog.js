@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.35.0";
+const APP_VERSION = "v4.36.0";
 const APP_UPDATED = "2026-12-19";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.36.0",
+    date: "2026-12-19",
+    notes: "【綜合小考】遊戲區新增「綜合小考」:ser / estar、冠詞、一致性、反身動詞四類各抽 5 題共 20 題,每題有解析,答錯的最後再出一次;結束顯示各類答對率與最需要加強的地方。每天第一次完成拿 20 點。",
+  },
   {
     version: "v4.35.0",
     date: "2026-12-19",

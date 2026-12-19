@@ -372,7 +372,7 @@ function validateProgressFile(parsed) {
     if (d[k] !== undefined && !isPlainObj(d[k])) return null;
   }
   if (d.points !== undefined && !(typeof d.points === "number" && isFinite(d.points) && d.points >= 0)) return null;
-  for (const k of ["matchGameDate", "serEstarDate", "articlesDate", "agreeDate", "reflexDate"]) {
+  for (const k of ["matchGameDate", "serEstarDate", "articlesDate", "agreeDate", "reflexDate", "examDate"]) {
     if (!isDateOrNull(d[k])) return null;
   }
   return {
@@ -388,6 +388,7 @@ function validateProgressFile(parsed) {
     articlesDate: d.articlesDate || null,
     agreeDate: d.agreeDate || null,
     reflexDate: d.reflexDate || null,
+    examDate: d.examDate || null,
     gamePlays: d.gamePlays || {},
   };
 }
@@ -734,6 +735,9 @@ const ARTICLES_ROUND = 10;
 const POINTS_AGREE = 10;
 const AGREE_ROUND = 10;
 // v4.28.0: 反身動詞練習——同樣共用「規則練習」畫面,一輪 10 題,每天第一次完成拿 10 點。
+const EXAM_CATS = { se: "ser / estar", articles: "冠詞", agree: "一致性", reflex: "反身動詞" };
+const POINTS_EXAM = 20;
+const EXAM_PER_GROUP = 5; // 綜合小考:四類題庫各抽 5 題,共 20 題
 const POINTS_REFLEX = 10;
 const REFLEX_ROUND = 10;
 // 每場配對遊戲固定 8 組(16 張卡片)，選擇「固定 8 組」而非像 Duolingo demo
@@ -1154,6 +1158,7 @@ function SpanishVocab() {
   const [agreeDate, setAgreeDate] = useState(savedState.agreeDate || null);
   // v4.28.0: 反身動詞練習——reflexDate 存進 localStorage(判斷今天拿過點數沒)。
   const [reflexDate, setReflexDate] = useState(savedState.reflexDate || null);
+  const [examDate, setExamDate] = useState(savedState.examDate || null); // v4.36.0 綜合小考今天拿過點數沒
   // v4.33.0: 各遊戲「完整玩完一輪」的累計次數(學習歷程用),從這個版本開始累積。
   const [gamePlays, setGamePlays] = useState(savedState.gamePlays || {});
   const bumpPlay = (k) => setGamePlays((p) => ({ ...p, [k]: (p[k] || 0) + 1 }));
@@ -1176,18 +1181,18 @@ function SpanishVocab() {
     try {
       localStorage.setItem(
         LOCAL_STORAGE_KEY,
-        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate, gamePlays })
+        JSON.stringify({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate, examDate, gamePlays })
       );
     } catch (e) {
       /* localStorage unavailable (private mode / storage full) — progress just won't persist */
     }
-  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate, gamePlays]);
+  }, [progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate, examDate, gamePlays]);
 
   // v4.29.0: 進度匯出／匯入(說明頁「💾 資料儲存」使用)
   const [importPreview, setImportPreview] = useState(null); // { data, exportedAt, appVersion } | null
   const [transferMsg, setTransferMsg] = useState(null); // { kind: "ok" | "error", text }
 
-  const currentSaveData = () => ({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate, gamePlays });
+  const currentSaveData = () => ({ progress, srs, mistakes, checkins, points, bonusWeeks, unlockedChapters, matchGameDate, serEstarDate, articlesDate, agreeDate, reflexDate, examDate, gamePlays });
 
   const applySaveData = (d) => {
     setProgress(d.progress);
@@ -1202,6 +1207,7 @@ function SpanishVocab() {
     setArticlesDate(d.articlesDate);
     setAgreeDate(d.agreeDate);
     setReflexDate(d.reflexDate);
+    setExamDate(d.examDate || null);
     setGamePlays(d.gamePlays || {});
   };
 
@@ -1580,14 +1586,33 @@ function SpanishVocab() {
   const RULE_PRACTICES = {
     articles: { title: "冠詞練習", bank: ARTICLES_PRACTICE, cats: ARTICLE_CATS, round: ARTICLES_ROUND, points: POINTS_ARTICLES, doneDate: articlesDate, setDoneDate: setArticlesDate },
     agree: { title: "一致性練習", bank: AGREE_PRACTICE, cats: AGREE_CATS, round: AGREE_ROUND, points: POINTS_AGREE, doneDate: agreeDate, setDoneDate: setAgreeDate },
+    exam: { title: "綜合小考", bank: null, cats: EXAM_CATS, round: EXAM_PER_GROUP * 4, points: POINTS_EXAM, doneDate: examDate, setDoneDate: setExamDate },
     reflex: { title: "反身動詞練習", bank: REFLEX_PRACTICE, cats: REFLEX_CATS, round: REFLEX_ROUND, points: POINTS_REFLEX, doneDate: reflexDate, setDoneDate: setReflexDate },
   };
 
   // 從題庫隨機抽 round 題;填空題和選意思題的選項順序也打亂。
+  // v4.36.0 綜合小考:ser/estar、冠詞、一致性、反身動詞四個題庫各抽 EXAM_PER_GROUP 題,
+  // 全部轉成同一種題目格式,cat 改成「題庫」(結果頁就能看到四類各自的答對率)。
+  const buildExamPool = () => {
+    const toSerEstar = (q) => {
+      const isSer = SER_FORMS.includes(q.answer);
+      const i = (isSer ? SER_FORMS : ESTAR_FORMS).indexOf(q.answer);
+      const counterpart = (isSer ? ESTAR_FORMS : SER_FORMS)[i];
+      const others = shuffle([...SER_FORMS, ...ESTAR_FORMS].filter((f) => f !== q.answer && f !== counterpart)).slice(0, 2);
+      return { type: "fill", cat: "se", sentence: q.sentence, zh: q.zh, answer: q.answer, options: [q.answer, counterpart, ...others], reason: q.reason };
+    };
+    const pick = (arr, cat) => shuffle(arr).slice(0, EXAM_PER_GROUP).map((q) => ({ ...q, cat }));
+    return shuffle([
+      ...pick(SER_ESTAR_PRACTICE.map(toSerEstar), "se"),
+      ...pick(ARTICLES_PRACTICE, "articles"),
+      ...pick(AGREE_PRACTICE, "agree"),
+      ...pick(REFLEX_PRACTICE, "reflex"),
+    ]);
+  };
   const startRulePractice = (kind) => {
     const cfg = RULE_PRACTICES[kind];
-    const picked = shuffle(cfg.bank)
-      .slice(0, cfg.round)
+    const sourceBank = kind === "exam" ? buildExamPool() : shuffle(cfg.bank).slice(0, cfg.round);
+    const picked = sourceBank
       .map((q) => ({ ...q, choices: q.type === "tf" ? ["正確", "有錯"] : shuffle(q.options), retry: false }));
     setArtState({ kind, queue: picked, qIndex: 0, firstTry: 0, selected: null, showFeedback: false, earned: 0, results: [] });
     setScreen("rulePractice");
@@ -1595,6 +1620,7 @@ function SpanishVocab() {
   const startArticles = () => startRulePractice("articles");
   const startAgree = () => startRulePractice("agree");
   const startReflex = () => startRulePractice("reflex");
+  const startExam = () => startRulePractice("exam");
 
   const startMatchGame = () => {
     if (!matchReady || matchDoneToday) return;
@@ -2759,7 +2785,7 @@ function SpanishVocab() {
               { v: stagePlays, u: "次", l: "關卡練習次數" },
               { v: gameTotal, u: "次", l: "遊戲玩過" },
             ];
-            const names = { match: "配對", serEstar: "ser/estar", articles: "冠詞", agree: "一致性", reflex: "反身動詞" };
+            const names = { match: "配對", exam: "小考", serEstar: "ser/estar", articles: "冠詞", agree: "一致性", reflex: "反身動詞" };
             const detail = Object.keys(names).filter((k) => gamePlays[k]).map((k) => `${names[k]} ${gamePlays[k]}`).join(" · ");
             return (
               <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1rem 1rem 0.9rem", marginBottom: "1.1rem" }}>
@@ -4052,7 +4078,7 @@ function SpanishVocab() {
           </Section>
 
           <Section title="🎮 遊戲區">
-            點頂部手把圖示可以打開「遊戲區」,裡面是 ser / estar、冠詞、一致性、反身動詞四個練習。每輪 10 題,答錯的題目會在最後再出一次,每個練習每天第一次完成拿 10 點。
+            點頂部手把圖示可以打開「遊戲區」,裡面是 ser / estar、冠詞、一致性、反身動詞四個練習,以及把四類混在一起的「綜合小考」(20 題)。答錯的題目會在最後再出一次,每個練習每天第一次完成拿 10 點,綜合小考拿 20 點。
           </Section>
 
           <Section title="💾 資料儲存">
@@ -4499,6 +4525,29 @@ function SpanishVocab() {
       <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="遊戲區" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
+          <Section title="🎓 綜合小考">
+            ser / estar、冠詞、一致性、反身動詞四類各抽 5 題,共 20 題,答完顯示各類答對率與最需要加強的地方。每題都有解析,答錯的題目最後會再出一次。
+            {examDate === todayStr() ? " 今天的 20 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_EXAM} 點。`}
+            <button
+              onClick={startExam}
+              style={{
+                display: "block",
+                marginTop: "0.7rem",
+                width: "100%",
+                padding: "0.7rem",
+                borderRadius: "0.7rem",
+                border: "none",
+                background: "var(--c-primary)",
+                color: "var(--c-onFill)",
+                fontWeight: 700,
+                fontSize: "0.85rem",
+                cursor: "pointer",
+              }}
+            >
+              開始小考
+            </button>
+          </Section>
+
           <Section title="⚖️ ser / estar 練習">
             看句子選出正確的動詞變化,12 個選項(ser 6 個 + estar 6 個)一次練到「用哪個動詞」跟「主詞配哪個變位」。一輪 10 題,答錯的題目會在最後再出一次。
             {serEstarDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_SER_ESTAR} 點。`}
@@ -4870,6 +4919,14 @@ function SpanishVocab() {
                   </div>
                 ))}
             </div>
+            {artState.kind === "exam" && (() => {
+              const weak = Object.keys(rp.cats).filter((c) => byCat[c] && byCat[c].ok < byCat[c].n).sort((a, b) => byCat[a].ok / byCat[a].n - byCat[b].ok / byCat[b].n)[0];
+              return (
+                <div style={{ marginTop: "0.9rem", fontSize: "0.78rem", color: "var(--c-ink2)", textAlign: "left", background: "var(--c-soft2)", borderRadius: "0.6rem", padding: "0.6rem 0.75rem" }}>
+                  {weak ? `這次最需要加強:${rp.cats[weak]}(${byCat[weak].ok}/${byCat[weak].n})。回遊戲區做對應的練習,或到圖書館看規則卡。` : "四類全部答對,太棒了!"}
+                </div>
+              );
+            })()}
             <button
               onClick={() => startRulePractice(artState.kind)}
               style={{ marginTop: "1.6rem", width: "100%", padding: "0.8rem", borderRadius: "0.75rem", border: "none", background: "var(--c-ink)", color: "var(--c-onInk)", fontWeight: 700, cursor: "pointer" }}
