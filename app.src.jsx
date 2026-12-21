@@ -1056,7 +1056,9 @@ function blockRoles(surface, text, primary, dark, blocks, raised, onMin) {
     o[`blk${i + 1}On`] = contrastRatio("#FFFFFF", c) >= need ? "#FFFFFF" : pickOn("#FFFFFF", c, text);
     // v4.40.0: 淺色主題用白字的色塊按鈕,按鈕底色加深到白字對比 ≥4.5(薄霧綠、憂鬱植物藍、西部風格原本只有 2.5~3.8)。
     // 左色條與標題維持原色;老虎與苔原(onMin)與深色主題不變。
-    o[`blk${i + 1}Btn`] = !dark && onMin == null && o[`blk${i + 1}On`] === "#FFFFFF" ? ensureContrast(c, "#FFFFFF", text, 4.5) : c;
+    // v4.41.0: 老虎與苔原(深色字)也一樣:按鈕底色往反方向調亮,直到深色字對比 ≥4.5。
+    const on = o[`blk${i + 1}On`];
+    o[`blk${i + 1}Btn`] = dark ? c : on === "#FFFFFF" ? ensureContrast(c, "#FFFFFF", text, 4.5) : ensureContrast(c, on, "#FFFFFF", 4.5);
   });
   return o;
 }
@@ -1064,7 +1066,7 @@ function blockRoles(surface, text, primary, dark, blocks, raised, onMin) {
 const COLOR_THEME_LIST = [
   { key: "original", name: "原本米色", mood: "溫暖", roles: { ...ORIGINAL_ROLES, dark: false } },
   { key: "botanical", name: "憂鬱植物藍", mood: "沉靜", roles: deriveRoles({ bg: "#E8EEEE", surface: "#F6F8F8", text: "#283C43", muted: "#5C6C71", primary: "#1D6C98", accent: "#89B8CD", onPrimary: "#FFFFFF" , blocks: ["#1D6C98", "#5B6FB0", "#3E8F95", "#7A8FA3"]}) },
-  { key: "mist", name: "薄霧綠", mood: "清新", roles: deriveRoles({ bg: "#D0EBE0", surface: "#ECF7F3", text: "#0E3E1E", muted: "#436D53", primary: "#008C6A", accent: "#7AC4AD", onPrimary: "#FFFFFF" , blocks: ["#008C6A", "#2FB5B0", "#8CC152", "#5AA7D6"]}) },
+  { key: "mist", name: "薄霧綠", mood: "清新", roles: deriveRoles({ bg: "#D0EBE0", surface: "#ECF7F3", text: "#0E3E1E", muted: "#436D53", primary: ensureContrast("#008C6A", "#FFFFFF", "#0E3E1E", 4.5), accent: "#7AC4AD", onPrimary: "#FFFFFF" , blocks: ["#008C6A", "#2FB5B0", "#8CC152", "#5AA7D6"]}) },
   { key: "retro", name: "復古紅藍", mood: "復古", roles: deriveRoles({ bg: "#F9E6DA", surface: "#FDF5F0", text: "#2C3F2C", muted: "#606A59", primary: "#D03642", accent: "#314A8C", onPrimary: "#FFFFFF" , blocks: ["#D03642", "#D9A02E", "#2F7A78", "#3F4F8C"]}) },
   { key: "raspberry", name: "覆盆莓塔", mood: "甜點", roles: deriveRoles({ bg: "#E9E2BA", surface: "#F5F1DA", text: "#3B3857", muted: "#6F6A70", primary: "#9C1A28", accent: "#747AA8", onPrimary: "#FFFFFF" , blocks: ["#9C1A28", "#3F55B0", "#E0A81A", "#7B4FA8"]}) },
   { key: "western", name: "西部風格", mood: "質樸", roles: deriveRoles({ bg: "#EAE8E0", surface: "#F7F6F3", text: "#35140D", muted: "#77625A", primary: "#A46843", accent: "#BE8E63", onPrimary: "#FFFFFF" , blocks: ["#A46843", "#8E8A72", "#C48F5A", "#6E4630"]}) },
