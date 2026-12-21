@@ -59,6 +59,18 @@ const BookOpenCheck = (props) =>
     })
   );
 
+// v4.39.0: 首頁「配色・設定」按鈕用的調色盤圖示(lucide palette)
+const Palette = (props) =>
+  React.createElement(
+    Icon,
+    props,
+    React.createElement("circle", { cx: 13.5, cy: 6.5, r: 0.5, fill: "currentColor" }),
+    React.createElement("circle", { cx: 17.5, cy: 10.5, r: 0.5, fill: "currentColor" }),
+    React.createElement("circle", { cx: 8.5, cy: 7.5, r: 0.5, fill: "currentColor" }),
+    React.createElement("circle", { cx: 6.5, cy: 12.5, r: 0.5, fill: "currentColor" }),
+    React.createElement("path", { d: "M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 11.995 2z" })
+  );
+
 const Info = (props) =>
   React.createElement(
     Icon,
@@ -254,7 +266,7 @@ const IconBriefcase = (props) =>
     React.createElement("path", { d: "M3 13 h18" })
   );
 
-// v4.25.0: 冠詞卡用的圖示——直接寫「el」兩個字母,跟 IconInvertedQuestion 同一種做法。
+// v4.25.0: 冠詞卡用的圖示——直接寫「el」兩個字母，跟 IconInvertedQuestion 同一種做法。
 const IconArticle = ({ size = 16, color = "currentColor", ...props }) =>
   React.createElement(
     "svg",
@@ -262,7 +274,7 @@ const IconArticle = ({ size = 16, color = "currentColor", ...props }) =>
     React.createElement("text", { x: 12, y: 17, fontSize: 14, style: { fill: color }, textAnchor: "middle", fontFamily: "Georgia, serif", fontWeight: 700, fontStyle: "italic" }, "el")
   );
 
-// v4.26.0: 形容詞卡用的圖示——寫「-o/-a」,代表形容詞跟著名詞變性別。
+// v4.26.0: 形容詞卡用的圖示——寫「-o/-a」，代表形容詞跟著名詞變性別。
 const IconAdjective = ({ size = 16, color = "currentColor", ...props }) =>
   React.createElement(
     "svg",
@@ -351,15 +363,17 @@ const SRS_SCHEDULE = [1, 2, 6, 13];
 // Reminders are shown only inside the app (a badge on the stage tile) when it
 // is opened on/after the due date — this is a static, backend-less HTML file
 // so there is no way to reliably push notifications while the app is closed.
+// v4.39.0: 點數/解鎖用的金色字，原本 #B98A2E 在米色底只有 2.8:1;改用主題變數 --c-gold(淺色主題深金、深色主題亮金)。
+const GOLD_TEXT = "var(--c-gold)";
 const MISTAKE_INFO = { label: "錯題本", color: "#C0392B", light: "#F5D9D4" };
 const LOCAL_STORAGE_KEY = "esVocabApp.v1";
 
 // ---------------------------------------------------------------------------
 // v4.29.0: 進度匯出／匯入
 // 匯出檔是 JSON:{ app, schema, exportedAt, appVersion, data:{...與 localStorage 同欄位} }。
-// 匯入前一律先驗證格式(validateProgressFile),不合格就整個拒絕、不改任何資料;
-// 通過後套用前,會把目前進度先備份到 BACKUP_STORAGE_KEY。
-// 之後若要加欄位:只能「加」不能改名/刪除(舊匯出檔缺欄位會用預設值補)。
+// 匯入前一律先驗證格式(validateProgressFile),不合格就整個拒絕、不改任何資料；
+// 通過後套用前，會把目前進度先備份到 BACKUP_STORAGE_KEY。
+// 之後若要加欄位：只能「加」不能改名/刪除(舊匯出檔缺欄位會用預設值補)。
 // ---------------------------------------------------------------------------
 const PROGRESS_FILE_APP = "esVocabApp";
 const BACKUP_STORAGE_KEY = "esVocabApp.v1.backupBeforeImport";
@@ -413,7 +427,7 @@ const LEVELS = ["A1", "A2", "B1", "B2"];
 const LEVEL_INFO = {
   A1: { label: "入門", color: "#5B7F5A", light: "#E7EFE3" },
   A2: { label: "初級", color: "#8A8A3C", light: "#F1F0DE" },
-  B1: { label: "中級", color: "#B98A2E", light: "#F6EAD3" },
+  B1: { label: "中級", color: GOLD_TEXT, light: "#F6EAD3" },
   B2: { label: "中高級", color: "#B85C2E", light: "#F5E0D0" },
 };
 
@@ -457,7 +471,7 @@ const THEME_INFO = {
   dias: { label: "星期", icon: "📅", color: "#3E7E7E", light: "#DDEDED" },
   meses: { label: "月份", icon: "🗓️", color: "#8A6A3C", light: "#F0E7D6" },
   estaciones: { label: "季節", icon: "🍂", color: "#B06A2E", light: "#F3E2D2" },
-  comida: { label: "食物", icon: "🍞", color: "#B98A2E", light: "#F6EAD3" },
+  comida: { label: "食物", icon: "🍞", color: GOLD_TEXT, light: "#F6EAD3" },
   paises: { label: "國家名稱", icon: "🌍", color: "#3E6E5E", light: "#DDEDE6" },
   historia: { label: "歷史", icon: "🏛️", color: "#7A4A3A", light: "#EDE0DA" },
   coloquial: { label: "道地口語／俚語", icon: "💬", color: "#A13A5A", light: "#F2DCE4" },
@@ -554,10 +568,10 @@ function checkSpellingAnswer(input, target) {
 }
 
 function masteryTier(bestAccuracy) {
-  if (bestAccuracy == null) return { label: "尚未挑戰", stars: 0, color: "#A99B85" };
+  if (bestAccuracy == null) return { label: "尚未挑戰", stars: 0, color: "var(--c-muted2)" };
   if (bestAccuracy >= 100) return { label: "精通", stars: 3, color: "#D4A24C" };
   if (bestAccuracy >= 80) return { label: "熟練", stars: 3, color: "#5B8C5A" };
-  if (bestAccuracy >= 50) return { label: "略熟", stars: 2, color: "#B98A2E" };
+  if (bestAccuracy >= 50) return { label: "略熟", stars: 2, color: GOLD_TEXT };
   return { label: "尚未熟悉", stars: 1, color: "#A13A2F" };
 }
 
@@ -720,24 +734,24 @@ const POINTS_FULL_WEEK_BONUS = 50;
 // POINTS_STAGE_COMPLETE(10)。配對遊戲取代了每日隨堂測驗在地圖上的入口
 // 位置，所以直接延續同一組數字，不重新調整。
 const POINTS_MATCH_GAME = 15;
-// v4.24.0: ser/estar 12 選 1 練習——一輪 10 題,每天第一次完成拿 10 點(之後
-// 可以無限次重玩,只是不再給點數,避免刷點數解鎖章節)。
+// v4.24.0: ser/estar 12 選 1 練習——一輪 10 題，每天第一次完成拿 10 點(之後
+// 可以無限次重玩，只是不再給點數，避免刷點數解鎖章節)。
 const POINTS_SER_ESTAR = 10;
 const SER_ESTAR_ROUND = 10;
 const SER_FORMS = ["soy", "eres", "es", "somos", "sois", "son"];
 const ESTAR_FORMS = ["estoy", "estás", "está", "estamos", "estáis", "están"];
-// v4.25.0: 冠詞練習——跟 ser/estar 練習同一套規則:一輪 10 題,每天第一次完成拿 10 點,
+// v4.25.0: 冠詞練習——跟 ser/estar 練習同一套規則：一輪 10 題，每天第一次完成拿 10 點，
 // 答錯的題目最後再出一次(補答不計分)。
 const POINTS_ARTICLES = 10;
 const ARTICLES_ROUND = 10;
 // v4.26.0: 一致性練習(形容詞／指示詞／所有格／字尾省略／位置與意思)——跟冠詞練習
-// 共用同一個「規則練習」畫面,規則一樣:一輪 10 題,每天第一次完成拿 10 點。
+// 共用同一個「規則練習」畫面，規則一樣：一輪 10 題，每天第一次完成拿 10 點。
 const POINTS_AGREE = 10;
 const AGREE_ROUND = 10;
-// v4.28.0: 反身動詞練習——同樣共用「規則練習」畫面,一輪 10 題,每天第一次完成拿 10 點。
+// v4.28.0: 反身動詞練習——同樣共用「規則練習」畫面，一輪 10 題，每天第一次完成拿 10 點。
 const EXAM_CATS = { se: "ser / estar", articles: "冠詞", agree: "一致性", reflex: "反身動詞" };
 const POINTS_EXAM = 20;
-const EXAM_PER_GROUP = 5; // 綜合小考:四類題庫各抽 5 題,共 20 題
+const EXAM_PER_GROUP = 5; // 綜合小考：四類題庫各抽 5 題，共 20 題
 const POINTS_REFLEX = 10;
 const REFLEX_ROUND = 10;
 // 每場配對遊戲固定 8 組(16 張卡片)，選擇「固定 8 組」而非像 Duolingo demo
@@ -819,6 +833,9 @@ function makeOptionQuestion(w, type, key, distractorSource) {
 
 // v4.8.0: gender (el/la) question — options are just the two gender codes,
 // not word objects, since there's nothing to pick a distractor word for.
+// v4.39.0: 重音 a 開頭的陰性名詞，單數用 el(el agua),卡片標「陰性 el」、不出 el/la 二選一題(答案會誤導)。
+const EL_FEMININE = new Set(["agua", "asma", "águila", "arma", "álgebra", "área"]);
+const takesElFeminine = (w) => w.gender === "f" && EL_FEMININE.has(w.es);
 function makeGenderQuestion(w, key) {
   return { type: "gender", word: w, options: shuffle(["m", "f"]), key };
 }
@@ -860,7 +877,7 @@ function buildQuestions(words, attemptNumber, fullPool, skipListening) {
   // this stage, added ON TOP of the 20 base questions above (words with no
   // gender — verbs, adverbs, etc. — are simply skipped, they contribute 0).
   words.forEach((w, wi) => {
-    if (!w.gender) return;
+    if (!w.gender || takesElFeminine(w)) return;
     questions.push(makeGenderQuestion(w, `gender-${w.es}-${wi}`));
   });
 
@@ -907,14 +924,14 @@ function buildPluralQuestions(words) {
 // v4.27.0: 配色主題(在「關於本 App」頁切換)。
 //
 // 介面主體色全部改成 CSS 變數 var(--c-角色名),由 applyColorTheme() 寫到 <html> 上。
-// 「原本米色」保留每個角色原來的色碼,看起來跟改版前完全一樣;其他主題只要給
+// 「原本米色」保留每個角色原來的色碼，看起來跟改版前完全一樣；其他主題只要給
 // 7 個基本色(bg/surface/text/muted/primary/accent/onPrimary),其餘角色用 mixHex()
-// 依比例混出來。分級/主題分類色、答對綠/答錯紅不跟著換,維持原本意義。
-// 新增主題:在 COLOR_THEME_LIST 加一筆即可。選擇存在 localStorage 的
-// COLOR_THEME_KEY(獨立於學習進度,清進度不會清掉配色)。
+// 依比例混出來。分級/主題分類色、答對綠/答錯紅不跟著換，維持原本意義。
+// 新增主題：在 COLOR_THEME_LIST 加一筆即可。選擇存在 localStorage 的
+// COLOR_THEME_KEY(獨立於學習進度，清進度不會清掉配色)。
 // ===========================================================================
 const COLOR_THEME_KEY = "esVocabApp.colorTheme";
-const COLOR_THEME_BG_KEY = "esVocabApp.colorThemeBg"; // index.html 開頁時先塗底色,避免閃一下米色
+const COLOR_THEME_BG_KEY = "esVocabApp.colorThemeBg"; // index.html 開頁時先塗底色，避免閃一下米色
 
 function mixHex(a, b, t) {
   const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
@@ -929,7 +946,7 @@ function contrastRatio(a, b) {
   const [x, y] = [hexLuminance(a), hexLuminance(b)].sort((m, n) => n - m);
   return (x + 0.05) / (y + 0.05);
 }
-// 把 color 往 toward 方向加深,直到在 bg 上對比 ≥ min(WCAG AA 4.5)
+// 把 color 往 toward 方向加深，直到在 bg 上對比 ≥ min(WCAG AA 4.5)
 function ensureContrast(color, bg, toward, min = 4.5) {
   let t = 0;
   let c = color;
@@ -940,23 +957,26 @@ function ensureContrast(color, bg, toward, min = 4.5) {
   return c;
 }
 
+// v4.39.0: 原本米色的次要字、淡字、主色按鈕字在 v4.38 以前對比不足(1.8~3.9:1),
+// 這裡改成開頁時自動加深到 WCAG AA(一般字 4.5:1,鎖住/裝飾用 3:1)。
+const ORIG_TEXT = "#3A2E1F";
 const ORIGINAL_ROLES = {
   bg: "#FDF6EC", surface: "#F9F1E6", surface2: "#EFE6D0", soft: "#F4E9DC", soft2: "#F3E7D6",
   line: "#ECDFCA", line2: "#E9DFC4", line3: "#E0CFB4", border: "#D8CBA8", dashed: "#B7A688",
-  ink: "#3A2E1F", ink2: "#5C4E3A", ink3: "#6B5B3E", muted: "#8A7A5E", muted2: "#A99B85", faint: "#C9B89E",
-  onInk: "#F5EFE0", onFill: "#FDF6EC",
-  primary: "#E07A5F", primaryText: "#B5674F", primaryDeep: "#B85C2E",
+  ink: "#3A2E1F", ink2: "#5C4E3A", ink3: "#6B5B3E", muted: ensureContrast("#8A7A5E", "#F9F1E6", ORIG_TEXT, 4.6), muted2: ensureContrast("#A99B85", "#F9F1E6", ORIG_TEXT, 4.6), faint: ensureContrast("#C9B89E", "#F9F1E6", ORIG_TEXT, 4.5),
+  onInk: "#F5EFE0", onFill: "#2B2116", gold: "#8A6A1E",
+  primary: "#E07A5F", primaryText: ensureContrast("#B5674F", "#F9F1E6", ORIG_TEXT, 4.6), primaryDeep: ensureContrast("#B85C2E", "#F9F1E6", ORIG_TEXT, 4.6),
   primaryTint: "#FBEDE3", primaryTint2: "#FBEFE4", primaryLight: "#F5E0D0", primaryLine: "#F0C4A8",
-  // v4.33.0: 內容色塊(圖書館/學習歷程)。blk1~4 是色條,blk1Bg~blk4Bg 是對應的淡底色
+  // v4.33.0: 內容色塊(圖書館/學習歷程)。blk1~4 是色條，blk1Bg~blk4Bg 是對應的淡底色
   blk1: "#E07A5F", blk2: "#7D9471", blk3: "#C49A3C", blk4: "#5C86A3",
   blk1Bg: "#FAE6DC", blk2Bg: "#E8EDE1", blk3Bg: "#F5EAD0", blk4Bg: "#E1EAF0",
-  blk1Text: "#B85C2E", blk2Text: "#4F7A52", blk3Text: "#8A6A1E", blk4Text: "#3E6E8E",
+  blk1Text: ensureContrast("#B85C2E", "#FAE6DC", ORIG_TEXT, 4.6), blk2Text: ensureContrast("#4F7A52", "#E8EDE1", ORIG_TEXT, 4.6), blk3Text: ensureContrast("#8A6A1E", "#F5EAD0", ORIG_TEXT, 4.6), blk4Text: ensureContrast("#3E6E8E", "#E1EAF0", ORIG_TEXT, 4.6),
   blkLine: "transparent", blkBar: "5px",
   blk1On: pickOn("#FFFFFF", "#E07A5F", "#3A2E1F"), blk2On: pickOn("#FFFFFF", "#7D9471", "#3A2E1F"),
   blk3On: pickOn("#FFFFFF", "#C49A3C", "#3A2E1F"), blk4On: pickOn("#FFFFFF", "#5C86A3", "#3A2E1F"),
 };
 
-// 在 bg 上挑對比最高的字色:優先用指定色,不夠 4.5 就改用白或文字色
+// 在 bg 上挑對比最高的字色：優先用指定色，不夠 4.5 就改用白或文字色
 function pickOn(pref, fill, text) {
   if (contrastRatio(pref, fill) >= 4.5) return pref;
   const cands = ["#FFFFFF", text, "#111111"];
@@ -966,8 +986,8 @@ function pickOn(pref, fill, text) {
 function deriveRoles({ bg, surface, raised, text, muted, primary, accent, onPrimary, blocks, onMin }) {
   const mix = mixHex;
   const dark = hexLuminance(bg) < 0.2;
-  // 灰色系(框線、虛線圈、次要字)在 v4.34.0 加深:框線比例拉高,次要字保證對比
-  const m2 = ensureContrast(mix(muted, bg, 0.12), bg, text, 4.2);
+  // 灰色系(框線、虛線圈、次要字)在 v4.34.0 加深：框線比例拉高，次要字保證對比
+  const m2 = ensureContrast(ensureContrast(mix(muted, bg, 0.12), bg, text, 4.5), surface, text, 4.5);
   return {
     dark,
     bg, surface,
@@ -975,9 +995,10 @@ function deriveRoles({ bg, surface, raised, text, muted, primary, accent, onPrim
     line: mix(surface, text, 0.17), line2: mix(surface, text, 0.2), line3: mix(surface, text, 0.25),
     border: mix(surface, text, 0.32), dashed: mix(surface, text, 0.5),
     ink: text, ink2: mix(text, muted, 0.3), ink3: mix(text, muted, 0.45),
-    muted: ensureContrast(muted, bg, text, 5), muted2: m2, faint: ensureContrast(mix(muted, bg, 0.35), bg, text, 3.2),
-    // 放在 ink(文字色)底上的字:深色主題 ink 是亮色,所以要用深的 bg
+    muted: ensureContrast(ensureContrast(muted, bg, text, 5), surface, text, 4.5), muted2: m2, faint: ensureContrast(ensureContrast(mix(muted, bg, 0.35), bg, text, 4.5), surface, text, 4.5),
+    // 放在 ink(文字色)底上的字：深色主題 ink 是亮色，所以要用深的 bg
     onInk: dark ? bg : mix(surface, "#FFFFFF", 0.5), onFill: pickOn(onPrimary, primary, text),
+    gold: ensureContrast(dark ? "#E0B45A" : "#8A6A1E", surface, text, 4.5),
     primary,
     primaryText: ensureContrast(mix(primary, text, 0.2), bg, text),
     primaryDeep: ensureContrast(mix(primary, text, 0.3), surface, text),
@@ -987,9 +1008,9 @@ function deriveRoles({ bg, surface, raised, text, muted, primary, accent, onPrim
   };
 }
 
-// 四個內容色塊(圖書館、學習歷程):以主色為第一塊,其餘三塊把色相各轉 95°,
-// 飽和度與明度固定在好讀的範圍,四塊一眼分得開。淡底色是卡片色混入色條色,
-// blkNText 是「在淡底色上對比夠」的深色版,用在數字與標題。
+// 四個內容色塊(圖書館、學習歷程):以主色為第一塊，其餘三塊把色相各轉 95°,
+// 飽和度與明度固定在好讀的範圍，四塊一眼分得開。淡底色是卡片色混入色條色，
+// blkNText 是「在淡底色上對比夠」的深色版，用在數字與標題。
 function hexToHsl(h) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
@@ -1013,14 +1034,14 @@ function hslToHex(h, s, l) {
 function blockRoles(surface, text, primary, dark, blocks, raised, onMin) {
   let bars = blocks;
   if (!bars) {
-    // 沒指定色塊顏色時:以主色為第一塊,鄰近色相(±30°、+60°)為其餘三塊
+    // 沒指定色塊顏色時：以主色為第一塊，鄰近色相(±30°、+60°)為其餘三塊
     const [h, s0] = hexToHsl(primary);
     const s = Math.min(0.55, Math.max(0.4, s0));
     const l = dark ? 0.62 : 0.43;
     bars = [primary, hslToHex(h - 30, s, l), hslToHex(h + 30, s, l), hslToHex(h + 60, s, l)];
   }
-  // 淺色主題:色塊底是卡片色混入一點色條色。深色主題:四塊共用同一個「raised」底色,
-  // 只靠左邊細色條與標題字顏色區分,質感比較精緻、不花。
+  // 淺色主題：色塊底是卡片色混入一點色條色。深色主題：四塊共用同一個「raised」底色，
+  // 只靠左邊細色條與標題字顏色區分，質感比較精緻、不花。
   const o = { blkLine: dark ? mixHex(surface, text, 0.17) : "transparent", blkBar: dark ? "3px" : "5px" };
   const darkBase = raised || mixHex(surface, text, 0.08);
   bars.forEach((c, i) => {
@@ -1028,7 +1049,7 @@ function blockRoles(surface, text, primary, dark, blocks, raised, onMin) {
     o[`blk${i + 1}`] = c;
     o[`blk${i + 1}Bg`] = bgc;
     o[`blk${i + 1}Text`] = ensureContrast(c, bgc, text, 4.5);
-    // v4.38.0: 淺色主題的色塊按鈕,白字對比 ≥2.4 就用白字(原本要 4.5 才用白字,結果很多綠色、棕色底配黑字不清楚);
+    // v4.38.0: 淺色主題的色塊按鈕，白字對比 ≥2.4 就用白字(原本要 4.5 才用白字，結果很多綠色、棕色底配黑字不清楚);
     // 深色主題維持原判斷。onMin 可由單一主題覆寫(老虎與苔原維持舊判斷)。
     const need = onMin != null ? onMin : dark ? 4.5 : 2.4;
     o[`blk${i + 1}On`] = contrastRatio("#FFFFFF", c) >= need ? "#FFFFFF" : pickOn("#FFFFFF", c, text);
@@ -1069,12 +1090,12 @@ function savedColorThemeKey() {
     return "original";
   }
 }
-// 腳本一載入就先套用,React 畫面出來時顏色已經是對的。
+// 腳本一載入就先套用，React 畫面出來時顏色已經是對的。
 if (typeof document !== "undefined") applyColorTheme(savedColorThemeKey());
 
 function SpanishVocab() {
-  // v4.29.0: 字型改為自託管(fonts/fonts.css,由 index.html 載入),不再從 Google Fonts 載入,
-  // 使用者的 IP 不會被傳給第三方,離線也能正常顯示。
+  // v4.29.0: 字型改為自託管(fonts/fonts.css,由 index.html 載入),不再從 Google Fonts 載入，
+  // 使用者的 IP 不會被傳給第三方，離線也能正常顯示。
 
   const [mode, setMode] = useState("level");
   const [level, setLevel] = useState("A1");
@@ -1150,15 +1171,15 @@ function SpanishVocab() {
   // 存進同一個 localStorage 物件。
   const [matchGameDate, setMatchGameDate] = useState(savedState.matchGameDate || null);
   // v4.24.0: ser/estar 練習——serEstarDate 存進 localStorage(判斷今天拿過點數沒);
-  // seState 是一輪練習的暫存狀態,不存檔。
+  // seState 是一輪練習的暫存狀態，不存檔。
   const [serEstarDate, setSerEstarDate] = useState(savedState.serEstarDate || null);
   const [seState, setSeState] = useState(null); // { queue, qIndex, firstTry, selected, showFeedback, earned }
   // v4.25.0: 冠詞練習——articlesDate 存進 localStorage(判斷今天拿過點數沒);artState 不存檔。
   const [articlesDate, setArticlesDate] = useState(savedState.articlesDate || null);
-  // v4.26.0: artState 改成「規則練習」共用狀態,多一個 kind 欄位("articles" | "agree")
-  // 決定用哪個題庫;冠詞練習和一致性練習共用同一個畫面。
+  // v4.26.0: artState 改成「規則練習」共用狀態，多一個 kind 欄位("articles" | "agree")
+  // 決定用哪個題庫；冠詞練習和一致性練習共用同一個畫面。
   const [artState, setArtState] = useState(null);
-  // v4.27.0: 配色主題(只影響外觀,存在獨立的 localStorage key)
+  // v4.27.0: 配色主題(只影響外觀，存在獨立的 localStorage key)
   const [colorTheme, setColorTheme] = useState(savedColorThemeKey); // { kind, queue, qIndex, firstTry, selected, showFeedback, earned, results }
   // v4.26.0: 一致性練習——agreeDate 存進 localStorage(判斷今天拿過點數沒)。
   const [agreeDate, setAgreeDate] = useState(savedState.agreeDate || null);
@@ -1221,7 +1242,7 @@ function SpanishVocab() {
     try {
       localStorage.setItem(BACKUP_STORAGE_KEY, JSON.stringify({ app: PROGRESS_FILE_APP, savedAt: new Date().toISOString(), data: currentSaveData() }));
     } catch (e) {
-      /* 空間不足就算了,不阻擋匯入 */
+      /* 空間不足就算了，不阻擋匯入 */
     }
   };
 
@@ -1249,9 +1270,9 @@ function SpanishVocab() {
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      setTransferMsg({ kind: "ok", text: "已匯出。檔案會存在手機的「下載」資料夾,請保存好。" });
+      setTransferMsg({ kind: "ok", text: "已匯出。檔案會存在手機的「下載」資料夾，請保存好。" });
     } catch (e) {
-      setTransferMsg({ kind: "error", text: "匯出失敗,請稍後再試。" });
+      setTransferMsg({ kind: "error", text: "匯出失敗，請稍後再試。" });
     }
   };
 
@@ -1261,7 +1282,7 @@ function SpanishVocab() {
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
       setImportPreview(null);
-      setTransferMsg({ kind: "error", text: "這個檔案太大,不像是進度檔,沒有做任何變更。" });
+      setTransferMsg({ kind: "error", text: "這個檔案太大，不像是進度檔，沒有做任何變更。" });
       return;
     }
     const reader = new FileReader();
@@ -1274,12 +1295,12 @@ function SpanishVocab() {
         setTransferMsg(null);
       } catch (e) {
         setImportPreview(null);
-        setTransferMsg({ kind: "error", text: "這個檔案不是有效的進度檔,沒有做任何變更。" });
+        setTransferMsg({ kind: "error", text: "這個檔案不是有效的進度檔，沒有做任何變更。" });
       }
     };
     reader.onerror = () => {
       setImportPreview(null);
-      setTransferMsg({ kind: "error", text: "讀取檔案失敗,沒有做任何變更。" });
+      setTransferMsg({ kind: "error", text: "讀取檔案失敗，沒有做任何變更。" });
     };
     reader.readAsText(file);
   };
@@ -1289,7 +1310,7 @@ function SpanishVocab() {
     backupCurrentProgress();
     applySaveData(importPreview.data);
     setImportPreview(null);
-    setTransferMsg({ kind: "ok", text: "匯入完成!匯入前的進度已自動備份在這台裝置上,需要的話可以還原。" });
+    setTransferMsg({ kind: "ok", text: "匯入完成!匯入前的進度已自動備份在這台裝置上，需要的話可以還原。" });
   };
 
   const restoreBackup = () => {
@@ -1312,7 +1333,18 @@ function SpanishVocab() {
   }, [unlockMessage]);
 
   const activeKey = mode === "level" ? level : mode === "theme" ? theme : "mistake";
-  const info = mode === "level" ? LEVEL_INFO[level] : mode === "theme" ? THEME_INFO[theme] : MISTAKE_INFO;
+  // v4.39.0: 分級/主題分類色依目前配色調整——淺色主題保證文字對比 ≥4.5,
+  // 深色主題改用「深底＋亮色字」，不再出現淺綠色塊(A1 圓圈、單字 1-100)。
+  const themeRoles = (COLOR_THEME_LIST.find((t) => t.key === colorTheme) || COLOR_THEME_LIST[0]).roles;
+  const tintCat = (ci) => {
+    if (!ci || !/^#[0-9A-Fa-f]{6}$/.test(ci.color || "") || !/^#[0-9A-Fa-f]{6}$/.test(ci.light || "")) return ci;
+    if (themeRoles.dark) {
+      const light = mixHex(themeRoles.surface, ci.color, 0.22);
+      return { ...ci, light, color: ensureContrast(ensureContrast(ci.color, light, "#FFFFFF", 4.5), themeRoles.surface, "#FFFFFF", 4.5) };
+    }
+    return { ...ci, color: ensureContrast(ensureContrast(ci.color, ci.light, themeRoles.ink, 4.5), themeRoles.surface, themeRoles.ink, 4.5) };
+  };
+  const info = tintCat(mode === "level" ? LEVEL_INFO[level] : mode === "theme" ? THEME_INFO[theme] : MISTAKE_INFO);
   const bank = mode === "level" ? WORD_BANK[level] : mode === "theme" ? THEME_BANK[theme] : [];
   const stages = useMemo(
     () => (mode === "theme" ? chunkStagesForTheme(theme, bank) : chunkStages(bank)),
@@ -1320,6 +1352,9 @@ function SpanishVocab() {
   );
   const chapters = useMemo(() => chunkChapters(stages), [stages]);
   const currentChapter = chapters[Math.min(chapterIdx, chapters.length - 1)] || chapters[0];
+  // v4.39.0: 地圖上「下一關」——目前章節第一個還沒玩過的關卡，用主色凸顯，第一次打開就知道從哪開始。
+  const nextLocalIdx = (currentChapter?.stages || []).findIndex((st) => !progress[progKeyFor(mode, activeKey, st.words)]);
+  const nothingPlayedYet = Object.keys(progress).length === 0;
 
   // -----------------------------------------------------------------------
   // "Any due review inside here?" indicators for upper-level navigation
@@ -1513,8 +1548,8 @@ function SpanishVocab() {
   };
 
   // v4.20.0(改動H1): 「已學過的字」定義成「所在小關卡至少完成過一次測驗
-  // (progress[key].plays > 0)」——橫跨所有分級 + 所有主題掃一次,用 Map
-  // 依 es 去重(同一個字如果同時出現在分級跟主題兩邊,只算一份)。只依賴
+  // (progress[key].plays > 0)」——橫跨所有分級 + 所有主題掃一次，用 Map
+  // 依 es 去重(同一個字如果同時出現在分級跟主題兩邊，只算一份)。只依賴
   // progress 這個既有 state,不需要新的追蹤欄位。
   const learnedWordPool = useMemo(() => {
     const pool = new Map();
@@ -1586,9 +1621,9 @@ function SpanishVocab() {
     setScreen("serEstar");
   };
 
-  // v4.26.0: 「規則練習」設定表——冠詞練習(v4.25.0)和一致性練習共用同一個畫面,
+  // v4.26.0: 「規則練習」設定表——冠詞練習(v4.25.0)和一致性練習共用同一個畫面，
   // 差別只在題庫、分類名稱、點數和「今天拿過點數沒」的日期欄位。之後再加同類型
-  // 的練習,只要在 grammar_bank.js 加題庫 + 這裡加一筆設定。
+  // 的練習，只要在 grammar_bank.js 加題庫 + 這裡加一筆設定。
   const RULE_PRACTICES = {
     articles: { title: "冠詞練習", bank: ARTICLES_PRACTICE, cats: ARTICLE_CATS, round: ARTICLES_ROUND, points: POINTS_ARTICLES, doneDate: articlesDate, setDoneDate: setArticlesDate },
     agree: { title: "一致性練習", bank: AGREE_PRACTICE, cats: AGREE_CATS, round: AGREE_ROUND, points: POINTS_AGREE, doneDate: agreeDate, setDoneDate: setAgreeDate },
@@ -1596,9 +1631,9 @@ function SpanishVocab() {
     reflex: { title: "反身動詞練習", bank: REFLEX_PRACTICE, cats: REFLEX_CATS, round: REFLEX_ROUND, points: POINTS_REFLEX, doneDate: reflexDate, setDoneDate: setReflexDate },
   };
 
-  // 從題庫隨機抽 round 題;填空題和選意思題的選項順序也打亂。
-  // v4.36.0 綜合小考:ser/estar、冠詞、一致性、反身動詞四個題庫各抽 EXAM_PER_GROUP 題,
-  // 全部轉成同一種題目格式,cat 改成「題庫」(結果頁就能看到四類各自的答對率)。
+  // 從題庫隨機抽 round 題；填空題和選意思題的選項順序也打亂。
+  // v4.36.0 綜合小考：ser/estar、冠詞、一致性、反身動詞四個題庫各抽 EXAM_PER_GROUP 題，
+  // 全部轉成同一種題目格式，cat 改成「題庫」(結果頁就能看到四類各自的答對率)。
   const buildExamPool = () => {
     const toSerEstar = (q) => {
       const isSer = SER_FORMS.includes(q.answer);
@@ -1650,8 +1685,8 @@ function SpanishVocab() {
     setScreen("match");
   };
 
-  // 點卡片的處理邏輯:左右各選一張，選滿一組就立刻判定。答對:兩張都鎖定
-  // (matched)，連擊+1；答錯:短暫標紅(wrongPair)，連擊歸零，並記一次
+  // 點卡片的處理邏輯：左右各選一張，選滿一組就立刻判定。答對：兩張都鎖定
+  // (matched)，連擊+1；答錯：短暫標紅(wrongPair)，連擊歸零，並記一次
   // wrongAttempts(用來算配對遊戲自己的「正確率」——見 finishMatchGame)。
   const handleMatchTap = (side, idx) => {
     setMatchState((prev) => {
@@ -1997,12 +2032,13 @@ function SpanishVocab() {
     <div style={{ display: "flex", alignItems: "center", gap: "0.7rem", padding: "1.5rem 1.25rem 1rem" }}>
       <button
         onClick={onBack}
+        aria-label="返回"
         style={{
           background: "var(--c-primary)",
           border: "none",
           borderRadius: "9999px",
-          width: "2.2rem",
-          height: "2.2rem",
+          width: "2.75rem",
+          height: "2.75rem",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -2036,16 +2072,16 @@ function SpanishVocab() {
           display: "inline-flex",
           alignItems: "center",
           fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
-          fontSize: "0.68rem",
+          fontSize: "0.72rem",
           fontWeight: 600,
           padding: "0.1rem 0.4rem",
           borderRadius: "0.3rem",
           background: isM ? "#DCE8EF" : "#F2DCE4",
-          color: isM ? "#3E6E8E" : "#A13A5A",
+          color: isM ? "#36617D" : "#A13A5A",
           marginLeft: "0.4rem",
         }}
       >
-        {isM ? "陽性 el" : "陰性 la"}
+        {isM ? "陽性 el" : takesElFeminine(word) ? "陰性 el" : "陰性 la"}
       </span>
     );
   };
@@ -2099,68 +2135,74 @@ function SpanishVocab() {
             </h1>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "0.8rem", gap: "0.5rem" }}>
-            <p style={{ color: "var(--c-muted2)", fontSize: "0.85rem", margin: 0 }}>選分級或主題,開始今天的練習</p>
-            <div style={{ display: "flex", gap: "0.5rem", flexShrink: 0 }}>
+            <p style={{ color: "var(--c-muted2)", fontSize: "0.85rem", margin: 0 }}>選分級或主題，開始今天的練習</p>
+            <div style={{ display: "flex", gap: "0.15rem", flexShrink: 0 }}>
               {/* v4.20.0(改動G): 圖書館入口——刻意放在跟「關於本App」同一
-                  排的獨立圖示按鈕,不是塞進分級/主題/錯題本那排 mode 分頁,
-                  因為圖書館內容(字母/發音規則/代名詞參考)不是單字關卡,不
-                  需要走 mode/bank/stages 那套邏輯,單純是另一個獨立畫面。 */}
+                  排的獨立圖示按鈕，不是塞進分級/主題/錯題本那排 mode 分頁，
+                  因為圖書館內容(字母/發音規則/代名詞參考)不是單字關卡，不
+                  需要走 mode/bank/stages 那套邏輯，單純是另一個獨立畫面。 */}
               <button
                 onClick={() => setScreen("library")}
                 aria-label="圖書館"
                 style={{
-                  background: "var(--c-surface)",
-                  border: "1px solid var(--c-line)",
-                  borderRadius: "9999px",
-                  width: "2.1rem",
-                  height: "2.1rem",
+                  background: "transparent",
+                  border: "none",
+                  padding: 0,
+                  minWidth: "2.75rem",
                   display: "flex",
+                  flexDirection: "column",
                   alignItems: "center",
-                  justifyContent: "center",
+                  gap: "0.2rem",
                   color: "var(--c-muted)",
                   cursor: "pointer",
                   flexShrink: 0,
                 }}
               >
-                <BookOpen size={16} />
+                <span style={{ width: "2.25rem", height: "2.25rem", borderRadius: "9999px", background: "var(--c-surface)", border: "1px solid var(--c-line)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <BookOpen size={16} /></span>
+                <span style={{ fontSize: "0.7rem", fontWeight: 600 }}>圖書館</span>
               </button>
               <button
                 onClick={() => setScreen("games")}
                 aria-label="遊戲區"
                 style={{
-                  background: "var(--c-surface)",
-                  border: "1px solid var(--c-line)",
-                  borderRadius: "9999px",
-                  width: "2.1rem",
-                  height: "2.1rem",
+                  background: "transparent",
+                  border: "none",
+                  padding: 0,
+                  minWidth: "2.75rem",
                   display: "flex",
+                  flexDirection: "column",
                   alignItems: "center",
-                  justifyContent: "center",
+                  gap: "0.2rem",
                   color: "var(--c-muted)",
                   cursor: "pointer",
                   flexShrink: 0,
                 }}
               >
-                <IconGamepad size={16} />
+                <span style={{ width: "2.25rem", height: "2.25rem", borderRadius: "9999px", background: "var(--c-surface)", border: "1px solid var(--c-line)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <IconGamepad size={16} /></span>
+                <span style={{ fontSize: "0.7rem", fontWeight: 600 }}>遊戲</span>
               </button>
               <button
                 onClick={() => setScreen("info")}
-                aria-label="關於本 App"
+                aria-label="配色與設定"
                 style={{
-                  background: "var(--c-surface)",
-                  border: "1px solid var(--c-line)",
-                  borderRadius: "9999px",
-                  width: "2.1rem",
-                  height: "2.1rem",
+                  background: "transparent",
+                  border: "none",
+                  padding: 0,
+                  minWidth: "2.75rem",
                   display: "flex",
+                  flexDirection: "column",
                   alignItems: "center",
-                  justifyContent: "center",
+                  gap: "0.2rem",
                   color: "var(--c-muted)",
                   cursor: "pointer",
                   flexShrink: 0,
                 }}
               >
-                <Info size={16} />
+                <span style={{ width: "2.25rem", height: "2.25rem", borderRadius: "9999px", background: "var(--c-surface)", border: "1px solid var(--c-line)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Palette size={16} /></span>
+                <span style={{ fontSize: "0.7rem", fontWeight: 600 }}>配色</span>
               </button>
             </div>
           </div>
@@ -2188,14 +2230,14 @@ function SpanishVocab() {
           >
             <span style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "var(--c-primaryDeep)" }}>
               <Flame size={15} />
-              <span style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "0.85rem" }}>
+              <span style={{ fontWeight: 700, fontSize: "0.85rem", fontVariantNumeric: "tabular-nums" }}>
                 連續 {computeStreak(checkins, todayStr())} 天
               </span>
             </span>
             <span style={{ width: "1px", height: "1rem", background: "var(--c-line)" }} />
-            <span style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "#B98A2E" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: GOLD_TEXT }}>
               <Sparkles size={15} />
-              <span style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "0.85rem" }}>
+              <span style={{ fontWeight: 700, fontSize: "0.85rem", fontVariantNumeric: "tabular-nums" }}>
                 {points} 點
               </span>
             </span>
@@ -2207,8 +2249,8 @@ function SpanishVocab() {
         </div>
 
         {/* v4.22.0(合併回配對遊戲): 單字配對遊戲入口卡片，取代原本的每日
-            隨堂測驗(同一個位置、同一套「每天限一次」機制)。三種狀態:
-            字數不足(灰色不可點)、今天已完成(灰色不可點,顯示已完成)、
+            隨堂測驗(同一個位置、同一套「每天限一次」機制)。三種狀態：
+            字數不足(灰色不可點)、今天已完成(灰色不可點，顯示已完成)、
             可以挑戰(橘色可點)。 */}
         <div style={{ padding: "0 1.5rem 1.1rem" }}>
           <button
@@ -2313,7 +2355,7 @@ function SpanishVocab() {
           <div style={{ display: "flex", gap: "0.6rem", padding: "0 1.5rem 1.5rem", overflowX: "auto" }}>
             {LEVELS.map((l) => {
               const active = l === level;
-              const li = LEVEL_INFO[l];
+              const li = tintCat(LEVEL_INFO[l]);
               return (
                 <button
                   key={l}
@@ -2359,7 +2401,7 @@ function SpanishVocab() {
               <div key={rowIdx} style={{ display: "flex", gap: "0.55rem", overflowX: "auto" }}>
                 {row.map((t) => {
                   const active = t === theme;
-                  const ti = THEME_INFO[t];
+                  const ti = tintCat(THEME_INFO[t]);
                   return (
                     <button
                       key={t}
@@ -2413,7 +2455,7 @@ function SpanishVocab() {
                     border: `1px solid ${locked ? "var(--c-line)" : chapterDueMap[c.index] ? "#C0392B" : active ? info.color : "var(--c-line3)"}`,
                     background: active && !locked ? info.light : "transparent",
                     color: locked ? "var(--c-faint)" : active ? info.color : "var(--c-muted2)",
-                    fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
+                    fontVariantNumeric: "tabular-nums",
                     fontSize: "0.75rem",
                     fontWeight: 600,
                     cursor: "pointer",
@@ -2466,6 +2508,7 @@ function SpanishVocab() {
                 // own grid tile immediately after the parent stage's tile
                 // (instead of a small overlay icon), so it's a first-class,
                 // independently clickable item in the grid.
+                const isNext = mode !== "mistake" && localIdx === nextLocalIdx && !isDue;
                 const pluralWords = pluralEligibleWords(stage.words);
                 const pluralReady = !!rec && rec.stepIndex >= 2 && pluralWords.length >= PLURAL_SUBSTAGE_MIN_WORDS;
 
@@ -2476,8 +2519,9 @@ function SpanishVocab() {
                     style={{
                       width: "100%",
                       position: "relative",
-                      background: prog ? info.light : "var(--c-surface)",
-                      border: `1.5px solid ${isDue ? "#C0392B" : prog ? info.color : "var(--c-line3)"}`,
+                      background: isNext ? "var(--c-primary)" : prog ? info.light : "var(--c-surface)",
+                      border: `1.5px solid ${isDue ? "#C0392B" : isNext ? "var(--c-primary)" : prog ? info.color : "var(--c-line3)"}`,
+                      boxShadow: isNext ? "0 4px 12px rgba(0,0,0,0.12)" : "none",
                       borderRadius: "0.85rem",
                       padding: "0.75rem 0.5rem",
                       display: "flex",
@@ -2507,13 +2551,13 @@ function SpanishVocab() {
                         fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
                         fontWeight: 700,
                         fontSize: "0.95rem",
-                        color: prog ? info.color : "var(--c-faint)",
+                        color: isNext ? "var(--c-onFill)" : prog ? info.color : "var(--c-muted2)",
                       }}
                     >
                       {stageNumber}
                     </span>
-                    <span style={{ fontSize: "0.62rem", color: isDue ? "#C0392B" : "var(--c-muted2)", fontWeight: isDue ? 700 : 400 }}>
-                      {isDue ? "🔔 該複習了" : prog ? `玩過 ${prog.plays} 次` : "未挑戰"}
+                    <span style={{ fontSize: "0.72rem", color: isDue ? "#C0392B" : isNext ? "var(--c-onFill)" : "var(--c-muted2)", fontWeight: isDue || isNext ? 700 : 400 }}>
+                      {isDue ? "🔔 該複習了" : isNext ? (nothingPlayedYet ? "從這裡開始" : "下一關") : prog ? `玩過 ${prog.plays} 次` : "未挑戰"}
                     </span>
                   </button>,
                 ];
@@ -2538,7 +2582,7 @@ function SpanishVocab() {
                         boxSizing: "border-box",
                       }}
                     >
-                      <Sparkles size={17} color="#B98A2E" />
+                      <Sparkles size={17} color={GOLD_TEXT} />
                       <span
                         style={{
                           fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
@@ -2580,13 +2624,13 @@ function SpanishVocab() {
             {dueMistakeList.length === 0 ? (
               <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.3rem 1.1rem", fontSize: "0.82rem", color: "var(--c-muted)", lineHeight: 1.6 }}>
                 {mistakeList.length === 0
-                  ? "太棒了,目前沒有任何錯題!當你在「分級」或「主題」關卡完成第 14 天複習時,答錯的單字才會自動收錄進這裡。"
-                  : `目前沒有錯題需要複習。錯題本裡共有 ${mistakeList.length} 個字在排程中,下一次複習日期是 ${nextMistakeDueDate}。`}
+                  ? "太棒了，目前沒有任何錯題!當你在「分級」或「主題」關卡完成第 14 天複習時，答錯的單字才會自動收錄進這裡。"
+                  : `目前沒有錯題需要複習。錯題本裡共有 ${mistakeList.length} 個字在排程中，下一次複習日期是 ${nextMistakeDueDate}。`}
               </div>
             ) : (
               <React.Fragment>
                 <p style={{ fontSize: "0.78rem", color: "var(--c-muted)", marginTop: 0, marginBottom: "0.7rem" }}>
-                  以下是今天到期的錯題複習關卡,每關最多 10 個字:
+                  以下是今天到期的錯題複習關卡，每關最多 10 個字：
                 </p>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.7rem" }}>
                   {mistakeChunks.map((chunk, idx) => (
@@ -2687,12 +2731,12 @@ function SpanishVocab() {
                 textAlign: "center",
               }}
             >
-              <Lock size={22} color="#B98A2E" />
+              <Lock size={22} color={GOLD_TEXT} />
               <div style={{ fontSize: "1rem", fontWeight: 700, color: "var(--c-ink)", marginTop: "0.6rem" }}>
                 單字 {chapters.find((c) => c.index === chapterUnlockPrompt.chapterIdx)?.range} 尚未解鎖
               </div>
               <div style={{ fontSize: "0.82rem", color: "var(--c-muted)", marginTop: "0.5rem", lineHeight: 1.6 }}>
-                花 <strong style={{ color: "#B98A2E" }}>{CHAPTER_UNLOCK_POINTS} 點</strong> 就能解鎖這個大關(目前 {points} 點)。
+                花 <strong style={{ color: GOLD_TEXT }}>{CHAPTER_UNLOCK_POINTS} 點</strong> 就能解鎖這個大關(目前 {points} 點)。
               </div>
               {points >= CHAPTER_UNLOCK_POINTS ? (
                 <button
@@ -2713,7 +2757,7 @@ function SpanishVocab() {
                 </button>
               ) : (
                 <div style={{ fontSize: "0.78rem", color: "#C0392B", marginTop: "1rem" }}>
-                  還差 {CHAPTER_UNLOCK_POINTS - points} 點,再多完成幾個小關卡就有了。
+                  還差 {CHAPTER_UNLOCK_POINTS - points} 點，再多完成幾個小關卡就有了。
                 </div>
               )}
               <button
@@ -2775,7 +2819,7 @@ function SpanishVocab() {
         <TopBar title="打卡日曆" onBack={() => setScreen("map")} />
 
         <div style={{ padding: "0 1.25rem" }}>
-          {/* v4.33.0: 學習歷程——把連續天數、最高連續、關卡與遊戲次數集中成一張卡,增加成就感 */}
+          {/* v4.33.0: 學習歷程——把連續天數、最高連續、關卡與遊戲次數集中成一張卡，增加成就感 */}
           {(() => {
             const bestStreak = Math.max(computeBestStreak(checkins), streak);
             const stageList = Object.values(progress);
@@ -2807,7 +2851,7 @@ function SpanishVocab() {
                     </div>
                   ))}
                 </div>
-                {detail && <div style={{ fontSize: "0.68rem", color: "var(--c-muted)", marginTop: "0.6rem" }}>遊戲:{detail}(從現在開始累計)</div>}
+                {detail && <div style={{ fontSize: "0.68rem", color: "var(--c-muted)", marginTop: "0.6rem" }}>遊戲：{detail}(從現在開始累計)</div>}
               </div>
             );
           })()}
@@ -2854,7 +2898,7 @@ function SpanishVocab() {
               </React.Fragment>
             ) : (
               <React.Fragment>
-                <Flame size={16} /> 完成任一個小關卡,就會自動打卡(+{POINTS_CHECKIN} 點)
+                <Flame size={16} /> 完成任一個小關卡，就會自動打卡(+{POINTS_CHECKIN} 點)
               </React.Fragment>
             )}
           </div>
@@ -2903,12 +2947,12 @@ function SpanishVocab() {
             <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "0.9rem 1rem", fontSize: "0.78rem", color: "var(--c-ink2)", lineHeight: 1.6 }}>
               {points >= CHAPTER_UNLOCK_POINTS ? (
                 <React.Fragment>
-                  目前點數已經夠解鎖新章節了!到「分級」地圖挑一個上鎖的大關,花{" "}
-                  <strong style={{ color: "#B98A2E" }}>{CHAPTER_UNLOCK_POINTS} 點</strong> 就能解鎖。
+                  目前點數已經夠解鎖新章節了!到「分級」地圖挑一個上鎖的大關，花{" "}
+                  <strong style={{ color: GOLD_TEXT }}>{CHAPTER_UNLOCK_POINTS} 點</strong> 就能解鎖。
                 </React.Fragment>
               ) : (
                 <React.Fragment>
-                  還差 <strong style={{ color: "#B98A2E" }}>{CHAPTER_UNLOCK_POINTS - points} 點</strong> 就能解鎖下一個大關(每個大關固定 {CHAPTER_UNLOCK_POINTS} 點,目前還有 {totalLockedChapters} 個大關待解鎖)。
+                  還差 <strong style={{ color: GOLD_TEXT }}>{CHAPTER_UNLOCK_POINTS - points} 點</strong> 就能解鎖下一個大關(每個大關固定 {CHAPTER_UNLOCK_POINTS} 點，目前還有 {totalLockedChapters} 個大關待解鎖)。
                 </React.Fragment>
               )}
             </div>
@@ -2932,8 +2976,8 @@ function SpanishVocab() {
         {activeStage.kind === "plural" && (
           <div style={{ padding: "0 1.25rem 0.7rem" }}>
             <div style={{ background: "var(--c-soft2)", borderRadius: "0.9rem", padding: "1rem 1.1rem", fontSize: "0.8rem", color: "var(--c-ink3)", lineHeight: 1.6 }}>
-              <strong>複數規則小提醒:</strong> 字尾是母音(a/e/i/o/u)→ 加 -s;字尾是子音 → 加 -es;字尾是
-              -z → 改成 -ces(例如 lápiz → lápices)。以下是這一關可以練習複數的單字:
+              <strong>複數規則小提醒：</strong> 字尾是母音(a/e/i/o/u)→ 加 -s;字尾是子音 → 加 -es;字尾是
+              -z → 改成 -ces(例如 lápiz → lápices)。以下是這一關可以練習複數的單字：
             </div>
           </div>
         )}
@@ -3004,8 +3048,8 @@ function SpanishVocab() {
               <div style={{ color: "var(--c-muted)", fontSize: "0.75rem", marginTop: "0.15rem" }}>{w.pos}</div>
               <div style={{ fontSize: "1rem", fontWeight: 600, color: "var(--c-ink)", marginTop: "0.5rem" }}>{w.zh}</div>
               {activeStage.kind === "plural" && w.plural && (
-                <div style={{ fontSize: "0.8rem", color: "#B98A2E", marginTop: "0.35rem" }}>
-                  複數:{w.gender === "f" ? "las " : "los "}
+                <div style={{ fontSize: "0.8rem", color: GOLD_TEXT, marginTop: "0.35rem" }}>
+                  複數：{w.gender === "f" ? "las " : "los "}
                   {w.plural}
                 </div>
               )}
@@ -3075,7 +3119,7 @@ function SpanishVocab() {
                   boxSizing: "border-box",
                 }}
               >
-                <Play size={16} /> {activeStage.kind === "plural" ? "開始複數測驗" : "開始測驗"}
+                <Play size={16} /> {activeStage.kind === "plural" ? "開始複數測驗" : `開始測驗(${activeStage.words.length * 2 + activeStage.words.filter((w) => w.gender && !takesElFeminine(w)).length} 題)`}
               </button>
             </React.Fragment>
         </div>
@@ -3122,13 +3166,13 @@ function SpanishVocab() {
                     {pluralPopup.plural}
                   </div>
                   <div style={{ fontSize: "0.75rem", color: "var(--c-muted2)", marginTop: "0.5rem" }}>
-                    單數:{pluralPopup.gender === "f" ? "la " : "el "}
+                    單數：{pluralPopup.gender === "f" ? "la " : "el "}
                     {pluralPopup.es}
                   </div>
                 </React.Fragment>
               )}
               {pluralPopup.note && (
-                <div style={{ fontSize: "0.72rem", color: "#B98A2E", marginTop: pluralPopup.plural ? "0.6rem" : 0 }}>
+                <div style={{ fontSize: "0.72rem", color: GOLD_TEXT, marginTop: pluralPopup.plural ? "0.6rem" : 0 }}>
                   ※ {pluralPopup.note}
                 </div>
               )}
@@ -3430,7 +3474,7 @@ function SpanishVocab() {
               </button>
               {!isCorrect && (
                 <div style={{ fontSize: "0.85rem", color: "#C0392B" }}>
-                  正確答案:<strong>{q.word.es}</strong>
+                  正確答案：<strong>{q.word.es}</strong>
                 </div>
               )}
             </div>
@@ -3485,7 +3529,7 @@ function SpanishVocab() {
             </button>
           </div>
           <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>
-            {q.word.zh} · 這個字是陽性還是陰性?
+            {q.word.zh} · 這個字是陽性還是陰性？
           </div>
         </div>
       );
@@ -3529,7 +3573,7 @@ function SpanishVocab() {
               <Volume2 size={16} />
             </button>
           </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>{q.word.zh} · 它的複數形式是?</div>
+          <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginTop: "0.2rem" }}>{q.word.zh} · 它的複數形式是？</div>
         </div>
       );
       optionsNode = q.options.map((opt, i) => {
@@ -3646,7 +3690,7 @@ function SpanishVocab() {
               </button>
               {!isCorrect && (
                 <div style={{ fontSize: "0.85rem", color: "#C0392B" }}>
-                  正確答案:<strong>{q.word.plural}</strong>
+                  正確答案：<strong>{q.word.plural}</strong>
                 </div>
               )}
             </div>
@@ -3741,11 +3785,11 @@ function SpanishVocab() {
   }
 
   // ---------------------------------------------------------------------
-  // Screen: MATCH(單字配對遊戲,v4.22.0合併回上個session已上線的功能)
+  // Screen: MATCH(單字配對遊戲，v4.22.0合併回上個session已上線的功能)
   // ---------------------------------------------------------------------
   // 跟 quiz 畫面完全獨立的格線點選 UI,不是線性一題一題作答。左欄顯示中文
-  // 意思、右欄顯示西班牙文,各自獨立打亂排序(leftOrder/rightOrder 在
-  // startMatchGame 時就固定,配對成功後卡片留在原地變綠、不會重新排列)。
+  // 意思、右欄顯示西班牙文，各自獨立打亂排序(leftOrder/rightOrder 在
+  // startMatchGame 時就固定，配對成功後卡片留在原地變綠、不會重新排列)。
   if (screen === "match" && matchState) {
     const isWrong = (side, idx) =>
       !!matchState.wrongPair &&
@@ -3791,7 +3835,7 @@ function SpanishVocab() {
           {side === "left" ? pair.zh : pair.es}
         </button>
       );
-      // 右欄(西班牙文)比照全站慣例,額外附一顆發音鈕(答題前後都能聽)。
+      // 右欄(西班牙文)比照全站慣例，額外附一顆發音鈕(答題前後都能聽)。
       if (side === "right") {
         return (
           <div key={`right-${idx}`} style={{ display: "flex", gap: "0.35rem", alignItems: "stretch" }}>
@@ -3830,7 +3874,7 @@ function SpanishVocab() {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "#7D9471", fontWeight: 700, fontSize: "0.85rem" }}>
               <Sparkles size={15} />
-              連擊次數:{matchState.combo}
+              連擊次數：{matchState.combo}
             </div>
             <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontSize: "0.8rem", color: "var(--c-muted)", fontWeight: 600 }}>
               已配對 {matchState.matched.length} / {matchState.pairs.length}
@@ -3847,7 +3891,7 @@ function SpanishVocab() {
           </div>
 
           <div style={{ marginTop: "1.2rem", fontSize: "0.75rem", color: "var(--c-muted2)", textAlign: "center" }}>
-            左邊選一個中文意思,右邊選對應的西班牙文,配對正確會自動鎖定
+            左邊選一個中文意思，右邊選對應的西班牙文，配對正確會自動鎖定
           </div>
         </div>
       </div>
@@ -3969,17 +4013,29 @@ function SpanishVocab() {
   // Screen: INFO (App 說明 / 關於)
   // ---------------------------------------------------------------------
   if (screen === "info") {
-    const Section = ({ title, children }) => (
-      <div style={{ background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" }}>
-        <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)", marginBottom: "0.5rem" }}>
-          {title}
+    // v4.39.0: 說明段落預設收合，點標題展開；配色、怎麼玩、進度備份、版本維持展開。
+    const Section = ({ title, children, fold }) => {
+      const titleStyle = { fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--c-ink)" };
+      const body = <div style={{ fontSize: "0.8rem", color: "var(--c-ink2)", lineHeight: 1.75, marginTop: "0.5rem" }}>{children}</div>;
+      const box = { background: "var(--c-surface)", borderRadius: "0.9rem", padding: "1.1rem 1.15rem", marginBottom: "0.9rem" };
+      if (fold) {
+        return (
+          <details style={box}>
+            <summary style={{ ...titleStyle, cursor: "pointer", minHeight: "1.5rem" }}>{title}</summary>
+            {body}
+          </details>
+        );
+      }
+      return (
+        <div style={box}>
+          <div style={titleStyle}>{title}</div>
+          {body}
         </div>
-        <div style={{ fontSize: "0.8rem", color: "var(--c-ink2)", lineHeight: 1.75 }}>{children}</div>
-      </div>
-    );
+      );
+    };
     return (
       <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
-        <TopBar title="關於本 App" onBack={backToMap} />
+        <TopBar title="配色與設定" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
           <Section title="🎨 配色・選一個今天的心情">
             {[{ label: "淺色", dark: false }, { label: "深色", dark: true }].map((grp) => (
@@ -4024,74 +4080,80 @@ function SpanishVocab() {
             ))}
           </Section>
 
-          <Section title="📖 這是什麼">
-            「西班牙文：單字與文法小遊戲」是一款單頁、純前端的西班牙文單字與文法練習 App。透過「分級(CEFR
-            A1–B2)」與「主題」兩種角度收錄單字,每 10 個字一個小關卡,搭配學習卡片與多種測驗題型(中譯西、西譯中、聽音辨義、拼寫、陰陽性判斷),
-            幫助你循序漸進地記憶單字。
+          <Section title="📖 怎麼玩">
+            ① 首頁選「分級」(A1–B2)或「主題」，每 10 個字一關，先看單字卡再做測驗。
+            <br />
+            ② 隔幾天關卡會亮紅點「該複習了」，回來重測記得更牢。
+            <br />
+            ③ 每天完成一關自動打卡、拿點數，點數可以解鎖更多單字。
+            <br />
+            ④ 圖書館查發音和文法規則，遊戲區練文法題。
+            <br />
+            下面幾段是詳細規則，點標題展開。
           </Section>
 
-          <Section title="🔁 間隔重複複習">
+          <Section title="🔁 間隔重複複習" fold>
             每個小關卡第一次學習並完成測驗後(視為「第 1 天」),App
-            會在關卡地圖上用紅點與文字標記提醒你:第 2 天、第 3 天、第 7 天、第 14 天各回來複習一次(在到期日「當天或之後」重新測驗該關卡才算完成一次複習,提前重玩不會影響排程)。
+            會在關卡地圖上用紅點與文字標記提醒你：第 2 天、第 3 天、第 7 天、第 14 天各回來複習一次(在到期日「當天或之後」重新測驗該關卡才算完成一次複習，提前重玩不會影響排程)。
             <br />
             <br />
             這個提醒只會顯示在 App 畫面裡(關卡會標示「🔔
-            該複習了」),因為這是純前端的靜態網頁、沒有伺服器,無法在你關掉分頁後主動推播通知——請養成定期打開 App 看看有沒有關卡該複習的習慣。關卡沒有鎖定機制,任何時候都可以自由重玩、複習。
+            該複習了」),App 目前不會發送通知——請養成定期打開 App 看看有沒有關卡該複習的習慣。關卡沒有鎖定機制，任何時候都可以自由重玩、複習。
           </Section>
 
-          <Section title="✏️ 測驗小技巧">
+          <Section title="✏️ 測驗小技巧" fold>
             答錯的字會在同一次測驗中稍後重新出現一次(最多重考 2
-            次、總共最多考 3 次,答對就不會再出現),讓當次測驗多一點加強練習,不會計入或取代原本的題目。
+            次、總共最多考 3 次，答對就不會再出現),讓當次測驗多一點加強練習，不會計入或取代原本的題目。
             <br />
             <br />
-            聽力題(聽音辨義)出現時會自動播放一次發音;如果不方便開音效,也可以在關卡開始前勾選「跳過聽力題」——這個設定只在當次測驗有效,不會被記住。
+            聽力題(聽音辨義)出現時會自動播放一次發音；如果不方便開音效，也可以在關卡開始前勾選「跳過聽力題」——這個設定只在當次測驗有效，不會被記住。
             <br />
             <br />
-            有些關卡完成第 3 天複習後,關卡地圖上會直接多出一個「✨ N-los/las」的複數練習關卡,可以額外練習這批單字的複數形式(教學 + 測驗),這是獨立的加強練習,不影響主要的複習排程。
+            有些關卡完成第 3 天複習後，關卡地圖上會直接多出一個「✨ N-los/las」的複數練習關卡，可以額外練習這批單字的複數形式(教學 + 測驗),這是獨立的加強練習，不影響主要的複習排程。
           </Section>
 
-          <Section title="📕 錯題本與錯題關卡">
-            當某個關卡「第 14 天」的複習測驗中答錯某些字,那些字會自動被收錄進「錯題本」,並出現在「錯題本」分頁裡,以每
+          <Section title="📕 錯題本與錯題關卡" fold>
+            當某個關卡「第 14 天」的複習測驗中答錯某些字，那些字會自動被收錄進「錯題本」，並出現在「錯題本」分頁裡，以每
             10 個字一組形成獨立的錯題複習關卡。
             <br />
             <br />
-            錯題關卡本身也依照同樣的第 2 / 3 / 7 / 14 天規律提醒複習;如果一個錯題在它自己的第 14
-            天複習時終於答對了,就會從錯題本「畢業」移除,不再出現;如果仍然答錯,則會重新從今天開始計算下一輪 2 / 3 / 7 /
-            14 天循環,直到真正記熟為止。
+            錯題關卡本身也依照同樣的第 2 / 3 / 7 / 14 天規律提醒複習；如果一個錯題在它自己的第 14
+            天複習時終於答對了，就會從錯題本「畢業」移除，不再出現；如果仍然答錯，則會重新從今天開始計算下一輪 2 / 3 / 7 /
+            14 天循環，直到真正記熟為止。
           </Section>
 
-          <Section title="🔥 打卡與點數">
-            點擊地圖上方的「連續 N 天 · 點數」小卡片可以打開打卡日曆。打卡是全自動的:每天完成一次小關卡測驗(不含錯題複習跟複數形子關卡),就會自動算作當天已打卡,並拿到 {POINTS_CHECKIN}{" "}
-            點打卡點數;每次完成小關卡測驗另外再拿 {POINTS_STAGE_COMPLETE} 點,每次都算、沒有每日上限。
+          <Section title="🔥 打卡與點數" fold>
+            點擊地圖上方的「連續 N 天 · 點數」小卡片可以打開打卡日曆。打卡是全自動的：每天完成一次小關卡測驗(不含錯題複習跟複數形子關卡),就會自動算作當天已打卡，並拿到 {POINTS_CHECKIN}{" "}
+            點打卡點數；每次完成小關卡測驗另外再拿 {POINTS_STAGE_COMPLETE} 點，每次都算、沒有每日上限。
             <br />
-            沒有手動打卡按鈕了——當天沒有完成任何關卡的話,那天就不會算打卡。
+            沒有手動打卡按鈕了——當天沒有完成任何關卡的話，那天就不會算打卡。
             <br />
             <br />
-            連續打卡天數(streak)只要中斷一天就會歸零重新算;如果一整週(週一到週日)七天都有打卡,當週會額外拿到{" "}
+            連續打卡天數(streak)只要中斷一天就會歸零重新算；如果一整週(週一到週日)七天都有打卡，當週會額外拿到{" "}
             {POINTS_FULL_WEEK_BONUS} 點全勤獎勵。
             <br />
             <br />
-            點數用來解鎖章節:每個分級(A1/A2/B1/B2)的第一個大關(前100字)永遠免費,第二個大關開始,每個大關都要花{" "}
-            {CHAPTER_UNLOCK_POINTS} 點手動解鎖——點選上鎖的大關標籤會跳出確認畫面,點數夠的話按一下就解鎖,不會不小心手滑花掉。「主題」分頁的內容不受點數限制,任何時候都能自由練習。
+            點數用來解鎖章節：每個分級(A1/A2/B1/B2)的第一個大關(前100字)永遠免費，第二個大關開始，每個大關都要花{" "}
+            {CHAPTER_UNLOCK_POINTS} 點手動解鎖——點選上鎖的大關標籤會跳出確認畫面，點數夠的話按一下就解鎖，不會不小心手滑花掉。「主題」分頁的內容不受點數限制，任何時候都能自由練習。
             <br />
             <br />
-            地圖上方打卡卡片下面的「單字配對遊戲」,每天可以挑戰一次,固定配對 {MATCH_PAIR_COUNT}{" "}
-            組(優先抽錯題本跟今天待複習到期的字,不夠的話從其他已學過的字補滿),左邊中文、右邊西班牙文,點兩邊各一張卡片配對,全部配對成功可以拿 {POINTS_MATCH_GAME} 點,不影響任何關卡的複習排程。
+            地圖上方打卡卡片下面的「單字配對遊戲」，每天可以挑戰一次，固定配對 {MATCH_PAIR_COUNT}{" "}
+            組(優先抽錯題本跟今天待複習到期的字，不夠的話從其他已學過的字補滿),左邊中文、右邊西班牙文，點兩邊各一張卡片配對，全部配對成功可以拿 {POINTS_MATCH_GAME} 點，不影響任何關卡的複習排程。
           </Section>
 
-          <Section title="📚 圖書館">
-            點頂部書本圖示可以打開「圖書館」,裡面是字母表、發音規則、人稱代名詞/所有格/反身代名詞/疑問詞的參考表,以及 ser 與 estar、反身動詞、職業與工作等文法規則卡。
+          <Section title="📚 圖書館" fold>
+            點首頁右上的「圖書館」可以打開「圖書館」，裡面是字母表、發音規則、人稱代名詞/所有格/反身代名詞/疑問詞的參考表，以及 ser 與 estar、反身動詞、職業與工作等文法規則卡。
           </Section>
 
-          <Section title="🎮 遊戲區">
-            點頂部手把圖示可以打開「遊戲區」,裡面是 ser / estar、冠詞、一致性、反身動詞四個練習,以及把四類混在一起的「綜合小考」(20 題)。答錯的題目會在最後再出一次,每個練習每天第一次完成拿 10 點,綜合小考拿 20 點。
+          <Section title="🎮 遊戲區" fold>
+            點首頁右上的「遊戲」可以打開「遊戲區」，裡面是 ser / estar、冠詞、一致性、反身動詞四個練習，以及把四類混在一起的「綜合小考」(20 題)。答錯的題目會在最後再出一次，每個練習每天第一次完成拿 10 點，綜合小考拿 20 點。
           </Section>
 
           <Section title="💾 資料儲存">
-            所有學習進度、複習排程、錯題本,以及打卡紀錄跟點數,都只儲存在你目前使用的這個瀏覽器裡(localStorage),不會上傳到任何伺服器。
+            所有學習進度、複習排程、錯題本，以及打卡紀錄跟點數，都只存在這支手機上，不會上傳到任何地方。
             <br />
             <br />
-            換一台裝置、換一個瀏覽器、換網址,或清除瀏覽器資料/隱私瀏覽模式,都會讓紀錄消失。目前沒有雲端同步,所以要搬進度請用下面的「匯出／匯入」:換之前先按「匯出進度」存成檔案,到新的裝置打開 App,再按「匯入進度」選那個檔案,就能接著學。
+            換一台裝置、換一個瀏覽器、換網址，或清除瀏覽器資料/隱私瀏覽模式，都會讓紀錄消失。目前沒有雲端同步，所以要搬進度請用下面的「匯出／匯入」：換之前先按「匯出進度」存成檔案，到新的裝置打開 App,再按「匯入進度」選那個檔案，就能接著學。
             <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", marginTop: "0.8rem" }}>
               <button
                 onClick={exportProgress}
@@ -4108,13 +4170,13 @@ function SpanishVocab() {
             </div>
             {importPreview && (
               <div style={{ marginTop: "0.8rem", padding: "0.8rem", borderRadius: "0.7rem", background: "var(--c-surface2)", color: "var(--c-ink)" }}>
-                <div style={{ fontWeight: 700, marginBottom: "0.3rem" }}>確認要匯入嗎?</div>
-                匯入檔:點數 {importPreview.data.points}、打卡 {Object.keys(importPreview.data.checkins).length} 天、玩過 {Object.keys(importPreview.data.progress).length} 個關卡
+                <div style={{ fontWeight: 700, marginBottom: "0.3rem" }}>確認要匯入嗎？</div>
+                匯入檔：點數 {importPreview.data.points}、打卡 {Object.keys(importPreview.data.checkins).length} 天、玩過 {Object.keys(importPreview.data.progress).length} 個關卡
                 {importPreview.exportedAt ? `(匯出時間 ${importPreview.exportedAt.slice(0, 10)})` : ""}。
                 <br />
-                這台裝置目前:點數 {points}、打卡 {Object.keys(checkins).length} 天、玩過 {Object.keys(progress).length} 個關卡。
+                這台裝置目前：點數 {points}、打卡 {Object.keys(checkins).length} 天、玩過 {Object.keys(progress).length} 個關卡。
                 <br />
-                匯入會「取代」目前的進度;匯入前會自動備份目前的進度。
+                匯入會「取代」目前的進度；匯入前會自動備份目前的進度。
                 <div style={{ display: "flex", gap: "0.6rem", marginTop: "0.6rem" }}>
                   <button
                     onClick={confirmImport}
@@ -4148,14 +4210,14 @@ function SpanishVocab() {
           </Section>
 
           <Section title="🛠️ 版本資訊">
-            目前版本:<strong>{APP_VERSION}</strong>
+            目前版本：<strong>{APP_VERSION}</strong>
             <br />
-            更新日期:{APP_UPDATED}
+            更新日期：{APP_UPDATED}
             <br />
-            製作者:{APP_MAKER}
+            製作者：{APP_MAKER}
           </Section>
 
-          <Section title="📝 更新紀錄">
+          <Section title="📝 更新紀錄" fold>
             {(changelogOpen ? CHANGELOG : CHANGELOG.slice(0, 1)).map((c, i) => (
               <div key={i} style={{ marginBottom: "0.7rem" }}>
                 <div style={{ fontWeight: 700, color: "var(--c-ink)" }}>
@@ -4188,15 +4250,15 @@ function SpanishVocab() {
 
   // ---------------------------------------------------------------------
   // Screen: LIBRARY (v4.20.0 改動G:圖書館大單元——字母表/發音規則/人稱
-  // 代名詞/所有格/反身代名詞/疑問詞參考,純靜態內容,不涉及 SRS/計分。
-  // 獨立於 mode(level/theme/mistake)之外的第四個畫面,不吃 bank/stages。
+  // 代名詞/所有格/反身代名詞/疑問詞參考，純靜態內容，不涉及 SRS/計分。
+  // 獨立於 mode(level/theme/mistake)之外的第四個畫面，不吃 bank/stages。
   // ---------------------------------------------------------------------
   // Screen: LIBRARY (v4.20.0 改動G,v4.21.0 改版H:圖書館大單元——字母表/
-  // 發音規則/人稱代名詞/所有格/反身代名詞/疑問詞參考,純靜態內容,不涉及
-  // SRS/計分。獨立於 mode(level/theme/mistake)之外的第四個畫面,不吃
+  // 發音規則/人稱代名詞/所有格/反身代名詞/疑問詞參考，純靜態內容，不涉及
+  // SRS/計分。獨立於 mode(level/theme/mistake)之外的第四個畫面，不吃
   // bank/stages。
   //
-  // v4.21.0 改版:原本 6 個 Section 一次全部往下捲，改成「兩排 pill 分類
+  // v4.21.0 改版：原本 6 個 Section 一次全部往下捲，改成「兩排 pill 分類
   // 列表 → 點了切換成獨立內容頁」，比照主題頁籤的瀏覽邏輯。LIBRARY_TOPICS
   // 是這次改版新增的設定陣列，把「分類要顯示什麼」跟「怎麼渲染」分開，
   // 之後要調整分類順序/新增分類，改這個陣列就好，不用動下面的渲染邏輯。
@@ -4251,7 +4313,7 @@ function SpanishVocab() {
     // 哪一排 pill（1 = 發音基礎，2 = 文法參考）。content 是一個 render
     // function，回傳該分類的內容（沿用原本各 Section 裡的內容，只是拆開）。
     // v4.23.0: 通用「規則卡」渲染——跟發音規則同樣的 title/body/examples 格式。
-    // v4.33.0: 每一條規則一個色塊(四色輪流):左邊色條 + 淡底色,標題加粗,例子拆成小標籤,
+    // v4.33.0: 每一條規則一個色塊(四色輪流):左邊色條 + 淡底色，標題加粗，例子拆成小標籤，
     // 一眼就能分出「哪些字是同一組」。顏色全部跟著配色主題走。
     const RuleCards = ({ rules }) => (
       <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
@@ -4353,7 +4415,7 @@ function SpanishVocab() {
       {
         // v4.21.0(改動J): 「母音與雙三母音」——強弱母音組合、三母音、以及
         // Hiato 例外，沿用跟 PRONUNCIATION_RULES 一樣的 title/body/examples
-        // 卡片渲染方式(examples 為空陣列時就不顯示「例:」那一行)。
+        // 卡片渲染方式(examples 為空陣列時就不顯示「例：」那一行)。
         key: "vowels",
         label: "母音與雙三母音",
         row: 1,
@@ -4398,7 +4460,7 @@ function SpanishVocab() {
               cols={[{ key: "note", value: (r) => r.note }]}
             />
             <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.5rem" }}>
-              只列基本形式;完整陰陽性/單複數變化(如 nuestro/nuestra/nuestros/nuestras)之後有需要再擴充。
+              只列基本形式；完整陰陽性/單複數變化(如 nuestro/nuestra/nuestros/nuestras)之後有需要再擴充。
             </div>
           </React.Fragment>
         ),
@@ -4415,7 +4477,7 @@ function SpanishVocab() {
               cols={[{ key: "reflexive", value: (r) => r.reflexive }]}
             />
             <div style={{ color: "var(--c-muted)", fontSize: "0.72rem", marginTop: "0.5rem" }}>
-              常見反身動詞範例:llamarse(名叫)→ me llamo, te llamas, se llama...
+              常見反身動詞範例：llamarse(名叫)→ me llamo, te llamas, se llama...
             </div>
           </React.Fragment>
         ),
@@ -4432,7 +4494,7 @@ function SpanishVocab() {
           />
         ),
       },
-      // v4.23.0: 第三排「文法規則」。四張卡都用同一個 RuleCards 渲染,資料在
+      // v4.23.0: 第三排「文法規則」。四張卡都用同一個 RuleCards 渲染，資料在
       // grammar_bank.js(GRAMMAR_*),之後新增文法卡只要加資料 + 這裡一行設定。
       { key: "serEstar", label: "ser 與 estar", row: 3, Icon: IconScale, content: () => <RuleCards rules={GRAMMAR_SER_ESTAR} /> },
       { key: "reflexiveVerbs", label: "反身動詞", row: 3, Icon: IconReflexive, content: () => <RuleCards rules={GRAMMAR_REFLEXIVE} /> },
@@ -4503,7 +4565,7 @@ function SpanishVocab() {
           <PillRow rowNum={3} rowLabel="文法規則" />
 
           {/* v4.30.0: 代名詞變化練習先隱藏(上架前)。練習本身的程式碼還在(screen === "pronounLab"),
-              只拿掉這裡的入口按鈕;要開回來,從 v4.29.0 的這個位置把「✍️ 代名詞變化練習」Section 貼回來即可。 */}
+              只拿掉這裡的入口按鈕；要開回來，從 v4.29.0 的這個位置把「✍️ 代名詞變化練習」Section 貼回來即可。 */}
 
         </div>
       </div>
@@ -4514,11 +4576,11 @@ function SpanishVocab() {
   // ---------------------------------------------------------------------
   // Screen: GAMES 遊戲區 (v4.32.0)
   // 從「圖書館」搬出來的練習小遊戲(ser/estar、冠詞、一致性、反身動詞)。圖書館保留
-  // 純參考內容;之後新增的小遊戲都加在這一頁。
+  // 純參考內容；之後新增的小遊戲都加在這一頁。
   // ---------------------------------------------------------------------
   if (screen === "games") {
     // v4.37.0: 每個遊戲一個色塊(跟圖書館色塊同一套顏色):淡底色 + 左色條 + 同色標題與按鈕。
-    const Section = ({ title, tone = 1, children }) => (
+    const Section = ({ title, tone = 1, icon: Ico, children }) => (
       <div
         style={{
           background: `var(--c-blk${tone}Bg)`,
@@ -4532,7 +4594,8 @@ function SpanishVocab() {
         }}
       >
         {title && (
-          <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 600, fontSize: "0.95rem", color: `var(--c-blk${tone}Text)`, marginBottom: "0.5rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', serif", fontWeight: 600, fontSize: "0.95rem", color: `var(--c-blk${tone}Text)`, marginBottom: "0.5rem" }}>
+            {Ico && <Ico size={17} />}
             {title}
           </div>
         )}
@@ -4543,9 +4606,9 @@ function SpanishVocab() {
       <div style={{ minHeight: "100vh", background: "var(--c-bg)", fontFamily: "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", paddingBottom: "3rem" }}>
         <TopBar title="遊戲區" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
-          <Section title="🎓 綜合小考" tone={1}>
-            ser / estar、冠詞、一致性、反身動詞四類各抽 5 題,共 20 題,答完顯示各類答對率與最需要加強的地方。每題都有解析,答錯的題目最後會再出一次。
-            {examDate === todayStr() ? " 今天的 20 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_EXAM} 點。`}
+          <Section title="綜合小考" tone={1} icon={BookOpenCheck}>
+            ser / estar、冠詞、一致性、反身動詞四類各抽 5 題，共 20 題，答完顯示各類答對率與最需要加強的地方。每題都有解析，答錯的題目最後會再出一次。
+            {examDate === todayStr() ? " 今天的 20 點已經拿過，可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_EXAM} 點。`}
             <button
               onClick={startExam}
               style={{
@@ -4566,9 +4629,9 @@ function SpanishVocab() {
             </button>
           </Section>
 
-          <Section title="⚖️ ser / estar 練習" tone={2}>
-            看句子選出正確的動詞變化,12 個選項(ser 6 個 + estar 6 個)一次練到「用哪個動詞」跟「主詞配哪個變位」。一輪 10 題,答錯的題目會在最後再出一次。
-            {serEstarDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_SER_ESTAR} 點。`}
+          <Section title="ser / estar 練習" tone={2} icon={IconScale}>
+            看句子選出正確的動詞變化，12 個選項(ser 6 個 + estar 6 個)一次練到「用哪個動詞」跟「主詞配哪個變位」。一輪 10 題，答錯的題目會在最後再出一次。
+            {serEstarDate === todayStr() ? " 今天的 10 點已經拿過，可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_SER_ESTAR} 點。`}
             <button
               onClick={startSerEstar}
               style={{
@@ -4589,9 +4652,9 @@ function SpanishVocab() {
             </button>
           </Section>
 
-          <Section title="📝 冠詞練習" tone={3}>
-            el / la / un / una / lo / al / del 該用哪一個?填空選冠詞,或判斷句子對不對,答完顯示規則解析(規則整理在上面「冠詞」卡)。一輪 10 題,答錯的題目會在最後再出一次,結束時看各類規則的答對率。
-            {articlesDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_ARTICLES} 點。`}
+          <Section title="冠詞練習" tone={3} icon={IconArticle}>
+            el / la / un / una / lo / al / del 該用哪一個？填空選冠詞，或判斷句子對不對，答完顯示規則解析(規則整理在圖書館的「冠詞」)。一輪 10 題，答錯的題目會在最後再出一次，結束時看各類規則的答對率。
+            {articlesDate === todayStr() ? " 今天的 10 點已經拿過，可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_ARTICLES} 點。`}
             <button
               onClick={startArticles}
               style={{
@@ -4612,9 +4675,9 @@ function SpanishVocab() {
             </button>
           </Section>
 
-          <Section title="🔗 一致性練習" tone={4}>
-            形容詞、指示詞(este / ese / aquel)、所有格(mi / nuestro…)要跟名詞的性別和單複數一致;另外練 buen / gran 字尾省略,以及形容詞放前放後意思會變(規則整理在上面「形容詞」卡)。一輪 10 題,答錯的題目會在最後再出一次,結束時看各類規則的答對率。
-            {agreeDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_AGREE} 點。`}
+          <Section title="一致性練習" tone={4} icon={IconAdjective}>
+            形容詞、指示詞(este / ese / aquel)、所有格(mi / nuestro…)要跟名詞的性別和單複數一致；另外練 buen / gran 字尾省略，以及形容詞放前放後意思會變(規則整理在圖書館的「形容詞」)。一輪 10 題，答錯的題目會在最後再出一次，結束時看各類規則的答對率。
+            {agreeDate === todayStr() ? " 今天的 10 點已經拿過，可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_AGREE} 點。`}
             <button
               onClick={startAgree}
               style={{
@@ -4635,9 +4698,9 @@ function SpanishVocab() {
             </button>
           </Section>
 
-          <Section title="🪞 反身動詞練習" tone={1}>
-            練習 App 字庫裡全部 43 個反身動詞,四種題型混合出題:選出正確的反身代名詞＋變位(含變根動詞和命令句)、判斷要不要加 se、分辨動作(me siento)還是狀態(estoy sentada)、挑出錯句。一輪 10 題,答錯的題目會在最後再出一次,結束時看各類題型的答對率。
-            {reflexDate === todayStr() ? " 今天的 10 點已經拿過,可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_REFLEX} 點。`}
+          <Section title="反身動詞練習" tone={1} icon={IconReflexive}>
+            練習 App 字庫裡全部 43 個反身動詞，四種題型混合出題：選出正確的反身代名詞＋變位(含變根動詞和命令句)、判斷要不要加 se、分辨動作(me siento)還是狀態(estoy sentada)、挑出錯句。一輪 10 題，答錯的題目會在最後再出一次，結束時看各類題型的答對率。
+            {reflexDate === todayStr() ? " 今天的 10 點已經拿過，可以繼續練習。" : ` 每天第一次完成拿 ${POINTS_REFLEX} 點。`}
             <button
               onClick={startReflex}
               style={{
@@ -4666,8 +4729,8 @@ function SpanishVocab() {
   // ---------------------------------------------------------------------
   // Screen: SER / ESTAR 練習 (v4.24.0)
   //
-  // 跟代名詞變化練習一樣是獨立模組:不接 SRS、不寫錯題本。唯一會寫入的是
-  // 點數 + serEstarDate(每天第一次完成拿點數)。計分只算「第一次就答對」的題數,
+  // 跟代名詞變化練習一樣是獨立模組：不接 SRS、不寫錯題本。唯一會寫入的是
+  // 點數 + serEstarDate(每天第一次完成拿點數)。計分只算「第一次就答對」的題數，
   // 答錯的題目會補一次到隊伍最後(retry:true),補答不再重複補、也不計分。
   // ---------------------------------------------------------------------
   if (screen === "serEstar" && seState) {
@@ -4875,13 +4938,13 @@ function SpanishVocab() {
   }
 
   // ---------------------------------------------------------------------
-  // Screen: 規則練習(冠詞練習 v4.25.0;v4.26.0 起一致性練習也共用這個畫面,
+  // Screen: 規則練習(冠詞練習 v4.25.0;v4.26.0 起一致性練習也共用這個畫面，
   // 題庫與點數設定見上方 RULE_PRACTICES。v4.26.0 新增 type:"mean" = 看句子選中文意思)
   //
-  // 跟 ser/estar 練習同一套架構:獨立模組,不接 SRS、不寫錯題本,只寫入點數 +
-  // articlesDate。兩種題型:fill(選冠詞填空)、tf(判斷句子對錯,錯句顯示正確寫法)。
-  // 計分只算第一次就答對;答錯的題目補一次到最後(retry:true),不計分。
-  // results 記錄第一次作答的對錯,結果畫面用來算各類規則的答對率。
+  // 跟 ser/estar 練習同一套架構：獨立模組，不接 SRS、不寫錯題本，只寫入點數 +
+  // articlesDate。兩種題型：fill(選冠詞填空)、tf(判斷句子對錯，錯句顯示正確寫法)。
+  // 計分只算第一次就答對；答錯的題目補一次到最後(retry:true),不計分。
+  // results 記錄第一次作答的對錯，結果畫面用來算各類規則的答對率。
   // ---------------------------------------------------------------------
   if (screen === "rulePractice" && artState) {
     const rp = RULE_PRACTICES[artState.kind];
@@ -4941,7 +5004,7 @@ function SpanishVocab() {
               const weak = Object.keys(rp.cats).filter((c) => byCat[c] && byCat[c].ok < byCat[c].n).sort((a, b) => byCat[a].ok / byCat[a].n - byCat[b].ok / byCat[b].n)[0];
               return (
                 <div style={{ marginTop: "0.9rem", fontSize: "0.78rem", color: "var(--c-ink2)", textAlign: "left", background: "var(--c-soft2)", borderRadius: "0.6rem", padding: "0.6rem 0.75rem" }}>
-                  {weak ? `這次最需要加強:${rp.cats[weak]}(${byCat[weak].ok}/${byCat[weak].n})。回遊戲區做對應的練習,或到圖書館看規則卡。` : "四類全部答對,太棒了!"}
+                  {weak ? `這次最需要加強:${rp.cats[weak]}(${byCat[weak].ok}/${byCat[weak].n})。回遊戲區做對應的練習，或到圖書館看規則卡。` : "四類全部答對，太棒了!"}
                 </div>
               );
             })()}
@@ -5001,8 +5064,8 @@ function SpanishVocab() {
     };
 
     const [before, after] = q.type === "fill" ? q.sentence.split("___") : [q.sentence, ""];
-    // v4.26.0: 選項排幾欄——選意思題一律單欄;選項字太長(例如 trabajadores、
-    // problema económico)時改少欄,避免字被切掉。
+    // v4.26.0: 選項排幾欄——選意思題一律單欄；選項字太長(例如 trabajadores、
+    // problema económico)時改少欄，避免字被切掉。
     const longest = Math.max(...q.choices.map((c) => c.length));
     const choiceCols = q.type === "mean" || longest > 14 ? 1 : q.choices.length === 3 ? (longest > 9 ? 1 : 3) : 2;
     const blankText = artState.showFeedback ? (q.answer === ARTICLE_NONE ? "∅" : q.answer) : "?";
@@ -5095,7 +5158,7 @@ function SpanishVocab() {
                 {q.reason}
                 {q.type === "tf" && !q.ok && (
                   <div style={{ marginTop: "0.35rem" }}>
-                    正確寫法:<b style={{ color: "#5B7F5A" }}>{q.fix}</b>
+                    正確寫法：<b style={{ color: "#5B7F5A" }}>{q.fix}</b>
                   </div>
                 )}
               </div>
@@ -5126,7 +5189,7 @@ function SpanishVocab() {
   // Screen: PRONOUN LAB (v4.20.0 改動H2:三層代名詞變化練習模組)
   //
   // 刻意完全獨立於 quizState/activeStage/SRS/points 之外——見上面 labStep 等
-  // state 宣告處的說明。壞了只會壞這個畫面,不影響主要單字測驗引擎;也不
+  // state 宣告處的說明。壞了只會壞這個畫面，不影響主要單字測驗引擎；也不
   // 寫入 localStorage(練習結果不需要跨裝置/跨次保存)。
   // ---------------------------------------------------------------------
   if (screen === "pronounLab") {
@@ -5182,7 +5245,7 @@ function SpanishVocab() {
           <TopBar title="代名詞變化練習" onBack={() => setScreen("games")} />
           <div style={{ padding: "0 1.25rem" }}>
             <p style={{ fontSize: "0.8rem", color: "var(--c-muted)", marginBottom: "0.8rem" }}>
-              先選一層,再選一個動詞開始練習。
+              先選一層，再選一個動詞開始練習。
             </p>
             <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1.1rem" }}>
               {[
@@ -5458,7 +5521,7 @@ function SpanishVocab() {
 
             {labTableChecked ? (
               <div style={{ marginTop: "0.9rem", fontWeight: 700, color: "var(--c-primaryDeep)", fontSize: "0.85rem" }}>
-                填空表格:{tableCorrectCount} / {tableTotal} 格正確
+                填空表格：{tableCorrectCount} / {tableTotal} 格正確
               </div>
             ) : (
               <button
@@ -5496,14 +5559,14 @@ function SpanishVocab() {
                             fontSize: "0.78rem",
                           }}
                         />
-                        {bad && <div style={{ fontSize: "0.65rem", color: "#C0392B", marginTop: "0.2rem" }}>正確答案:{item.answer}</div>}
+                        {bad && <div style={{ fontSize: "0.65rem", color: "#C0392B", marginTop: "0.2rem" }}>正確答案：{item.answer}</div>}
                       </div>
                     );
                   })}
                 </div>
                 {labQwChecked ? (
                   <div style={{ marginTop: "0.7rem", fontWeight: 700, color: "var(--c-primaryDeep)", fontSize: "0.85rem" }}>
-                    疑問詞:{qwCorrectCount} / {qwTotal} 題正確
+                    疑問詞：{qwCorrectCount} / {qwTotal} 題正確
                   </div>
                 ) : (
                   <button

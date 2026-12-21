@@ -1,14 +1,14 @@
 // ===========================================================================
 // grammar_bank.js — 「圖書館」大單元的參考內容 + 代名詞變化練習模組的題庫
 // v4.20.0(改動G+H)新增。刻意獨立成自己的檔案(跟 word_bank.js/theme_bank.js
-// 同一種模式):純資料、沒有邏輯,之後要調整文法說明文字、增減動詞,不需要碰
+// 同一種模式):純資料、沒有邏輯，之後要調整文法說明文字、增減動詞，不需要碰
 // app.js,也不需要重新 esbuild。
 //
-// 這份資料同時餵給兩個功能:
+// 這份資料同時餵給兩個功能：
 //   1. 圖書館畫面裡的靜態參考表(字母表/發音規則/代名詞/所有格/反身代名詞)
 //   2. 「代名詞變化練習」三層練習模組的題目來源(CONJUGATION_VERBS 等)
-// 兩邊共用同一份 paradigm 資料,是刻意的設計——避免同樣的「yo/tú/él...」
-// 這組資料在兩個地方各存一份,以後改動需要兩邊同步、容易漏改。
+// 兩邊共用同一份 paradigm 資料，是刻意的設計——避免同樣的「yo/tú/él...」
+// 這組資料在兩個地方各存一份，以後改動需要兩邊同步、容易漏改。
 // ===========================================================================
 
 const SPANISH_ALPHABET = [
@@ -168,7 +168,7 @@ const DIPHTHONG_RULES = [
   {
     title: "例外：Hiato，要拆成不同音節",
     body: "當兩個母音都是強母音，或是「強母音+弱母音」但重音落在弱母音上時，這種組合不算雙母音、叫做 Hiato，劃分音節時要拆開。",
-    examples: ["i-de-a(主意)", "dí-a(日子;白天)"],
+    examples: ["i-de-a(主意)", "dí-a(日子；白天)"],
   },
 ];
 
@@ -179,7 +179,7 @@ const SYLLABLE_RULES = [
   {
     title: "子音+母音(最基本規則)",
     body: "每個音節都會有一個母音或一組雙母音。ch、ll、rr 雖然是由兩個字母組成，但發音上仍是一個字音，劃分音節時不拆開。",
-    examples: ["pi-so(屋;樓)", "mú-si-ca(音樂)", "co-che(車子)", "si-lla(椅子)"],
+    examples: ["pi-so(屋；樓)", "mú-si-ca(音樂)", "co-che(車子)", "si-lla(椅子)"],
   },
   {
     title: "母音+子音+母音",
@@ -306,7 +306,7 @@ const QUESTION_WORDS = [
 ];
 
 // 疑問詞情境練習(H2 第三層用)：中文情境句 + 正確疑問詞(對應 QUESTION_WORDS
-// 的 es 值,判分時取空白前唯一單字比對,例如 "por qué" 直接整串比對)。
+// 的 es 值，判分時取空白前唯一單字比對，例如 "por qué" 直接整串比對)。
 const QUESTION_WORD_PRACTICE = [
   { zh: "___你叫什麼名字？", answer: "qué" },
   { zh: "___是那個戴眼鏡的人？（問身分）", answer: "quién" },
@@ -376,8 +376,8 @@ const CONJUGATION_VERBS = [
 
 // ===========================================================================
 // v4.23.0: 圖書館「文法規則」卡片(第三排 pill)。四組都用跟 PRONUNCIATION_RULES
-// 一樣的 { title, body, examples } 格式,由 app.js 裡同一個通用渲染函式顯示——
-// 之後要加新的文法卡,只要在這裡新增一個陣列 + 在 LIBRARY_TOPICS 加一行設定。
+// 一樣的 { title, body, examples } 格式，由 app.js 裡同一個通用渲染函式顯示——
+// 之後要加新的文法卡，只要在這裡新增一個陣列 + 在 LIBRARY_TOPICS 加一行設定。
 // ===========================================================================
 
 const GRAMMAR_SER_ESTAR = [
@@ -524,10 +524,10 @@ const GRAMMAR_NATIONALITY = [
 
 // ===========================================================================
 // v4.23.0: ser / estar 填空題庫(之後「ser/estar 12 選 1」題型使用)。
-// 選項設計:ser 的 6 個變位 + estar 的 6 個變位,共 12 個按鈕,一次同時練
-// 「該用哪個動詞」跟「主詞對應哪個變位」。每題答案唯一;刻意避開 ser/estar
+// 選項設計：ser 的 6 個變位 + estar 的 6 個變位，共 12 個按鈕，一次同時練
+// 「該用哪個動詞」跟「主詞對應哪個變位」。每題答案唯一；刻意避開 ser/estar
 // 都通的句子(例如 El café es/está bueno)。reason 是答對/答錯後顯示的解析。
-// 題目來源:課堂講義 + 補充題(國籍、反身動作後的狀態等這次新增的內容)。
+// 題目來源：課堂講義 + 補充題(國籍、反身動作後的狀態等這次新增的內容)。
 // ===========================================================================
 const SER_ESTAR_PRACTICE = [
   { sentence: "Yo ___ profesora de español.", answer: "soy", zh: "我是西班牙文老師。", reason: "職業 → ser" },
@@ -594,7 +594,7 @@ const SER_ESTAR_PRACTICE = [
   { sentence: "Es la una y el museo ___ abierto.", answer: "está", zh: "現在一點，博物館開著。", reason: "開關狀態 → estar" },
 ];
 
-// v4.23.0: 代名詞變化練習新增的反身動詞(全部是講義上的常用字,含三個變根動詞)。
+// v4.23.0: 代名詞變化練習新增的反身動詞(全部是講義上的常用字，含三個變根動詞)。
 // 用 push 加進上面的 CONJUGATION_VERBS,這樣原本陣列裡的資料完全不用動。
 CONJUGATION_VERBS.push(
   {
@@ -621,54 +621,54 @@ CONJUGATION_VERBS.push(
 
 // ===========================================================================
 // v4.25.0: 冠詞(Los artículos)——圖書館「文法規則」第三排的規則卡 + 冠詞練習題庫。
-// 內容整理自課堂簡報〈西班牙文冠詞 Los artículos〉,原始來源:SoulTripAdventure
+// 內容整理自課堂簡報〈西班牙文冠詞 Los artículos〉,原始來源：SoulTripAdventure
 // 西班牙文冠詞指南(A1–A2) soultripadventure.com/zh/xibanyayu-yufa/a1-spanish-articles/
 // ===========================================================================
 const GRAMMAR_ARTICLES = [
   {
-    title: "冠詞總整理:四種形式 + 中性 lo",
-    body: "定冠詞 el / la / los / las(那個／那些)。不定冠詞 un / una / unos / unas(一個／一些)。中性冠詞 lo 不接名詞,用來表達抽象概念。零冠詞:特定句型中不加冠詞。",
+    title: "冠詞總整理：四種形式 + 中性 lo",
+    body: "定冠詞 el / la / los / las(那個／那些)。不定冠詞 un / una / unos / unas(一個／一些)。中性冠詞 lo 不接名詞，用來表達抽象概念。零冠詞：特定句型中不加冠詞。",
     examples: ["el libro / la casa / los gatos / las mesas", "un libro / una casa / unos gatos / unas mesas"],
   },
   {
-    title: "定冠詞:對方知道你在說哪一個",
-    body: "現場可辨識、雙方都知道是哪個、泛指整個類別,或前文已經提過(第一次 un / una → 第二次 el / la)。gustar 句型裡被喜歡的東西也要加定冠詞。",
+    title: "定冠詞：對方知道你在說哪一個",
+    body: "現場可辨識、雙方都知道是哪個、泛指整個類別，或前文已經提過(第一次 un / una → 第二次 el / la)。gustar 句型裡被喜歡的東西也要加定冠詞。",
     examples: ["Abre la puerta, por favor.", "Los gatos son independientes.", "Compré un libro. El libro habla de Barcelona.", "Me gusta la paella."],
   },
   {
-    title: "不定冠詞:第一次提到、尚未特定",
-    body: "un / una 表示「一個、某個」;unos / unas 表示「一些、幾個」,加在數字前表示「大約」。hay(有)介紹新東西時搭配不定冠詞。",
+    title: "不定冠詞：第一次提到、尚未特定",
+    body: "un / una 表示「一個、某個」；unos / unas 表示「一些、幾個」，加在數字前表示「大約」。hay(有)介紹新東西時搭配不定冠詞。",
     examples: ["Necesito un diccionario.", "Compré unas camisetas.", "Llegaré en unos 20 minutos.", "Hay un gato en el jardín."],
   },
   {
-    title: "零冠詞:什麼時候可以不加",
-    body: "ser + 職業／身份分類通常不加冠詞;但職業後面加上形容詞評價時要用 un / una。不可數名詞表示「一些」時可不加。不要把中文「不用冠詞」的句構直接搬到西班牙文。",
+    title: "零冠詞：什麼時候可以不加",
+    body: "ser + 職業／身份分類通常不加冠詞；但職業後面加上形容詞評價時要用 un / una。不可數名詞表示「一些」時可不加。不要把中文「不用冠詞」的句構直接搬到西班牙文。",
     examples: ["Es profesora.", "Es una profesora excelente.", "Hay leche en la nevera."],
   },
   {
-    title: "例外:el agua(名詞仍是陰性)",
-    body: "以重讀 /a/ 或 /ha/ 開頭的陰性單數名詞,前面用 el(或 un)。但名詞本身仍是陰性:形容詞、指示詞都用陰性。複數恢復 las。",
+    title: "例外：el agua(名詞仍是陰性)",
+    body: "以重讀 /a/ 或 /ha/ 開頭的陰性單數名詞，前面用 el(或 un)。但名詞本身仍是陰性：形容詞、指示詞都用陰性。複數恢復 las。",
     examples: ["el agua fría / esta agua", "el águila、el hacha、el alma、el aula", "las aguas、las águilas、las aulas"],
   },
   {
     title: "中性冠詞 lo:把形容詞變成抽象概念",
-    body: "lo 不接一般名詞,常用來指抽象事物、事情的本質,或加強語氣(lo + 形容詞／副詞 + que)。lo 不是陽性單數冠詞。",
+    body: "lo 不接一般名詞，常用來指抽象事物、事情的本質，或加強語氣(lo + 形容詞／副詞 + que)。lo 不是陽性單數冠詞。",
     examples: ["Lo importante es practicar.", "No entiendo lo sucedido.", "No sabes lo bien que canta.", "✗ lo libro → ✓ el libro"],
   },
   {
     title: "al / del:必學縮合",
-    body: "a + el = al;de + el = del。只有 el 會縮合,la / los / las 不縮合。地名本身帶大寫 El 時通常不縮合。",
+    body: "a + el = al;de + el = del。只有 el 會縮合，la / los / las 不縮合。地名本身帶大寫 El 時通常不縮合。",
     examples: ["Voy al centro.", "Vengo del trabajo.", "Vamos a la playa.", "Viajé a El Cairo."],
   },
   {
     title: "5 秒判斷流程",
-    body: "① 對方知道你指哪個嗎?→ el / la / los / las。② 第一次提到、尚未特定?→ un / una / unos / unas。③ ser + 職業／身份分類?→ 通常不加。④ 特殊形式?→ 檢查 el agua、lo、al / del。",
+    body: "① 對方知道你指哪個嗎？→ el / la / los / las。② 第一次提到、尚未特定？→ un / una / unos / unas。③ ser + 職業／身份分類？→ 通常不加。④ 特殊形式？→ 檢查 el agua、lo、al / del。",
     examples: [],
   },
 ];
 
 // 冠詞練習題庫。type:"fill" = 填空選擇(options 由畫面打亂順序);type:"tf" = 判斷句子對錯
-// (ok 為正確與否,錯句附 fix 正確寫法)。cat 是規則分類(結果畫面依分類顯示答對率)。
+// (ok 為正確與否，錯句附 fix 正確寫法)。cat 是規則分類(結果畫面依分類顯示答對率)。
 // ARTICLE_NONE 代表「不加冠詞」選項。
 const ARTICLE_NONE = "不加";
 const ARTICLE_CATS = {
@@ -681,57 +681,57 @@ const ARTICLE_CATS = {
 };
 const ARTICLES_PRACTICE = [
   // 定冠詞
-  { type: "fill", cat: "def", sentence: "Abre ___ ventana, por favor.", zh: "請打開(那扇)窗戶。", answer: "la", options: ["la", "una", "el"], reason: "現場那扇窗,雙方都知道是哪一扇 → 定冠詞。ventana 是陰性。" },
-  { type: "fill", cat: "def", sentence: "¿Dónde está ___ baño?", zh: "(這裡的)洗手間在哪?", answer: "el", options: ["el", "un", "la"], reason: "指這個地點的那間洗手間,是特定的 → el。" },
+  { type: "fill", cat: "def", sentence: "Abre ___ ventana, por favor.", zh: "請打開(那扇)窗戶。", answer: "la", options: ["la", "una", "el"], reason: "現場那扇窗，雙方都知道是哪一扇 → 定冠詞。ventana 是陰性。" },
+  { type: "fill", cat: "def", sentence: "¿Dónde está ___ baño?", zh: "(這裡的)洗手間在哪?", answer: "el", options: ["el", "un", "la"], reason: "指這個地點的那間洗手間，是特定的 → el。" },
   { type: "fill", cat: "def", sentence: "___ perros son leales.", zh: "狗是忠誠的動物。", answer: "Los", options: ["Los", "Unos", "Lo"], reason: "泛指整個類別(所有的狗)→ 定冠詞複數。" },
-  { type: "fill", cat: "def", sentence: "Me gusta ___ paella.", zh: "我喜歡西班牙海鮮飯。", answer: "la", options: ["la", "una", ARTICLE_NONE], reason: "gustar 句型裡被喜歡的東西泛指一整類,冠詞不能省略。" },
+  { type: "fill", cat: "def", sentence: "Me gusta ___ paella.", zh: "我喜歡西班牙海鮮飯。", answer: "la", options: ["la", "una", ARTICLE_NONE], reason: "gustar 句型裡被喜歡的東西泛指一整類，冠詞不能省略。" },
   { type: "fill", cat: "def", sentence: "Compré un libro. ___ libro habla de Madrid.", zh: "我買了一本書。這本書在講馬德里。", answer: "El", options: ["El", "Un", "Lo"], reason: "第一次 un,再次提及就變成已知 → el。" },
-  { type: "fill", cat: "def", sentence: "Conocí a una chica. ___ chica es de Sevilla.", zh: "我認識了一個女生。這個女生是塞維亞人。", answer: "La", options: ["La", "Una", "Lo"], reason: "再提及規則:una → la。" },
-  { type: "fill", cat: "def", sentence: "Pásame ___ sal, por favor.", zh: "請把(桌上的)鹽遞給我。", answer: "la", options: ["la", "una", "el"], reason: "桌上那罐鹽,雙方都知道是哪個 → la。sal 是陰性。" },
-  { type: "fill", cat: "def", sentence: "___ manzanas son buenas para la salud.", zh: "蘋果對健康很好。", answer: "Las", options: ["Las", "Unas", "Los"], reason: "泛指整個類別 → 定冠詞;manzana 陰性複數 → las。" },
-  { type: "tf", cat: "def", sentence: "Me gusta paella.", zh: "我喜歡海鮮飯。", ok: false, fix: "Me gusta la paella.", reason: "中文不用冠詞,但西文這裡不能省。別把中文句構直接搬過去。" },
+  { type: "fill", cat: "def", sentence: "Conocí a una chica. ___ chica es de Sevilla.", zh: "我認識了一個女生。這個女生是塞維亞人。", answer: "La", options: ["La", "Una", "Lo"], reason: "再提及規則：una → la。" },
+  { type: "fill", cat: "def", sentence: "Pásame ___ sal, por favor.", zh: "請把(桌上的)鹽遞給我。", answer: "la", options: ["la", "una", "el"], reason: "桌上那罐鹽，雙方都知道是哪個 → la。sal 是陰性。" },
+  { type: "fill", cat: "def", sentence: "___ manzanas son buenas para la salud.", zh: "蘋果對健康很好。", answer: "Las", options: ["Las", "Unas", "Los"], reason: "泛指整個類別 → 定冠詞；manzana 陰性複數 → las。" },
+  { type: "tf", cat: "def", sentence: "Me gusta paella.", zh: "我喜歡海鮮飯。", ok: false, fix: "Me gusta la paella.", reason: "中文不用冠詞，但西文這裡不能省。別把中文句構直接搬過去。" },
   // 不定冠詞
   { type: "fill", cat: "indef", sentence: "Necesito ___ diccionario.", zh: "我需要一本字典(哪本都行)。", answer: "un", options: ["un", "el", "una"], reason: "第一次提到、不特定 → un。" },
   { type: "fill", cat: "indef", sentence: "Busco ___ farmacia.", zh: "我在找一間藥局。", answer: "una", options: ["una", "la", "un"], reason: "還沒指定哪一間 → una。farmacia 陰性。" },
-  { type: "fill", cat: "indef", sentence: "Compré ___ camisetas en el mercado.", zh: "我在市場買了幾件 T 恤。", answer: "unas", options: ["unas", "unos", "las"], reason: "unos / unas 表示「一些、幾個」;camiseta 陰性 → unas。" },
+  { type: "fill", cat: "indef", sentence: "Compré ___ camisetas en el mercado.", zh: "我在市場買了幾件 T 恤。", answer: "unas", options: ["unas", "unos", "las"], reason: "unos / unas 表示「一些、幾個」；camiseta 陰性 → unas。" },
   { type: "fill", cat: "indef", sentence: "Llegaré en ___ diez minutos.", zh: "我大約 10 分鐘後到。", answer: "unos", options: ["unos", "unas", "los"], reason: "unos + 數字 = 大約。minuto 陽性 → unos。" },
-  { type: "fill", cat: "indef", sentence: "Hay ___ gato en el jardín.", zh: "院子裡有一隻貓。", answer: "un", options: ["un", "el", ARTICLE_NONE], reason: "hay 用來介紹新出現的東西 → 搭配不定冠詞,不用 el。" },
+  { type: "fill", cat: "indef", sentence: "Hay ___ gato en el jardín.", zh: "院子裡有一隻貓。", answer: "un", options: ["un", "el", ARTICLE_NONE], reason: "hay 用來介紹新出現的東西 → 搭配不定冠詞，不用 el。" },
   { type: "fill", cat: "indef", sentence: "Tengo ___ pregunta.", zh: "我有一個問題。", answer: "una", options: ["una", "la", "un"], reason: "第一次提到 → una。pregunta 陰性。" },
   { type: "fill", cat: "indef", sentence: "Ayer vi ___ película. La película era muy buena.", zh: "昨天我看了一部電影。那部電影很好看。", answer: "una", options: ["una", "la", "un"], reason: "先 una(第一次),後 la(再提及)。" },
   // 零冠詞
   { type: "fill", cat: "zero", sentence: "Mi madre es ___ enfermera.", zh: "我媽媽是護理師。", answer: ARTICLE_NONE, options: [ARTICLE_NONE, "una", "la"], reason: "ser + 職業分類 → 通常不加冠詞。" },
   { type: "fill", cat: "zero", sentence: "Juan es ___ ingeniero.", zh: "Juan 是工程師。", answer: ARTICLE_NONE, options: [ARTICLE_NONE, "un", "el"], reason: "ser + 職業分類 → 零冠詞。" },
-  { type: "fill", cat: "zero", sentence: "Juan es ___ ingeniero excelente.", zh: "Juan 是一位很優秀的工程師。", answer: "un", options: ["un", ARTICLE_NONE, "el"], reason: "職業加上形容詞評價(excelente)時,就要用 un / una。" },
+  { type: "fill", cat: "zero", sentence: "Juan es ___ ingeniero excelente.", zh: "Juan 是一位很優秀的工程師。", answer: "un", options: ["un", ARTICLE_NONE, "el"], reason: "職業加上形容詞評價(excelente)時，就要用 un / una。" },
   { type: "fill", cat: "zero", sentence: "Hay ___ leche en la nevera.", zh: "冰箱裡有牛奶。", answer: ARTICLE_NONE, options: [ARTICLE_NONE, "la", "una"], reason: "不可數名詞表示「一些」的語境 → 可不加冠詞。" },
-  { type: "tf", cat: "zero", sentence: "Es una profesora.", zh: "她是老師。(單純說職業)", ok: false, fix: "Es profesora.", reason: "單純講職業分類用零冠詞;若要帶評價(una profesora muy buena)才加 una。" },
-  { type: "tf", cat: "zero", sentence: "Mi padre es médico.", zh: "我爸爸是醫生。", ok: true, reason: "ser + 職業分類,零冠詞,正確。" },
+  { type: "tf", cat: "zero", sentence: "Es una profesora.", zh: "她是老師。(單純說職業)", ok: false, fix: "Es profesora.", reason: "單純講職業分類用零冠詞；若要帶評價(una profesora muy buena)才加 una。" },
+  { type: "tf", cat: "zero", sentence: "Mi padre es médico.", zh: "我爸爸是醫生。", ok: true, reason: "ser + 職業分類，零冠詞，正確。" },
   // el agua
-  { type: "fill", cat: "agua", sentence: "___ agua está muy fría.", zh: "水很冰。", answer: "El", options: ["El", "La", "Lo"], reason: "重讀 /a/ 開頭的陰性單數名詞,前面用 el。" },
+  { type: "fill", cat: "agua", sentence: "___ agua está muy fría.", zh: "水很冰。", answer: "El", options: ["El", "La", "Lo"], reason: "重讀 /a/ 開頭的陰性單數名詞，前面用 el。" },
   { type: "fill", cat: "agua", sentence: "El agua está muy ___.", zh: "水很冰。", answer: "fría", options: ["fría", "frío"], reason: "冠詞用 el,但 agua 本質仍是陰性 → 形容詞用 fría。" },
-  { type: "fill", cat: "agua", sentence: "___ agua es potable.", zh: "這水可以喝。", answer: "Esta", options: ["Esta", "Este"], reason: "指示詞跟著名詞真正的性別走:agua 陰性 → esta。" },
-  { type: "fill", cat: "agua", sentence: "Vi ___ águila en la montaña.", zh: "我在山上看到一隻老鷹。", answer: "un", options: ["un", "una", "el"], reason: "重讀 /a/ 開頭的陰性名詞,不定冠詞也常用 un。" },
+  { type: "fill", cat: "agua", sentence: "___ agua es potable.", zh: "這水可以喝。", answer: "Esta", options: ["Esta", "Este"], reason: "指示詞跟著名詞真正的性別走：agua 陰性 → esta。" },
+  { type: "fill", cat: "agua", sentence: "Vi ___ águila en la montaña.", zh: "我在山上看到一隻老鷹。", answer: "un", options: ["un", "una", "el"], reason: "重讀 /a/ 開頭的陰性名詞，不定冠詞也常用 un。" },
   { type: "fill", cat: "agua", sentence: "___ aulas de esta escuela son grandes.", zh: "這所學校的教室很大。", answer: "Las", options: ["Las", "Los", "El"], reason: "複數恢復一般陰性冠詞 → las aulas。" },
   { type: "fill", cat: "agua", sentence: "Corta la madera con ___ hacha.", zh: "用斧頭劈木頭。", answer: "el", options: ["el", "la", "lo"], reason: "hacha 以重讀 /ha/ 開頭(h 不發音)→ el hacha。" },
-  { type: "tf", cat: "agua", sentence: "Este agua está limpia.", zh: "這水很乾淨。", ok: false, fix: "Esta agua está limpia.", reason: "el 只是冠詞的特殊形式,指示詞仍用陰性 esta。" },
+  { type: "tf", cat: "agua", sentence: "Este agua está limpia.", zh: "這水很乾淨。", ok: false, fix: "Esta agua está limpia.", reason: "el 只是冠詞的特殊形式，指示詞仍用陰性 esta。" },
   { type: "tf", cat: "agua", sentence: "Las águilas vuelan alto.", zh: "老鷹飛得很高。", ok: true, reason: "複數恢復 las,正確。" },
   { type: "tf", cat: "agua", sentence: "El agua frío no me gusta.", zh: "我不喜歡冷水。", ok: false, fix: "El agua fría no me gusta.", reason: "形容詞要跟陰性名詞一致 → fría。" },
   // lo
   { type: "fill", cat: "lo", sentence: "___ importante es practicar.", zh: "重要的是練習。", answer: "Lo", options: ["Lo", "El", "La"], reason: "lo + 形容詞 → 把形容詞變成抽象概念「…的事」。" },
-  { type: "fill", cat: "lo", sentence: "___ bueno de vivir aquí es el clima.", zh: "住這裡的好處是氣候。", answer: "Lo", options: ["Lo", "El", "Un"], reason: "lo bueno = 好的部分、好處,抽象概念。" },
+  { type: "fill", cat: "lo", sentence: "___ bueno de vivir aquí es el clima.", zh: "住這裡的好處是氣候。", answer: "Lo", options: ["Lo", "El", "Un"], reason: "lo bueno = 好的部分、好處，抽象概念。" },
   { type: "fill", cat: "lo", sentence: "No sabes ___ bien que canta.", zh: "你不知道她唱得有多好。", answer: "lo", options: ["lo", "el", "la"], reason: "lo + 形容詞／副詞 + que → 加強語氣「有多…」。" },
-  { type: "fill", cat: "lo", sentence: "___ libro es interesante.", zh: "這本書很有趣。", answer: "El", options: ["El", "Lo", "La"], reason: "lo 不接一般名詞;libro 是陽性名詞 → el。" },
-  { type: "tf", cat: "lo", sentence: "Lo libro es interesante.", zh: "這本書很有趣。", ok: false, fix: "El libro es interesante.", reason: "lo 是中性形式,不是陽性冠詞,不能接名詞。" },
-  { type: "tf", cat: "lo", sentence: "No entiendo lo sucedido.", zh: "我不理解發生的事。", ok: true, reason: "lo + 過去分詞 →「所發生的事」,正確。" },
+  { type: "fill", cat: "lo", sentence: "___ libro es interesante.", zh: "這本書很有趣。", answer: "El", options: ["El", "Lo", "La"], reason: "lo 不接一般名詞；libro 是陽性名詞 → el。" },
+  { type: "tf", cat: "lo", sentence: "Lo libro es interesante.", zh: "這本書很有趣。", ok: false, fix: "El libro es interesante.", reason: "lo 是中性形式，不是陽性冠詞，不能接名詞。" },
+  { type: "tf", cat: "lo", sentence: "No entiendo lo sucedido.", zh: "我不理解發生的事。", ok: true, reason: "lo + 過去分詞 →「所發生的事」，正確。" },
   // al / del
   { type: "fill", cat: "contr", sentence: "Voy ___ centro.", zh: "我去市中心。", answer: "al", options: ["al", "a el", "a la"], reason: "a + el 一定縮合成 al。" },
   { type: "fill", cat: "contr", sentence: "Vengo ___ trabajo.", zh: "我下班回來。", answer: "del", options: ["del", "de el", "de la"], reason: "de + el 一定縮合成 del。" },
-  { type: "fill", cat: "contr", sentence: "Vamos ___ playa.", zh: "我們去海邊吧。", answer: "a la", options: ["a la", "al", "a el"], reason: "只有 el 會縮合;la 不縮合 → a la。" },
+  { type: "fill", cat: "contr", sentence: "Vamos ___ playa.", zh: "我們去海邊吧。", answer: "a la", options: ["a la", "al", "a el"], reason: "只有 el 會縮合；la 不縮合 → a la。" },
   { type: "fill", cat: "contr", sentence: "Es la casa ___ profesor.", zh: "這是老師的家。", answer: "del", options: ["del", "de el", "de la"], reason: "de + el profesor → del profesor。" },
   { type: "fill", cat: "contr", sentence: "Salgo ___ cine a las nueve.", zh: "我九點從電影院出來。", answer: "del", options: ["del", "al", "de el"], reason: "salir de(從…出來)+ el cine → del cine。" },
-  { type: "fill", cat: "contr", sentence: "Viajé ___ Cairo.", zh: "我去了開羅。", answer: "a El", options: ["a El", "al", "a la"], reason: "地名本身帶大寫 El(El Cairo)時,通常不縮合。" },
+  { type: "fill", cat: "contr", sentence: "Viajé ___ Cairo.", zh: "我去了開羅。", answer: "a El", options: ["a El", "al", "a la"], reason: "地名本身帶大寫 El(El Cairo)時，通常不縮合。" },
   { type: "tf", cat: "contr", sentence: "Voy a el parque.", zh: "我去公園。", ok: false, fix: "Voy al parque.", reason: "a + el 要縮合成 al。" },
   { type: "tf", cat: "contr", sentence: "Mis abuelos son de El Salvador.", zh: "我的祖父母來自薩爾瓦多。", ok: true, reason: "國名本身含 El,不縮合成 del,正確。" },
-  { type: "tf", cat: "contr", sentence: "Vuelvo de la oficina.", zh: "我從辦公室回來。", ok: true, reason: "la 不會縮合,de la 正確。" },
+  { type: "tf", cat: "contr", sentence: "Vuelvo de la oficina.", zh: "我從辦公室回來。", ok: true, reason: "la 不會縮合，de la 正確。" },
 ];
 
 // ===========================================================================
@@ -739,59 +739,59 @@ const ARTICLES_PRACTICE = [
 // 規則卡 + 一致性練習題庫。內容整理自課堂講義〈Gramática Visual 03/20〉España con Silvy
 // (A1–A2「Los adjetivos calificativos」、B1–B2「Posición del adjetivo y cambio de
 // significado」)與課堂練習卷(指示詞、所有格 Actividad 23–27)。
-// 註:講義所有格框寫「nuestra/nuestras → para nosotras」不正確,這裡依正確規則整理:
-// nuestro/a 跟「被擁有的東西」一致,跟擁有者性別無關。
+// 註：講義所有格框寫「nuestra/nuestras → para nosotras」不正確，這裡依正確規則整理：
+// nuestro/a 跟「被擁有的東西」一致，跟擁有者性別無關。
 // ===========================================================================
 const GRAMMAR_ADJECTIVES = [
   {
     title: "一致性總原則(concordancia)",
-    body: "形容詞、指示詞、所有格都要跟名詞的「性別 + 單複數」一致。先看名詞是陽性還是陰性、單數還是複數,再決定修飾它的字長什麼樣子。",
+    body: "形容詞、指示詞、所有格都要跟名詞的「性別 + 單複數」一致。先看名詞是陽性還是陰性、單數還是複數，再決定修飾它的字長什麼樣子。",
     examples: ["el coche rojo → los coches rojos", "la casa blanca → las casas blancas", "un chico simpático → unas chicas simpáticas"],
   },
   {
     title: "性別變化:-o 改 -a,-e 和子音通常不變",
-    body: "-o 結尾的陰性改成 -a。-e 結尾、子音結尾(包含顏色 azul、verde)陰陽同形。例外要記:國籍子音結尾陰性要加 -a(español → española、francés → francesa,重音符號拿掉);-or 結尾形容人也加 -a(trabajador → trabajadora)。",
+    body: "-o 結尾的陰性改成 -a。-e 結尾、子音結尾(包含顏色 azul、verde)陰陽同形。例外要記：國籍子音結尾陰性要加 -a(español → española、francés → francesa,重音符號拿掉);-or 結尾形容人也加 -a(trabajador → trabajadora)。",
     examples: ["alto / alta", "un chico inteligente / una chica inteligente", "un profesor español / una profesora española"],
   },
   {
-    title: "單複數:母音加 -s,子音加 -es",
+    title: "單複數：母音加 -s,子音加 -es",
     body: "母音結尾加 -s;子音結尾加 -es;z 結尾改成 -ces。男女混合的一群人用陽性複數。",
     examples: ["bonito → bonitos、grande → grandes", "fácil → fáciles、azul → azules", "feliz → felices", "mi hermano y mi hermana son altos"],
   },
   {
-    title: "位置:通常放名詞後面",
+    title: "位置：通常放名詞後面",
     body: "形容詞一般放在名詞後面(描述特徵)。放前面多半是表達評價、強調。國籍、顏色、形狀、分類這四類固定放後面。",
     examples: ["una casa grande(描述)/ una preciosa casa(評價)", "una profesora española、un vestido rojo、una mesa redonda、un problema económico"],
   },
   {
     title: "放前放後意思不同(要硬背)",
-    body: "viejo:前 = 認識很久的,後 = 年紀大的。grande:前(gran)= 偉大的,後 = 高大的。pobre:前 = 可憐的,後 = 沒錢的。simple:前 = 只是,後 = 簡單的。cierto:前 = 某個,後 = 真實的。antiguo:前 = 以前的,後 = 古老的。nuevo:前 = 另一個(新換的),後 = 全新的。",
+    body: "viejo:前 = 認識很久的，後 = 年紀大的。grande:前(gran)= 偉大的，後 = 高大的。pobre:前 = 可憐的，後 = 沒錢的。simple:前 = 只是，後 = 簡單的。cierto:前 = 某個，後 = 真實的。antiguo:前 = 以前的，後 = 古老的。nuevo:前 = 另一個(新換的),後 = 全新的。",
     examples: ["un viejo amigo / un amigo viejo", "un gran hombre / un hombre grande", "cierta noticia / una noticia cierta"],
   },
   {
     title: "字尾省略(apócope)",
-    body: "bueno、malo、primero、tercero 放在「陽性單數」名詞前面要去掉 -o(buen、mal、primer、tercer);陰性或放後面都不省略。grande 放在單數名詞前面,陰陽性都變成 gran。",
+    body: "bueno、malo、primero、tercero 放在「陽性單數」名詞前面要去掉 -o(buen、mal、primer、tercer);陰性或放後面都不省略。grande 放在單數名詞前面，陰陽性都變成 gran。",
     examples: ["un buen amigo / una buena idea", "el primer día / la primera vez", "un gran hombre / una gran oportunidad", "un chico bueno(放後面不省略)"],
   },
   {
-    title: "指示詞:este / ese / aquel",
-    body: "este 系列 = 這(離我近);ese 系列 = 那(離你近、中距離);aquel 系列 = 那(離兩個人都遠)。每組四種形式,跟名詞一致。esto / eso / aquello 是中性代名詞,不能直接接名詞。",
+    title: "指示詞：este / ese / aquel",
+    body: "este 系列 = 這(離我近);ese 系列 = 那(離你近、中距離);aquel 系列 = 那(離兩個人都遠)。每組四種形式，跟名詞一致。esto / eso / aquello 是中性代名詞，不能直接接名詞。",
     examples: ["este libro / esta mesa / estos alumnos / estas mochilas", "ese coche / esa casa / esos chicos / esas flores", "aquel árbol / aquella montaña / aquellos edificios / aquellas estrellas"],
   },
   {
-    title: "所有格:跟「被擁有的東西」一致",
-    body: "mi / tu / su 只看單複數(mi libro → mis libros)。nuestro / vuestro 有四種形式,性別跟著「東西」走,不是跟著擁有者:一群女生說「我們的社區」還是 nuestro barrio。所有格 tu 沒有重音(tú 才是「你」)。su / sus 可以是他、她、您、他們的。",
+    title: "所有格：跟「被擁有的東西」一致",
+    body: "mi / tu / su 只看單複數(mi libro → mis libros)。nuestro / vuestro 有四種形式，性別跟著「東西」走，不是跟著擁有者：一群女生說「我們的社區」還是 nuestro barrio。所有格 tu 沒有重音(tú 才是「你」)。su / sus 可以是他、她、您、他們的。",
     examples: ["nuestra casa、nuestros coches", "vuestro coche、vuestra clase", "Ellos tienen dos hermanos → sus hermanos"],
   },
   {
     title: "5 秒判斷流程",
-    body: "① 名詞是陽性還是陰性?② 單數還是複數?③ 形容詞結尾是 -o、-e 還是子音(國籍、-or 例外)?④ 放在名詞前面嗎?→ 檢查 buen / gran 省略,以及意思會不會變。",
+    body: "① 名詞是陽性還是陰性？② 單數還是複數？③ 形容詞結尾是 -o、-e 還是子音(國籍、-or 例外)?④ 放在名詞前面嗎？→ 檢查 buen / gran 省略，以及意思會不會變。",
     examples: ["✗ una casa bonito → ✓ una casa bonita", "✗ los coches rojo → ✓ los coches rojos"],
   },
 ];
 
 // 一致性練習題庫。type:"fill" = 填空選擇(options 由畫面打亂順序);type:"tf" = 判斷句子對錯
-// (ok 為正確與否,錯句附 fix);type:"mean" = 看句子選中文意思(options 為中文)。
+// (ok 為正確與否，錯句附 fix);type:"mean" = 看句子選中文意思(options 為中文)。
 // cat 是規則分類(結果畫面依分類顯示答對率)。
 const AGREE_CATS = {
   gen: "形容詞性別",
@@ -805,15 +805,15 @@ const AGREE_PRACTICE = [
   // 形容詞性別
   { type: "fill", cat: "gen", sentence: "La casa es ___.", zh: "房子很漂亮。", answer: "bonita", options: ["bonito", "bonita", "bonitos", "bonitas"], reason: "casa 是陰性單數,-o 結尾的形容詞改成 -a。" },
   { type: "fill", cat: "gen", sentence: "Mi hermano es muy ___.", zh: "我哥哥很高。", answer: "alto", options: ["alto", "alta", "altos", "altas"], reason: "hermano 是陽性單數 → alto。" },
-  { type: "fill", cat: "gen", sentence: "Es una película ___.", zh: "這是一部有趣的電影。", answer: "interesante", options: ["interesante", "interesanta", "interesantes"], reason: "-e 結尾陰陽同形,沒有 interesanta 這個字。" },
-  { type: "fill", cat: "gen", sentence: "Llevo una camisa ___.", zh: "我穿一件綠色襯衫。", answer: "verde", options: ["verde", "verda", "verdes"], reason: "verde 是 -e 結尾,陰陽同形。" },
+  { type: "fill", cat: "gen", sentence: "Es una película ___.", zh: "這是一部有趣的電影。", answer: "interesante", options: ["interesante", "interesanta", "interesantes"], reason: "-e 結尾陰陽同形，沒有 interesanta 這個字。" },
+  { type: "fill", cat: "gen", sentence: "Llevo una camisa ___.", zh: "我穿一件綠色襯衫。", answer: "verde", options: ["verde", "verda", "verdes"], reason: "verde 是 -e 結尾，陰陽同形。" },
   { type: "fill", cat: "gen", sentence: "Tengo una mesa ___.", zh: "我有一張藍色的桌子。", answer: "azul", options: ["azul", "azula", "azules"], reason: "子音結尾的顏色陰陽同形。" },
-  { type: "fill", cat: "gen", sentence: "Es una profesora ___.", zh: "她是一位西班牙籍老師。", answer: "española", options: ["español", "española", "españoles"], reason: "例外:國籍子音結尾,陰性要加 -a → española。" },
-  { type: "fill", cat: "gen", sentence: "Mi madre es muy ___.", zh: "我媽媽很勤奮。", answer: "trabajadora", options: ["trabajador", "trabajadora", "trabajadores"], reason: "例外:-or 結尾形容人,陰性加 -a → trabajadora。" },
-  { type: "fill", cat: "gen", sentence: "La puerta está ___.", zh: "門開著。", answer: "abierta", options: ["abierto", "abierta", "abiertos", "abiertas"], reason: "跟 estar 搭配也一樣要一致:puerta 陰性單數 → abierta。" },
+  { type: "fill", cat: "gen", sentence: "Es una profesora ___.", zh: "她是一位西班牙籍老師。", answer: "española", options: ["español", "española", "españoles"], reason: "例外：國籍子音結尾，陰性要加 -a → española。" },
+  { type: "fill", cat: "gen", sentence: "Mi madre es muy ___.", zh: "我媽媽很勤奮。", answer: "trabajadora", options: ["trabajador", "trabajadora", "trabajadores"], reason: "例外:-or 結尾形容人，陰性加 -a → trabajadora。" },
+  { type: "fill", cat: "gen", sentence: "La puerta está ___.", zh: "門開著。", answer: "abierta", options: ["abierto", "abierta", "abiertos", "abiertas"], reason: "跟 estar 搭配也一樣要一致：puerta 陰性單數 → abierta。" },
   { type: "tf", cat: "gen", sentence: "Una casa bonito.", zh: "一間漂亮的房子。", ok: false, fix: "Una casa bonita.", reason: "casa 陰性 → bonita。" },
-  { type: "tf", cat: "gen", sentence: "Una chica inteligente.", zh: "一個聰明的女生。", ok: true, reason: "inteligente 是 -e 結尾,陰陽同形,正確。" },
-  { type: "tf", cat: "gen", sentence: "Es una mujer francés.", zh: "她是一位法國女性。", ok: false, fix: "Es una mujer francesa.", reason: "國籍 -és 結尾,陰性是 -esa,而且重音符號拿掉。" },
+  { type: "tf", cat: "gen", sentence: "Una chica inteligente.", zh: "一個聰明的女生。", ok: true, reason: "inteligente 是 -e 結尾，陰陽同形，正確。" },
+  { type: "tf", cat: "gen", sentence: "Es una mujer francés.", zh: "她是一位法國女性。", ok: false, fix: "Es una mujer francesa.", reason: "國籍 -és 結尾，陰性是 -esa,而且重音符號拿掉。" },
   // 形容詞單複數
   { type: "fill", cat: "num", sentence: "Los coches son ___.", zh: "那些車是紅色的。", answer: "rojos", options: ["rojo", "roja", "rojos", "rojas"], reason: "coches 陽性複數 → rojos。" },
   { type: "fill", cat: "num", sentence: "Unas casas ___.", zh: "幾間白色的房子。", answer: "blancas", options: ["blanco", "blanca", "blancos", "blancas"], reason: "casas 陰性複數 → blancas。" },
@@ -823,30 +823,30 @@ const AGREE_PRACTICE = [
   { type: "fill", cat: "num", sentence: "Las chicas son ___.", zh: "女孩們很快樂。", answer: "felices", options: ["feliz", "felizes", "felices"], reason: "z 結尾的複數要改成 -ces。" },
   { type: "fill", cat: "num", sentence: "Los niños están ___.", zh: "孩子們很開心。", answer: "contentos", options: ["contento", "contentos", "contentas"], reason: "niños 陽性複數 → contentos。" },
   { type: "fill", cat: "num", sentence: "Mi hermano y mi hermana son ___.", zh: "我哥哥和我姊姊都很高。", answer: "altos", options: ["alto", "altos", "altas"], reason: "男女混合的一群人 → 陽性複數。" },
-  { type: "fill", cat: "num", sentence: "Tengo un coche ___.", zh: "我有一台藍色的車。", answer: "azul", options: ["azul", "azules"], reason: "coche 是單數,不用加 -es。" },
-  { type: "tf", cat: "num", sentence: "Los coches rojo.", zh: "紅色的車子(複數)。", ok: false, fix: "Los coches rojos.", reason: "名詞複數,形容詞也要複數。" },
-  { type: "tf", cat: "num", sentence: "Unas chicas simpáticas.", zh: "幾個親切的女生。", ok: true, reason: "陰性複數,一致,正確。" },
+  { type: "fill", cat: "num", sentence: "Tengo un coche ___.", zh: "我有一台藍色的車。", answer: "azul", options: ["azul", "azules"], reason: "coche 是單數，不用加 -es。" },
+  { type: "tf", cat: "num", sentence: "Los coches rojo.", zh: "紅色的車子(複數)。", ok: false, fix: "Los coches rojos.", reason: "名詞複數，形容詞也要複數。" },
+  { type: "tf", cat: "num", sentence: "Unas chicas simpáticas.", zh: "幾個親切的女生。", ok: true, reason: "陰性複數，一致，正確。" },
   { type: "tf", cat: "num", sentence: "Unos libros interesante.", zh: "幾本有趣的書。", ok: false, fix: "Unos libros interesantes.", reason: "libros 複數 → interesantes。" },
   // 指示詞
-  { type: "fill", cat: "dem", sentence: "___ libro es mío.", zh: "這本書是我的。", answer: "Este", options: ["Este", "Esta", "Estos", "Estas"], reason: "離我近 → este 系列;libro 陽性單數 → este。" },
+  { type: "fill", cat: "dem", sentence: "___ libro es mío.", zh: "這本書是我的。", answer: "Este", options: ["Este", "Esta", "Estos", "Estas"], reason: "離我近 → este 系列；libro 陽性單數 → este。" },
   { type: "fill", cat: "dem", sentence: "___ mochilas son nuevas.", zh: "這些背包是新的。", answer: "Estas", options: ["Este", "Esta", "Estos", "Estas"], reason: "mochilas 陰性複數 → estas。" },
   { type: "fill", cat: "dem", sentence: "Me gusta ___ camisa que llevo.", zh: "我喜歡我身上穿的這件襯衫。", answer: "esta", options: ["esta", "esa", "aquella"], reason: "在我身上、離我最近 → este 系列。" },
-  { type: "fill", cat: "dem", sentence: "¿Cuánto cuesta ___ coche?", zh: "(你旁邊)那台車多少錢?", answer: "ese", options: ["ese", "esa", "esos", "esas"], reason: "離對方近 → ese 系列;coche 陽性單數 → ese。" },
+  { type: "fill", cat: "dem", sentence: "¿Cuánto cuesta ___ coche?", zh: "(你旁邊)那台車多少錢?", answer: "ese", options: ["ese", "esa", "esos", "esas"], reason: "離對方近 → ese 系列；coche 陽性單數 → ese。" },
   { type: "fill", cat: "dem", sentence: "___ flores son preciosas.", zh: "(你那邊)那些花好漂亮。", answer: "Esas", options: ["Ese", "Esa", "Esos", "Esas"], reason: "flores 陰性複數 → esas。" },
-  { type: "fill", cat: "dem", sentence: "___ montaña es muy alta.", zh: "(遠處)那座山很高。", answer: "Aquella", options: ["Aquel", "Aquella", "Aquellos", "Aquellas"], reason: "很遠 → aquel 系列;montaña 陰性單數 → aquella。" },
-  { type: "fill", cat: "dem", sentence: "¿Ves ___ árbol?", zh: "你看到遠處那棵樹嗎?", answer: "aquel", options: ["aquel", "aquello", "aquella"], reason: "陽性單數是 aquel;aquello 是中性代名詞,不能接名詞。" },
+  { type: "fill", cat: "dem", sentence: "___ montaña es muy alta.", zh: "(遠處)那座山很高。", answer: "Aquella", options: ["Aquel", "Aquella", "Aquellos", "Aquellas"], reason: "很遠 → aquel 系列；montaña 陰性單數 → aquella。" },
+  { type: "fill", cat: "dem", sentence: "¿Ves ___ árbol?", zh: "你看到遠處那棵樹嗎?", answer: "aquel", options: ["aquel", "aquello", "aquella"], reason: "陽性單數是 aquel;aquello 是中性代名詞，不能接名詞。" },
   { type: "fill", cat: "dem", sentence: "___ edificios son antiguos.", zh: "(遠處)那些建築很古老。", answer: "Aquellos", options: ["Aquel", "Aquella", "Aquellos", "Aquellas"], reason: "edificios 陽性複數 → aquellos。" },
-  { type: "tf", cat: "dem", sentence: "Esto libro es interesante.", zh: "這本書很有趣。", ok: false, fix: "Este libro es interesante.", reason: "esto 是中性代名詞,不能接名詞;陽性單數用 este。" },
+  { type: "tf", cat: "dem", sentence: "Esto libro es interesante.", zh: "這本書很有趣。", ok: false, fix: "Este libro es interesante.", reason: "esto 是中性代名詞，不能接名詞；陽性單數用 este。" },
   { type: "tf", cat: "dem", sentence: "Esa casa es grande.", zh: "那間房子很大。", ok: true, reason: "casa 陰性單數 → esa,正確。" },
   // 所有格
   { type: "fill", cat: "pos", sentence: "Yo tengo un libro. Es ___ libro.", zh: "我有一本書。是我的書。", answer: "mi", options: ["mi", "mis", "tu", "su"], reason: "yo → mi;libro 單數 → mi。" },
-  { type: "fill", cat: "pos", sentence: "Tú tienes una mochila. Es ___ mochila.", zh: "你有一個背包。是你的背包。", answer: "tu", options: ["tu", "tú", "tus", "su"], reason: "所有格 tu 沒有重音;有重音的 tú 是代名詞「你」。" },
+  { type: "fill", cat: "pos", sentence: "Tú tienes una mochila. Es ___ mochila.", zh: "你有一個背包。是你的背包。", answer: "tu", options: ["tu", "tú", "tus", "su"], reason: "所有格 tu 沒有重音；有重音的 tú 是代名詞「你」。" },
   { type: "fill", cat: "pos", sentence: "María tiene un perro. Es ___ perro.", zh: "María 有一隻狗。是她的狗。", answer: "su", options: ["su", "sus", "tu", "mi"], reason: "她 → su;perro 單數 → su。" },
   { type: "fill", cat: "pos", sentence: "Nosotros tenemos una casa. Es ___ casa.", zh: "我們有一間房子。是我們的房子。", answer: "nuestra", options: ["nuestro", "nuestra", "nuestros", "nuestras"], reason: "nuestro 系列跟 casa(陰性單數)一致 → nuestra,跟「我們」是男是女無關。" },
-  { type: "fill", cat: "pos", sentence: "Ana, Laura y yo vivimos aquí. Es ___ barrio.", zh: "Ana、Laura 和我(三個女生)住這裡。這是我們的社區。", answer: "nuestro", options: ["nuestro", "nuestra", "nuestros", "nuestras"], reason: "就算說話的都是女生,barrio 是陽性 → nuestro。性別看東西,不看擁有者。" },
+  { type: "fill", cat: "pos", sentence: "Ana, Laura y yo vivimos aquí. Es ___ barrio.", zh: "Ana、Laura 和我(三個女生)住這裡。這是我們的社區。", answer: "nuestro", options: ["nuestro", "nuestra", "nuestros", "nuestras"], reason: "就算說話的都是女生，barrio 是陽性 → nuestro。性別看東西，不看擁有者。" },
   { type: "fill", cat: "pos", sentence: "Pedro y yo tenemos dos coches. Son ___ coches.", zh: "Pedro 和我有兩台車。是我們的車。", answer: "nuestros", options: ["nuestro", "nuestra", "nuestros", "nuestras"], reason: "coches 陽性複數 → nuestros。" },
-  { type: "fill", cat: "pos", sentence: "Vosotros tenéis un coche. Es ___ coche.", zh: "你們有一台車。是你們的車。", answer: "vuestro", options: ["vuestro", "vuestra", "su", "tu"], reason: "vosotros → vuestro 系列;coche 陽性單數 → vuestro。" },
-  { type: "fill", cat: "pos", sentence: "Ellos tienen dos hermanos. Son ___ hermanos.", zh: "他們有兩個兄弟。是他們的兄弟。", answer: "sus", options: ["su", "sus", "tus", "nuestros"], reason: "ellos → su 系列;hermanos 複數 → sus。" },
+  { type: "fill", cat: "pos", sentence: "Vosotros tenéis un coche. Es ___ coche.", zh: "你們有一台車。是你們的車。", answer: "vuestro", options: ["vuestro", "vuestra", "su", "tu"], reason: "vosotros → vuestro 系列；coche 陽性單數 → vuestro。" },
+  { type: "fill", cat: "pos", sentence: "Ellos tienen dos hermanos. Son ___ hermanos.", zh: "他們有兩個兄弟。是他們的兄弟。", answer: "sus", options: ["su", "sus", "tus", "nuestros"], reason: "ellos → su 系列；hermanos 複數 → sus。" },
   { type: "fill", cat: "pos", sentence: "___ hermana es estudiante.", zh: "我妹妹是學生。", answer: "Mi", options: ["Mi", "Mis"], reason: "hermana 單數 → mi(mi / tu / su 只看單複數)。" },
   { type: "fill", cat: "pos", sentence: "___ libros están aquí.", zh: "你的書都在這裡。", answer: "Tus", options: ["Tu", "Tus"], reason: "libros 複數 → tus。" },
   { type: "tf", cat: "pos", sentence: "Nuestro escuela es grande.", zh: "我們的學校很大。", ok: false, fix: "Nuestra escuela es grande.", reason: "escuela 是陰性 → nuestra。" },
@@ -854,7 +854,7 @@ const AGREE_PRACTICE = [
   // 字尾省略
   { type: "fill", cat: "apo", sentence: "Es un ___ amigo.", zh: "他是一個好朋友。", answer: "buen", options: ["bueno", "buen", "buena"], reason: "bueno 放在陽性單數名詞前面 → buen。" },
   { type: "fill", cat: "apo", sentence: "Hoy es mi ___ día de clase.", zh: "今天是我第一天上課。", answer: "primer", options: ["primero", "primer", "primera"], reason: "primero 放在陽性單數名詞前面 → primer。" },
-  { type: "fill", cat: "apo", sentence: "Fue una ___ sorpresa.", zh: "那是一個很大的驚喜。", answer: "gran", options: ["grande", "gran", "granda"], reason: "grande 放在單數名詞前面,陰陽性都變成 gran。" },
+  { type: "fill", cat: "apo", sentence: "Fue una ___ sorpresa.", zh: "那是一個很大的驚喜。", answer: "gran", options: ["grande", "gran", "granda"], reason: "grande 放在單數名詞前面，陰陽性都變成 gran。" },
   { type: "fill", cat: "apo", sentence: "Es el ___ capítulo.", zh: "這是第三章。", answer: "tercer", options: ["tercero", "tercer", "tercera"], reason: "tercero 放在陽性單數名詞前面 → tercer。" },
   { type: "fill", cat: "apo", sentence: "Hoy hace ___ tiempo.", zh: "今天天氣很差。", answer: "mal", options: ["malo", "mal", "mala"], reason: "malo 放在陽性單數名詞前面 → mal。" },
   { type: "fill", cat: "apo", sentence: "Es una ___ idea.", zh: "這是個好主意。", answer: "buena", options: ["buen", "bueno", "buena"], reason: "idea 是陰性 → buena,陰性不省略。" },
@@ -863,16 +863,16 @@ const AGREE_PRACTICE = [
   { type: "tf", cat: "apo", sentence: "Es un bueno profesor.", zh: "他是一位好老師。", ok: false, fix: "Es un buen profesor.", reason: "放在陽性單數名詞前面要省略成 buen。" },
   { type: "tf", cat: "apo", sentence: "Es una gran ciudad.", zh: "這是一座很棒的城市。", ok: true, reason: "grande 放在陰性單數名詞前面也變成 gran,正確。" },
   // 位置與意思
-  { type: "mean", cat: "place", sentence: "Es mi viejo amigo.", answer: "認識很久的老朋友", options: ["認識很久的老朋友", "年紀很大的朋友"], reason: "viejo 放前面 = 認識很久;放後面(amigo viejo)= 年紀大。" },
+  { type: "mean", cat: "place", sentence: "Es mi viejo amigo.", answer: "認識很久的老朋友", options: ["認識很久的老朋友", "年紀很大的朋友"], reason: "viejo 放前面 = 認識很久；放後面(amigo viejo)= 年紀大。" },
   { type: "mean", cat: "place", sentence: "Es mi amigo viejo.", answer: "年紀很大的朋友", options: ["認識很久的老朋友", "年紀很大的朋友"], reason: "viejo 放後面 = 年紀大的。" },
-  { type: "mean", cat: "place", sentence: "Es un gran hombre.", answer: "偉大的人", options: ["偉大的人", "高大的人"], reason: "gran 放前面 = 偉大;放後面(hombre grande)= 體型高大。" },
+  { type: "mean", cat: "place", sentence: "Es un gran hombre.", answer: "偉大的人", options: ["偉大的人", "高大的人"], reason: "gran 放前面 = 偉大；放後面(hombre grande)= 體型高大。" },
   { type: "mean", cat: "place", sentence: "Es un hombre grande.", answer: "高大的人", options: ["偉大的人", "高大的人"], reason: "grande 放後面 = 體型高大。" },
-  { type: "mean", cat: "place", sentence: "¡Pobre hombre!", answer: "可憐的人", options: ["可憐的人", "沒錢的人"], reason: "pobre 放前面 = 可憐的;放後面(hombre pobre)= 沒錢的。" },
+  { type: "mean", cat: "place", sentence: "¡Pobre hombre!", answer: "可憐的人", options: ["可憐的人", "沒錢的人"], reason: "pobre 放前面 = 可憐的；放後面(hombre pobre)= 沒錢的。" },
   { type: "mean", cat: "place", sentence: "Es un hombre pobre.", answer: "沒錢的人", options: ["可憐的人", "沒錢的人"], reason: "pobre 放後面 = 經濟上貧窮。" },
-  { type: "mean", cat: "place", sentence: "Es una simple pregunta.", answer: "只是一個問題而已", options: ["只是一個問題而已", "一個很簡單的問題"], reason: "simple 放前面 = 只是、單純;放後面 = 簡單、不難。" },
-  { type: "mean", cat: "place", sentence: "Es una noticia cierta.", answer: "真實的消息", options: ["某一則消息", "真實的消息"], reason: "cierto 放後面 = 真實、確定;放前面(cierta noticia)= 某一則。" },
-  { type: "mean", cat: "place", sentence: "Es mi antiguo profesor.", answer: "以前教過我的老師", options: ["以前教過我的老師", "很老的古董級老師"], reason: "antiguo 放前面 = 以前的、前任的;放後面(un mueble antiguo)= 古老的、古董的。" },
-  { type: "mean", cat: "place", sentence: "Me compré un coche nuevo.", answer: "全新的車", options: ["全新的車", "另一台車(可能是二手)"], reason: "nuevo 放後面 = 全新;放前面(un nuevo coche)= 另一台、新換的。" },
+  { type: "mean", cat: "place", sentence: "Es una simple pregunta.", answer: "只是一個問題而已", options: ["只是一個問題而已", "一個很簡單的問題"], reason: "simple 放前面 = 只是、單純；放後面 = 簡單、不難。" },
+  { type: "mean", cat: "place", sentence: "Es una noticia cierta.", answer: "真實的消息", options: ["某一則消息", "真實的消息"], reason: "cierto 放後面 = 真實、確定；放前面(cierta noticia)= 某一則。" },
+  { type: "mean", cat: "place", sentence: "Es mi antiguo profesor.", answer: "以前教過我的老師", options: ["以前教過我的老師", "很老的古董級老師"], reason: "antiguo 放前面 = 以前的、前任的；放後面(un mueble antiguo)= 古老的、古董的。" },
+  { type: "mean", cat: "place", sentence: "Me compré un coche nuevo.", answer: "全新的車", options: ["全新的車", "另一台車(可能是二手)"], reason: "nuevo 放後面 = 全新；放前面(un nuevo coche)= 另一台、新換的。" },
   { type: "fill", cat: "place", sentence: "Compré un ___.", zh: "我買了一件紅色洋裝。", answer: "vestido rojo", options: ["vestido rojo", "rojo vestido"], reason: "顏色固定放在名詞後面。" },
   { type: "fill", cat: "place", sentence: "Es una ___.", zh: "這是一張圓桌。", answer: "mesa redonda", options: ["mesa redonda", "redonda mesa"], reason: "形狀固定放在名詞後面。" },
   { type: "fill", cat: "place", sentence: "Es un ___.", zh: "這是一個經濟問題。", answer: "problema económico", options: ["problema económico", "económico problema"], reason: "分類形容詞固定放在名詞後面。" },
@@ -880,15 +880,15 @@ const AGREE_PRACTICE = [
 ];
 
 // ===========================================================================
-// v4.28.0: 反身動詞練習題庫(共用「規則練習」畫面,格式同 AGREE_PRACTICE)。
-// 涵蓋 App 字庫裡全部 43 個反身動詞:23 個以 -se 原形收錄的(levantarse、
+// v4.28.0: 反身動詞練習題庫(共用「規則練習」畫面，格式同 AGREE_PRACTICE)。
+// 涵蓋 App 字庫裡全部 43 個反身動詞：23 個以 -se 原形收錄的(levantarse、
 // ducharse…),加上 20 個以非反身原形收錄、補充說明寫了反身用法的(despedir →
 // despedirse、equivocar → equivocarse…)。每個動詞至少出現一題。
-// 四種分類:
+// 四種分類：
 //   conj  代名詞＋變位——選出主詞對應的反身代名詞和動詞變位(含變根、原形與命令句)
 //   se    加不加 se——對別人/東西做(不加)vs. 對自己做(加 se)
 //   state 動作還是狀態——反身動詞(動作)vs. estar + 過去分詞(狀態)
-//   err   挑錯——判斷句子對錯,錯句顯示正確寫法
+//   err   挑錯——判斷句子對錯，錯句顯示正確寫法
 // ===========================================================================
 const REFLEX_CATS = {
   conj: "代名詞＋變位",
@@ -902,7 +902,7 @@ const REFLEX_PRACTICE = [
   { type: "fill", cat: "conj", sentence: "Mis hermanos ___ muy temprano.", zh: "我的兄弟們很早起床。", answer: "se levantan", options: ["se levantan", "nos levantamos", "os levantáis"], reason: "mis hermanos = ellos → se + levantan。" },
   { type: "fill", cat: "conj", sentence: "María ___ antes de salir de casa.", zh: "María 出門前會先淋浴。", answer: "se ducha", options: ["se ducha", "me ducho", "te duchas"], reason: "ducharse:María = ella → se ducha。" },
   { type: "fill", cat: "conj", sentence: "¿Vosotros ___ todos los días?", zh: "你們每天都淋浴嗎?", answer: "os ducháis", options: ["os ducháis", "se duchan", "nos duchamos"], reason: "vosotros → os + ducháis。" },
-  { type: "fill", cat: "conj", sentence: "Voy a ___ ahora.", zh: "我現在要去淋浴。", answer: "ducharme", options: ["ducharme", "ducharse", "ducharte"], reason: "原形動詞後面的代名詞也要跟主詞一致:主詞是 yo → ducharme。" },
+  { type: "fill", cat: "conj", sentence: "Voy a ___ ahora.", zh: "我現在要去淋浴。", answer: "ducharme", options: ["ducharme", "ducharse", "ducharte"], reason: "原形動詞後面的代名詞也要跟主詞一致：主詞是 yo → ducharme。" },
   { type: "fill", cat: "conj", sentence: "Nosotros ___ los dientes después de comer.", zh: "我們飯後刷牙。", answer: "nos lavamos", options: ["nos lavamos", "os laváis", "se lavan"], reason: "lavarse:nosotros → nos lavamos。" },
   { type: "fill", cat: "conj", sentence: "¿A qué hora ___ tú?", zh: "你幾點上床睡覺?", answer: "te acuestas", options: ["te acuestas", "te acostas", "se acuesta"], reason: "acostarse 是變根動詞 o → ue:te acuestas。" },
   { type: "fill", cat: "conj", sentence: "Nosotros ___ a las once.", zh: "我們十一點上床睡覺。", answer: "nos acostamos", options: ["nos acostamos", "nos acuestamos", "se acuestan"], reason: "變根動詞的 nosotros、vosotros 不變根 → nos acostamos。" },
@@ -911,8 +911,8 @@ const REFLEX_PRACTICE = [
   { type: "fill", cat: "conj", sentence: "Nosotros ___ rápido por la mañana.", zh: "我們早上很快穿好衣服。", answer: "nos vestimos", options: ["nos vestimos", "nos vistimos", "nos vestemos"], reason: "nosotros 不變根,-ir 動詞字尾 -imos → nos vestimos。" },
   { type: "fill", cat: "conj", sentence: "¿Vosotros ___ solos?", zh: "你們自己穿衣服嗎?", answer: "os vestís", options: ["os vestís", "os vistís", "se visten"], reason: "vosotros 不變根,-ir 動詞字尾 -ís → os vestís。" },
   { type: "fill", cat: "conj", sentence: "Yo siempre ___ al lado de la ventana.", zh: "我總是坐在窗邊。", answer: "me siento", options: ["me siento", "me sento", "se sienta"], reason: "sentarse 變根 e → ie:me siento。" },
-  { type: "fill", cat: "conj", sentence: "¡___ aquí, por favor!", zh: "(你)請坐這裡!", answer: "Siéntate", options: ["Siéntate", "Te sienta", "Sentarte"], reason: "對 tú 的肯定命令句,代名詞接在動詞後面 → Siéntate。" },
-  { type: "fill", cat: "conj", sentence: "¡___ ya, que es tarde!", zh: "(你)快起床,已經很晚了!", answer: "Levántate", options: ["Levántate", "Levantate", "Te levanta"], reason: "命令句接上 te 之後要補重音符號,保持原本的重音位置 → Levántate。" },
+  { type: "fill", cat: "conj", sentence: "¡___ aquí, por favor!", zh: "(你)請坐這裡!", answer: "Siéntate", options: ["Siéntate", "Te sienta", "Sentarte"], reason: "對 tú 的肯定命令句，代名詞接在動詞後面 → Siéntate。" },
+  { type: "fill", cat: "conj", sentence: "¡___ ya, que es tarde!", zh: "(你)快起床，已經很晚了!", answer: "Levántate", options: ["Levántate", "Levantate", "Te levanta"], reason: "命令句接上 te 之後要補重音符號，保持原本的重音位置 → Levántate。" },
   { type: "fill", cat: "conj", sentence: "Los niños ___ mucho en el parque.", zh: "孩子們在公園玩得很開心。", answer: "se divierten", options: ["se divierten", "se diverten", "nos divertimos"], reason: "divertirse 變根 e → ie:se divierten。" },
   { type: "fill", cat: "conj", sentence: "¿Cómo ___ tú?", zh: "你叫什麼名字?", answer: "te llamas", options: ["te llamas", "se llama", "me llamo"], reason: "llamarse:tú → te llamas。" },
   { type: "fill", cat: "conj", sentence: "Mi profesora ___ Ana.", zh: "我的老師叫 Ana。", answer: "se llama", options: ["se llama", "me llamo", "te llamas"], reason: "mi profesora = ella → se llama。" },
@@ -920,11 +920,11 @@ const REFLEX_PRACTICE = [
   { type: "fill", cat: "conj", sentence: "Mi abuelo ___ todas las mañanas.", zh: "我爺爺每天早上刮鬍子。", answer: "se afeita", options: ["se afeita", "me afeito", "se afeitan"], reason: "afeitarse:mi abuelo = él → se afeita。" },
   { type: "fill", cat: "conj", sentence: "Yo no ___ para ir al trabajo.", zh: "我上班不化妝。", answer: "me maquillo", options: ["me maquillo", "se maquilla", "te maquillas"], reason: "maquillarse:yo → me maquillo;no 放在代名詞前面。" },
   { type: "fill", cat: "conj", sentence: "Los niños ___ el pijama antes de dormir.", zh: "孩子們睡前換上睡衣。", answer: "se ponen", options: ["se ponen", "nos ponemos", "os ponéis"], reason: "ponerse:los niños = ellos → se ponen。" },
-  { type: "fill", cat: "conj", sentence: "En Japón la gente ___ los zapatos al entrar en casa.", zh: "在日本,大家進門會脫鞋。", answer: "se quita", options: ["se quita", "se quitan", "nos quitamos"], reason: "quitarse:la gente 雖然指很多人,文法上是單數 → se quita。" },
+  { type: "fill", cat: "conj", sentence: "En Japón la gente ___ los zapatos al entrar en casa.", zh: "在日本，大家進門會脫鞋。", answer: "se quita", options: ["se quita", "se quitan", "nos quitamos"], reason: "quitarse:la gente 雖然指很多人，文法上是單數 → se quita。" },
   { type: "fill", cat: "conj", sentence: "Mi padre ___ después de cenar.", zh: "我爸爸晚餐後會放鬆一下。", answer: "se relaja", options: ["se relaja", "me relajo", "te relajas"], reason: "relajarse:mi padre = él → se relaja。" },
   { type: "fill", cat: "conj", sentence: "En verano nosotros ___ en el mar.", zh: "夏天我們在海裡游泳。", answer: "nos bañamos", options: ["nos bañamos", "os bañáis", "se bañan"], reason: "bañarse:nosotros → nos bañamos。" },
   { type: "fill", cat: "conj", sentence: "¿Tú ___ a algún canal de cocina?", zh: "你有訂閱什麼料理頻道嗎?", answer: "te suscribes", options: ["te suscribes", "se suscribe", "me suscribo"], reason: "suscribirse a algo:tú → te suscribes。" },
-  { type: "fill", cat: "conj", sentence: "Yo no ___ a hablar en público.", zh: "我不敢在公開場合說話。", answer: "me atrevo", options: ["me atrevo", "te atreves", "se atreve"], reason: "atreverse a + 原形動詞:yo → me atrevo。" },
+  { type: "fill", cat: "conj", sentence: "Yo no ___ a hablar en público.", zh: "我不敢在公開場合說話。", answer: "me atrevo", options: ["me atrevo", "te atreves", "se atreve"], reason: "atreverse a + 原形動詞：yo → me atrevo。" },
   { type: "fill", cat: "conj", sentence: "Todo el mundo ___ a veces.", zh: "每個人都會犯錯。", answer: "se equivoca", options: ["se equivoca", "se equivocan", "nos equivocamos"], reason: "todo el mundo 文法上是單數 → se equivoca。" },
   { type: "fill", cat: "conj", sentence: "Ella ___ de sus amigos en el aeropuerto.", zh: "她在機場跟朋友道別。", answer: "se despide", options: ["se despide", "se despede", "me despido"], reason: "despedirse 變根 e → i:se despide。" },
   { type: "fill", cat: "conj", sentence: "El agua ___ en hielo a cero grados.", zh: "水在零度會變成冰。", answer: "se convierte", options: ["se convierte", "se converte", "se convierten"], reason: "convertirse en(變成)變根 e → ie;主詞 el agua 單數 → se convierte。" },
@@ -941,38 +941,38 @@ const REFLEX_PRACTICE = [
   { type: "fill", cat: "conj", sentence: "Muchos jóvenes ___ a las redes sociales.", zh: "很多年輕人沉迷社群媒體。", answer: "se enganchan", options: ["se enganchan", "se engancha", "nos enganchamos"], reason: "engancharse a(上癮):muchos jóvenes = ellos → se enganchan。" },
   { type: "fill", cat: "conj", sentence: "Los niños ___ por el tobogán.", zh: "孩子們從溜滑梯滑下來。", answer: "se deslizan", options: ["se deslizan", "se desliza", "os deslizáis"], reason: "deslizarse(滑行):los niños = ellos → se deslizan。" },
   { type: "fill", cat: "conj", sentence: "El paciente ___ lentamente en la cama.", zh: "病人在床上慢慢坐起來。", answer: "se incorpora", options: ["se incorpora", "se incorporan", "me incorporo"], reason: "incorporarse(坐起身):el paciente = él → se incorpora。" },
-  { type: "fill", cat: "conj", sentence: "Después de la fiesta, mi amigo ___ al caminar.", zh: "派對結束後,我朋友走路搖搖晃晃。", answer: "se tambalea", options: ["se tambalea", "se tambalean", "me tambaleo"], reason: "tambalearse:mi amigo = él → se tambalea。" },
-  { type: "fill", cat: "conj", sentence: "Entre el té y el café, yo ___ por el café.", zh: "茶和咖啡之間,我選咖啡。", answer: "me decanto", options: ["me decanto", "se decanta", "te decantas"], reason: "decantarse por(傾向、選擇):yo → me decanto。" },
+  { type: "fill", cat: "conj", sentence: "Después de la fiesta, mi amigo ___ al caminar.", zh: "派對結束後，我朋友走路搖搖晃晃。", answer: "se tambalea", options: ["se tambalea", "se tambalean", "me tambaleo"], reason: "tambalearse:mi amigo = él → se tambalea。" },
+  { type: "fill", cat: "conj", sentence: "Entre el té y el café, yo ___ por el café.", zh: "茶和咖啡之間，我選咖啡。", answer: "me decanto", options: ["me decanto", "se decanta", "te decantas"], reason: "decantarse por(傾向、選擇):yo → me decanto。" },
   { type: "fill", cat: "conj", sentence: "Con el frío, se me ___ el pelo.", zh: "一冷我就寒毛直豎。", answer: "eriza", options: ["eriza", "erizo", "erizan"], reason: "erizarse 的主詞是 el pelo(單數)→ se eriza;me 表示「我的」。" },
   { type: "fill", cat: "conj", sentence: "Estos vídeos ___ muy rápido.", zh: "這些影片很快就爆紅。", answer: "se viralizan", options: ["se viralizan", "se viraliza", "nos viralizamos"], reason: "viralizarse:estos vídeos = ellos → se viralizan。" },
   { type: "fill", cat: "conj", sentence: "Muchos incendios ___ en la cocina.", zh: "很多火災是從廚房開始的。", answer: "se originan", options: ["se originan", "se origina", "os originan"], reason: "originarse(起源於):muchos incendios = ellos → se originan。" },
-  { type: "fill", cat: "conj", sentence: "Mi padre ___ cuando pierde su equipo.", zh: "我爸爸支持的球隊輸了,他就很沮喪。", answer: "se abate", options: ["se abate", "me abato", "se abaten"], reason: "abatirse(意志消沉):mi padre = él → se abate。" },
+  { type: "fill", cat: "conj", sentence: "Mi padre ___ cuando pierde su equipo.", zh: "我爸爸支持的球隊輸了，他就很沮喪。", answer: "se abate", options: ["se abate", "me abato", "se abaten"], reason: "abatirse(意志消沉):mi padre = él → se abate。" },
   { type: "fill", cat: "conj", sentence: "Yo no ___ a salir con esta tormenta.", zh: "這種暴風雨我不敢冒險出門。", answer: "me arriesgo", options: ["me arriesgo", "se arriesga", "te arriesgas"], reason: "arriesgarse a(冒險去做):yo → me arriesgo。" },
   { type: "fill", cat: "conj", sentence: "En verano ella ___ las piernas.", zh: "夏天她會除腿毛。", answer: "se depila", options: ["se depila", "se depilan", "me depilo"], reason: "depilarse:ella → se depila;身體部位用 las。" },
-  { type: "fill", cat: "conj", sentence: "Con tanto calor, algunas personas ___.", zh: "天氣這麼熱,有些人會昏倒。", answer: "se desmayan", options: ["se desmayan", "se desmaya", "nos desmayamos"], reason: "desmayarse:algunas personas = ellas → se desmayan。" },
+  { type: "fill", cat: "conj", sentence: "Con tanto calor, algunas personas ___.", zh: "天氣這麼熱，有些人會昏倒。", answer: "se desmayan", options: ["se desmayan", "se desmaya", "nos desmayamos"], reason: "desmayarse:algunas personas = ellas → se desmayan。" },
 
   // ---------------- 加不加 se ----------------
   { type: "fill", cat: "se", sentence: "Mi madre ___ al bebé a las ocho.", zh: "我媽媽八點哄寶寶睡覺。", answer: "acuesta", options: ["acuesta", "se acuesta"], reason: "動作是對寶寶做的(acostar al bebé),不加 se。" },
   { type: "fill", cat: "se", sentence: "Yo ___ a las once.", zh: "我十一點上床睡覺。", answer: "me acuesto", options: ["me acuesto", "acuesto"], reason: "自己上床睡覺 → 反身 me acuesto。" },
-  { type: "fill", cat: "se", sentence: "Los sábados ___ el coche.", zh: "我每週六洗車。", answer: "lavo", options: ["lavo", "me lavo"], reason: "洗的是車,不是自己 → lavo。" },
+  { type: "fill", cat: "se", sentence: "Los sábados ___ el coche.", zh: "我每週六洗車。", answer: "lavo", options: ["lavo", "me lavo"], reason: "洗的是車，不是自己 → lavo。" },
   { type: "fill", cat: "se", sentence: "Mi padre ___ a mi hermano pequeño.", zh: "我爸爸幫我弟弟穿衣服。", answer: "viste", options: ["viste", "se viste"], reason: "幫別人穿衣服 → vestir a alguien,不加 se。" },
   { type: "fill", cat: "se", sentence: "La madre ___ a sus hijos a las siete.", zh: "媽媽七點叫孩子們起床。", answer: "levanta", options: ["levanta", "se levanta"], reason: "叫別人起床 → levantar a alguien,不加 se。" },
   { type: "fill", cat: "se", sentence: "El ruido ___ al bebé.", zh: "噪音吵醒了寶寶。", answer: "despierta", options: ["despierta", "se despierta"], reason: "噪音把別人吵醒 → despertar a alguien,不加 se。" },
-  { type: "fill", cat: "se", sentence: "El jefe ___ a dos empleados.", zh: "老闆解僱了兩名員工。", answer: "despide", options: ["despide", "se despide"], reason: "despedir a alguien = 解僱;despedirse 才是道別。" },
+  { type: "fill", cat: "se", sentence: "El jefe ___ a dos empleados.", zh: "老闆解僱了兩名員工。", answer: "despide", options: ["despide", "se despide"], reason: "despedir a alguien = 解僱；despedirse 才是道別。" },
   { type: "fill", cat: "se", sentence: "Ana ___ de sus padres en la estación.", zh: "Ana 在車站跟父母道別。", answer: "se despide", options: ["se despide", "despide"], reason: "道別 = despedirse de alguien,要加 se。" },
   { type: "fill", cat: "se", sentence: "El mecánico ___ mi coche.", zh: "技師修理我的車。", answer: "arregla", options: ["arregla", "se arregla"], reason: "修東西 → arreglar,不加 se;arreglarse 是打扮自己。" },
-  { type: "fill", cat: "se", sentence: "Después de comer, mi abuelo ___ en el sofá.", zh: "吃完飯後,我爺爺躺在沙發上。", answer: "se tumba", options: ["se tumba", "tumba"], reason: "自己躺下 → tumbarse;tumbar 是把別的東西弄倒。" },
+  { type: "fill", cat: "se", sentence: "Después de comer, mi abuelo ___ en el sofá.", zh: "吃完飯後，我爺爺躺在沙發上。", answer: "se tumba", options: ["se tumba", "tumba"], reason: "自己躺下 → tumbarse;tumbar 是把別的東西弄倒。" },
   { type: "fill", cat: "se", sentence: "Cada mañana ___ el pelo a mi hija.", zh: "我每天早上幫女兒梳頭。", answer: "peino", options: ["peino", "me peino"], reason: "幫別人梳頭 → peino,不加 se。" },
   { type: "fill", cat: "se", sentence: "Esta noche ___ a mi madre por teléfono.", zh: "我今晚打電話給我媽媽。", answer: "llamo", options: ["llamo", "me llamo"], reason: "打電話給別人 → llamar a alguien;me llamo 是「我名叫」。" },
-  { type: "fill", cat: "se", sentence: "Antes de cenar, ___ la mesa.", zh: "晚餐前我擺好餐桌。", answer: "pongo", options: ["pongo", "me pongo"], reason: "poner la mesa = 擺餐桌;me pongo 是穿上衣服。" },
-  { type: "fill", cat: "se", sentence: "Ana y yo ___ antes de ir al trabajo.", zh: "Ana 和我上班前吃早餐。", answer: "desayunamos", options: ["desayunamos", "nos desayunamos"], reason: "desayunar 不是反身動詞,講義上的 nos desayunamos 不是標準說法。" },
-  { type: "fill", cat: "se", sentence: "Con el estrés, mi jefe ___ mucho.", zh: "壓力一大,我老闆就常出錯。", answer: "se equivoca", options: ["se equivoca", "equivoca"], reason: "自己犯錯 → equivocarse,要加 se。" },
+  { type: "fill", cat: "se", sentence: "Antes de cenar, ___ la mesa.", zh: "晚餐前我擺好餐桌。", answer: "pongo", options: ["pongo", "me pongo"], reason: "poner la mesa = 擺餐桌；me pongo 是穿上衣服。" },
+  { type: "fill", cat: "se", sentence: "Ana y yo ___ antes de ir al trabajo.", zh: "Ana 和我上班前吃早餐。", answer: "desayunamos", options: ["desayunamos", "nos desayunamos"], reason: "desayunar 不是反身動詞，講義上的 nos desayunamos 不是標準說法。" },
+  { type: "fill", cat: "se", sentence: "Con el estrés, mi jefe ___ mucho.", zh: "壓力一大，我老闆就常出錯。", answer: "se equivoca", options: ["se equivoca", "equivoca"], reason: "自己犯錯 → equivocarse,要加 se。" },
 
   // ---------------- 動作還是狀態 ----------------
   { type: "fill", cat: "state", sentence: "Los niños ya ___ sentados.", zh: "孩子們已經坐好了。", answer: "están", options: ["están", "se sientan"], reason: "sentados 是狀態(過去分詞)→ estar;se sientan 是「坐下」這個動作。" },
   { type: "fill", cat: "state", sentence: "El abuelo ya ___ acostado.", zh: "爺爺已經躺下睡了。", answer: "está", options: ["está", "se acuesta"], reason: "acostado 是動作完成後的狀態 → está。" },
-  { type: "fill", cat: "state", sentence: "Espera, todavía no ___ vestida.", zh: "等一下,我還沒穿好衣服。", answer: "estoy", options: ["estoy", "me visto"], reason: "vestida 是狀態 → estoy vestida。" },
-  { type: "fill", cat: "state", sentence: "Son las dos y todavía ___ despierta.", zh: "已經兩點了,我還醒著。", answer: "estoy", options: ["estoy", "me despierto"], reason: "despierta 是狀態(不規則形,不說 despertada)→ estoy。" },
+  { type: "fill", cat: "state", sentence: "Espera, todavía no ___ vestida.", zh: "等一下，我還沒穿好衣服。", answer: "estoy", options: ["estoy", "me visto"], reason: "vestida 是狀態 → estoy vestida。" },
+  { type: "fill", cat: "state", sentence: "Son las dos y todavía ___ despierta.", zh: "已經兩點了，我還醒著。", answer: "estoy", options: ["estoy", "me despierto"], reason: "despierta 是狀態(不規則形，不說 despertada)→ estoy。" },
   { type: "fill", cat: "state", sentence: "Cada mañana ___ a las seis.", zh: "我每天早上六點起床。", answer: "me levanto", options: ["me levanto", "estoy levantado"], reason: "每天早上的習慣動作 → 反身動詞 me levanto。" },
   { type: "fill", cat: "state", sentence: "¿Por qué ___ agachado?", zh: "你為什麼彎著腰?", answer: "estás", options: ["estás", "te agachas"], reason: "agachado 是姿勢(狀態)→ estás。" },
   { type: "fill", cat: "state", sentence: "Silvia y yo ___ tumbadas en la playa.", zh: "Silvia 和我躺在海灘上。", answer: "estamos", options: ["estamos", "nos tumbamos"], reason: "tumbadas 是狀態 → estamos。" },
@@ -982,16 +982,16 @@ const REFLEX_PRACTICE = [
   { type: "fill", cat: "state", sentence: "El jugador ___ mareado después del golpe.", zh: "那名球員被撞之後頭暈。", answer: "está", options: ["está", "se marea"], reason: "mareado 是身體狀態 → está。" },
   { type: "fill", cat: "state", sentence: "Los alumnos ___ concentrados.", zh: "學生們很專注。", answer: "están", options: ["están", "se concentran"], reason: "concentrados 是當下的狀態 → están。" },
   { type: "fill", cat: "state", sentence: "Mi madre ___ muy ilusionada con el viaje.", zh: "我媽媽對這趟旅行滿心期待。", answer: "está", options: ["está", "se ilusiona"], reason: "ilusionada 是情緒狀態 → está。" },
-  { type: "fill", cat: "state", sentence: "El niño ___ desanimado porque perdió el partido.", zh: "小男孩輸了比賽,很沮喪。", answer: "está", options: ["está", "se desanima"], reason: "desanimado 是情緒狀態 → está。" },
+  { type: "fill", cat: "state", sentence: "El niño ___ desanimado porque perdió el partido.", zh: "小男孩輸了比賽，很沮喪。", answer: "está", options: ["está", "se desanima"], reason: "desanimado 是情緒狀態 → está。" },
 
   // ---------------- 挑錯 ----------------
-  { type: "tf", cat: "err", sentence: "Me lavo mis manos.", zh: "我洗手。", ok: false, fix: "Me lavo las manos.", reason: "反身代名詞已經表示「自己的」,身體部位用定冠詞,不用所有格。" },
+  { type: "tf", cat: "err", sentence: "Me lavo mis manos.", zh: "我洗手。", ok: false, fix: "Me lavo las manos.", reason: "反身代名詞已經表示「自己的」，身體部位用定冠詞，不用所有格。" },
   { type: "tf", cat: "err", sentence: "Ella se cepilla sus dientes.", zh: "她刷牙。", ok: false, fix: "Ella se cepilla los dientes.", reason: "身體部位用定冠詞 los,不用 sus。" },
   { type: "tf", cat: "err", sentence: "Me pongo mi abrigo.", zh: "我穿上外套。", ok: false, fix: "Me pongo el abrigo.", reason: "自己身上的衣物也用定冠詞。" },
   { type: "tf", cat: "err", sentence: "Nosotros nos desayunamos a las ocho.", zh: "我們八點吃早餐。", ok: false, fix: "Nosotros desayunamos a las ocho.", reason: "desayunar 不是反身動詞。" },
   { type: "tf", cat: "err", sentence: "Yo me acuesto a las once.", zh: "我十一點上床睡覺。", ok: true, reason: "acostarse 變根 o → ue,me acuesto 正確。" },
   { type: "tf", cat: "err", sentence: "Nosotros nos acuestamos tarde.", zh: "我們很晚才睡。", ok: false, fix: "Nosotros nos acostamos tarde.", reason: "變根動詞的 nosotros 不變根。" },
-  { type: "tf", cat: "err", sentence: "Mi hermano levanta a las seis.", zh: "我哥哥六點起床。", ok: false, fix: "Mi hermano se levanta a las seis.", reason: "自己起床要用反身動詞,少了 se。" },
+  { type: "tf", cat: "err", sentence: "Mi hermano levanta a las seis.", zh: "我哥哥六點起床。", ok: false, fix: "Mi hermano se levanta a las seis.", reason: "自己起床要用反身動詞，少了 se。" },
   { type: "tf", cat: "err", sentence: "Voy a ducharse ahora.", zh: "我現在要去淋浴。", ok: false, fix: "Voy a ducharme ahora.", reason: "主詞是 yo,原形後面的代名詞也要用 me。" },
   { type: "tf", cat: "err", sentence: "¿Cómo se llamas?", zh: "你叫什麼名字?", ok: false, fix: "¿Cómo te llamas?", reason: "tú 的反身代名詞是 te。" },
   { type: "tf", cat: "err", sentence: "Los niños se ponen el pijama.", zh: "孩子們換上睡衣。", ok: true, reason: "ellos → se ponen,衣物用定冠詞 el,正確。" },
@@ -1000,56 +1000,56 @@ const REFLEX_PRACTICE = [
   { type: "tf", cat: "err", sentence: "Nosotros se equivocamos.", zh: "我們搞錯了。", ok: false, fix: "Nosotros nos equivocamos.", reason: "nosotros 的反身代名詞是 nos。" },
   { type: "tf", cat: "err", sentence: "Me despido de mis amigos.", zh: "我跟朋友道別。", ok: true, reason: "道別 = despedirse de,me despido 正確。" },
   { type: "tf", cat: "err", sentence: "El jefe se despide a dos empleados.", zh: "老闆解僱了兩名員工。", ok: false, fix: "El jefe despide a dos empleados.", reason: "解僱是 despedir,不加 se;despedirse 是道別。" },
-  { type: "tf", cat: "err", sentence: "El agua se convierte en vapor.", zh: "水變成水蒸氣。", ok: true, reason: "convertirse en = 變成,se convierte 正確。" },
+  { type: "tf", cat: "err", sentence: "El agua se convierte en vapor.", zh: "水變成水蒸氣。", ok: true, reason: "convertirse en = 變成，se convierte 正確。" },
   { type: "tf", cat: "err", sentence: "Ella se suscribe a muchos canales.", zh: "她訂閱很多頻道。", ok: true, reason: "suscribirse a algo,正確。" },
   { type: "tf", cat: "err", sentence: "Ellos se diverten en la fiesta.", zh: "他們在派對上玩得很開心。", ok: false, fix: "Ellos se divierten en la fiesta.", reason: "divertirse 變根 e → ie → se divierten。" },
 ];
 
-// v4.30.0: 職業與工作(來源:上課投影片「¿A qué te dedicas?」)
+// v4.30.0: 職業與工作(來源：上課投影片「¿A qué te dedicas?」)
 const GRAMMAR_PROFESSIONS = [
   {
-    title: "怎麼問「你是做什麼工作的?」",
-    body: "¿A qué te dedicas? 最自然、最道地,適合社交場合和日常聊天,問學生、退休或在工作的人都可以。¿Qué haces? 比較口語、範圍廣,容易被聽成「你現在在做什麼?」,除非已經在聊工作,不然少單獨用來問職業。¿Qué eres? 聽起來像在問「你是什麼東西?」,不建議用來問職業。",
+    title: "怎麼問「你是做什麼工作的？」",
+    body: "¿A qué te dedicas? 最自然、最道地，適合社交場合和日常聊天，問學生、退休或在工作的人都可以。¿Qué haces? 比較口語、範圍廣，容易被聽成「你現在在做什麼？」，除非已經在聊工作，不然少單獨用來問職業。¿Qué eres? 聽起來像在問「你是什麼東西？」，不建議用來問職業。",
     examples: ["¿A qué te dedicas?(你從事什麼行業?)"],
   },
   {
-    title: "核心片語:dedicarse a = 從事於、以…為業",
-    body: "dedicar(奉獻、投入)+ se(反身代名詞,跟著主詞變)+ a(介系詞,後面接領域或動作)。a 後面可以接名詞(領域、行業),也可以接原形動詞(具體在做的事)。a + el 要合寫成 al。",
+    title: "核心片語：dedicarse a = 從事於、以…為業",
+    body: "dedicar(奉獻、投入)+ se(反身代名詞，跟著主詞變)+ a(介系詞，後面接領域或動作)。a 後面可以接名詞(領域、行業),也可以接原形動詞(具體在做的事)。a + el 要合寫成 al。",
     examples: ["Me dedico a la medicina.(我從事醫學工作)", "Me dedico a enseñar español.(我的工作是教西班牙文)", "Mi hermano se dedica al diseño gráfico."],
   },
   {
     title: "反身代名詞跟著主詞變",
-    body: "yo → me、tú → te、él / ella / usted → se、nosotros/as → nos、vosotros/as → os、ellos / ellas / ustedes → se。疑問句因為 dedicarse 固定搭配 a,a 要放到 qué 前面,不要漏掉。",
+    body: "yo → me、tú → te、él / ella / usted → se、nosotros/as → nos、vosotros/as → os、ellos / ellas / ustedes → se。疑問句因為 dedicarse 固定搭配 a,a 要放到 qué 前面，不要漏掉。",
     examples: ["Te dedicas a algo.(你從事某件事)", "¿A qué te dedicas?", "¿A qué se dedica tu padre?"],
   },
   {
-    title: "其他問法:問工作、問第三人",
-    body: "¿En qué trabajas? 直接問有薪工作,適合熟人和日常對話。¿Cuál es tu profesión? 語氣較正式,常見於表格、面試或官方場合。問別人的家人時,用 se dedica / trabaja 搭配 su。",
+    title: "其他問法：問工作、問第三人",
+    body: "¿En qué trabajas? 直接問有薪工作，適合熟人和日常對話。¿Cuál es tu profesión? 語氣較正式，常見於表格、面試或官方場合。問別人的家人時，用 se dedica / trabaja 搭配 su。",
     examples: ["¿A qué se dedica su esposo?(最自然、禮貌)", "¿En qué trabaja su esposo?(日常直接)", "¿Cuál es la profesión de su esposo?(較正式)"],
   },
   {
     title: "回答①:Trabajo en + 產業/領域、工作地點/公司",
-    body: "Trabajo en 後面可以接產業領域,也可以接工作地點或公司名稱。",
+    body: "Trabajo en 後面可以接產業領域，也可以接工作地點或公司名稱。",
     examples: ["Trabajo en tecnología.(我在科技業工作)", "Trabajo en marketing.(我做行銷)", "Trabajo en un hospital.(我在一家醫院工作)", "Trabajo en Google."],
   },
   {
     title: "回答②:Soy + 職業(通常不加 un / una)",
-    body: "說自己的職業身分時,職業名詞前面通常不加冠詞。但職業前後再加形容詞描述時,就要加 un / una。",
+    body: "說自己的職業身分時，職業名詞前面通常不加冠詞。但職業前後再加形容詞描述時，就要加 un / una。",
     examples: ["Soy profesora.(我是老師)", "Soy ingeniero.(我是工程師)", "Soy una profesora muy paciente.(加了形容詞 → 要加 una)"],
   },
   {
     title: "回答③:Trabajo como / de + 職業",
-    body: "Trabajar como 較正式、專業,強調職能角色或專業頭銜,常見於履歷、面試、商務場合。Trabajar de 較口語、日常,偏向目前實際在做的工作、兼職或臨時工作。",
+    body: "Trabajar como 較正式、專業，強調職能角色或專業頭銜，常見於履歷、面試、商務場合。Trabajar de 較口語、日常，偏向目前實際在做的工作、兼職或臨時工作。",
     examples: ["Trabajo como diseñador.(我擔任設計師)", "Trabajo de cocinero.(我做廚師的工作)"],
   },
   {
     title: "Soy 和 Trabajo de 有什麼不同?",
-    body: "Soy médico 強調核心專業身分,就算今天休假、暫時沒在醫院工作,仍然是醫生。Trabajo de camarero 強調目前正在做的具體工作崗位。Soy profesora 是職業身分,Trabajo en educación 是產業領域。",
-    examples: ["Soy abogado, pero ahora trabajo de camarero.(我是律師,但我現在在做服務生)"],
+    body: "Soy médico 強調核心專業身分，就算今天休假、暫時沒在醫院工作，仍然是醫生。Trabajo de camarero 強調目前正在做的具體工作崗位。Soy profesora 是職業身分，Trabajo en educación 是產業領域。",
+    examples: ["Soy abogado, pero ahora trabajo de camarero.(我是律師，但我現在在做服務生)"],
   },
   {
-    title: "把資訊組合起來,回答更完整",
-    body: "先說自己在哪個領域工作,再補充具體職稱或工作地點;也可以反過來,依對話情境選最想強調的資訊。",
-    examples: ["Soy médica, trabajo en un hospital.(我是醫生,在一家醫院工作)", "Trabajo en finanzas, soy contador.(我在金融業工作,是一名會計師)"],
+    title: "把資訊組合起來，回答更完整",
+    body: "先說自己在哪個領域工作，再補充具體職稱或工作地點；也可以反過來，依對話情境選最想強調的資訊。",
+    examples: ["Soy médica, trabajo en un hospital.(我是醫生，在一家醫院工作)", "Trabajo en finanzas, soy contador.(我在金融業工作，是一名會計師)"],
   },
 ];

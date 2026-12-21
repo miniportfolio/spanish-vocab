@@ -4,7 +4,7 @@
 const WORD_BANK = {
   A1: [
     { es: "hola", pos: "interj.", zh: "你好", ex: "¡Hola! ¿Cómo estás?", exZh: "你好!你好嗎?" },
-    { es: "gracias", gender: "f", pos: "n.", zh: "謝謝", ex: "Muchas gracias por tu ayuda.", exZh: "非常謝謝你的幫忙。" },
+    { es: "gracias", pos: "interj.", zh: "謝謝", ex: "Muchas gracias por tu ayuda.", exZh: "非常謝謝你的幫忙。" },
     { es: "agua", gender: "f", plural: "aguas", pos: "n.", zh: "水", note: "陰性名詞,但單數因重音a開頭而用el(el agua),複數用las aguas", ex: "Necesito un vaso de agua.", exZh: "我需要一杯水。" },
     { es: "casa", gender: "f", plural: "casas", pos: "n.", zh: "房子;家", ex: "Voy a casa a las seis.", exZh: "我六點回家。" },
     { es: "comer", pos: "v.", zh: "吃", ex: "Vamos a comer juntos.", exZh: "我們一起去吃飯吧。" },
