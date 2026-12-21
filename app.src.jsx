@@ -2141,7 +2141,7 @@ function SpanishVocab() {
             </h1>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "0.8rem", gap: "0.5rem" }}>
-            <p style={{ color: "var(--c-muted2)", fontSize: "0.85rem", margin: 0 }}>選分級或主題，開始今天的練習</p>
+            <p style={{ color: "var(--c-muted2)", fontSize: "0.85rem", margin: 0, textWrap: "balance" }}>選分級或主題，開始今天的練習</p>
             <div style={{ display: "flex", gap: "0.15rem", flexShrink: 0 }}>
               {/* v4.20.0(改動G): 圖書館入口——刻意放在跟「關於本App」同一
                   排的獨立圖示按鈕，不是塞進分級/主題/錯題本那排 mode 分頁，
