@@ -974,6 +974,7 @@ const ORIGINAL_ROLES = {
   blkLine: "transparent", blkBar: "5px",
   blk1On: pickOn("#FFFFFF", "#E07A5F", "#3A2E1F"), blk2On: pickOn("#FFFFFF", "#7D9471", "#3A2E1F"),
   blk3On: pickOn("#FFFFFF", "#C49A3C", "#3A2E1F"), blk4On: pickOn("#FFFFFF", "#5C86A3", "#3A2E1F"),
+  blk1Btn: "#E07A5F", blk2Btn: "#7D9471", blk3Btn: "#C49A3C", blk4Btn: "#5C86A3",
 };
 
 // 在 bg 上挑對比最高的字色：優先用指定色，不夠 4.5 就改用白或文字色
@@ -1053,6 +1054,9 @@ function blockRoles(surface, text, primary, dark, blocks, raised, onMin) {
     // 深色主題維持原判斷。onMin 可由單一主題覆寫(老虎與苔原維持舊判斷)。
     const need = onMin != null ? onMin : dark ? 4.5 : 2.4;
     o[`blk${i + 1}On`] = contrastRatio("#FFFFFF", c) >= need ? "#FFFFFF" : pickOn("#FFFFFF", c, text);
+    // v4.40.0: 淺色主題用白字的色塊按鈕,按鈕底色加深到白字對比 ≥4.5(薄霧綠、憂鬱植物藍、西部風格原本只有 2.5~3.8)。
+    // 左色條與標題維持原色;老虎與苔原(onMin)與深色主題不變。
+    o[`blk${i + 1}Btn`] = !dark && onMin == null && o[`blk${i + 1}On`] === "#FFFFFF" ? ensureContrast(c, "#FFFFFF", text, 4.5) : c;
   });
   return o;
 }
@@ -4591,6 +4595,7 @@ function SpanishVocab() {
           marginBottom: "0.9rem",
           "--tone": `var(--c-blk${tone})`,
           "--toneOn": `var(--c-blk${tone}On)`,
+          "--toneBtn": `var(--c-blk${tone}Btn)`,
         }}
       >
         {title && (
@@ -4618,7 +4623,7 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "var(--tone)",
+                background: "var(--toneBtn)",
                 color: "var(--toneOn)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
@@ -4641,7 +4646,7 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "var(--tone)",
+                background: "var(--toneBtn)",
                 color: "var(--toneOn)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
@@ -4664,7 +4669,7 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "var(--tone)",
+                background: "var(--toneBtn)",
                 color: "var(--toneOn)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
@@ -4687,7 +4692,7 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "var(--tone)",
+                background: "var(--toneBtn)",
                 color: "var(--toneOn)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
@@ -4710,7 +4715,7 @@ function SpanishVocab() {
                 padding: "0.7rem",
                 borderRadius: "0.7rem",
                 border: "none",
-                background: "var(--tone)",
+                background: "var(--toneBtn)",
                 color: "var(--toneOn)",
                 fontWeight: 700,
                 fontSize: "0.85rem",
