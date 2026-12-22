@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.41.0";
+const APP_VERSION = "v4.41.1";
 const APP_UPDATED = "2026-12-21";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.41.1",
+    date: "2026-12-21",
+    notes: "【首頁排版】小螢幕手機上，首頁副標題換行時兩行字數平均，不會只剩兩個字掉到下一行。",
+  },
   {
     version: "v4.41.0",
     date: "2026-12-21",
