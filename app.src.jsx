@@ -834,8 +834,9 @@ function makeOptionQuestion(w, type, key, distractorSource) {
 // v4.8.0: gender (el/la) question — options are just the two gender codes,
 // not word objects, since there's nothing to pick a distractor word for.
 // v4.39.0: 重音 a 開頭的陰性名詞，單數用 el(el agua),卡片標「陰性 el」、不出 el/la 二選一題(答案會誤導)。
-const EL_FEMININE = new Set(["agua", "asma", "águila", "arma", "álgebra", "área"]);
-const takesElFeminine = (w) => w.gender === "f" && EL_FEMININE.has(w.es);
+// v4.42.0: 複合詞也要算(alma gemela、área de servicio、ama de casa),所以只看第一個字。
+const EL_FEMININE = new Set(["agua", "asma", "águila", "arma", "álgebra", "área", "alma", "ama"]);
+const takesElFeminine = (w) => w.gender === "f" && EL_FEMININE.has(w.es.split(" ")[0]);
 function makeGenderQuestion(w, key) {
   return { type: "gender", word: w, options: shuffle(["m", "f"]), key };
 }
@@ -3172,8 +3173,9 @@ function SpanishVocab() {
                     {pluralPopup.plural}
                   </div>
                   <div style={{ fontSize: "0.75rem", color: "var(--c-muted2)", marginTop: "0.5rem" }}>
-                    單數：{pluralPopup.gender === "f" ? "la " : "el "}
+                    單數：{pluralPopup.gender === "f" && !takesElFeminine(pluralPopup) ? "la " : "el "}
                     {pluralPopup.es}
+                    {takesElFeminine(pluralPopup) ? "(陰性,單數用 el)" : ""}
                   </div>
                 </React.Fragment>
               )}

@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.41.1";
-const APP_UPDATED = "2026-12-21";
+const APP_VERSION = "v4.42.0";
+const APP_UPDATED = "2026-12-22";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.42.0",
+    date: "2026-12-22",
+    notes: "【詞性修正】複數練習的視窗，「單數」那一行原本會把 agua、águila、arma 等重音 a 開頭的陰性名詞寫成「la agua」，現在改成正確的「el agua(陰性,單數用 el)」。alma gemela、área de servicio、ama de casa 這類複合詞也一併納入，不會再被標成「陰性 la」或出現 el/la 二選一題。補上 agua(主題)與 alma gemela 的說明。",
+  },
   {
     version: "v4.41.1",
     date: "2026-12-21",

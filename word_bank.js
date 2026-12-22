@@ -1358,7 +1358,7 @@ const WORD_BANK = {
     { es: "venda", gender: "f", plural: "vendas", pos: "n.", zh: "繃帶", ex: "El enfermero le puso una venda en la herida.", exZh: "護理師在傷口上包了繃帶。" },
     { es: "zapatería", gender: "f", plural: "zapaterías", pos: "n.", zh: "鞋店", ex: "Necesito ir a la zapatería para comprar botas.", exZh: "我需要去鞋店買靴子。" },
     { es: "tampoco", pos: "adv.", zh: "也不", ex: "Yo no fui a la fiesta, y tú tampoco.", exZh: "我沒去派對，你也沒去。" },
-    { es: "alma gemela", gender: "f", pos: "n.", zh: "靈魂伴侶", ex: "Creo que finalmente encontré a mi alma gemela.", exZh: "我想我終於找到我的靈魂伴侶了。" },
+    { es: "alma gemela", gender: "f", pos: "n.", zh: "靈魂伴侶", note: "alma 是陰性名詞,但單數因重音a開頭而用el(el alma gemela),形容詞仍用陰性 gemela", ex: "Creo que finalmente encontré a mi alma gemela.", exZh: "我想我終於找到我的靈魂伴侶了。" },
     { es: "flaco", pos: "adj.", zh: "瘦的；瘦弱的", note: "口語，拉美常用", ex: "Mi hermano siempre ha sido muy flaco.", exZh: "我弟弟一直都很瘦。" },
     { es: "jarabe", gender: "m", plural: "jarabes", pos: "n.", zh: "糖漿；藥水", ex: "Toma este jarabe para la tos antes de dormir.", exZh: "睡前喝這個咳嗽糖漿。" },
     { es: "a la izquierda", pos: "loc.", zh: "在左邊；向左", ex: "Gira a la izquierda en la próxima calle.", exZh: "在下一條街左轉。" },
