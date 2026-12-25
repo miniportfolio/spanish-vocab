@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.44.0";
+const APP_VERSION = "v4.45.0";
 const APP_UPDATED = "2026-12-25";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.45.0",
+    date: "2026-12-25",
+    notes: "【內容與閱讀】①遊戲區的填空題，每個西文字下面都有對應的中文，最下面保留整句翻譯。②修正字母表 A、B、S 的發音說明、bote 的中文、cuatro 的例句。③單字說明拿掉整理資料時的筆記，只有西文的說明改成中文。④調整紅字、綠底字和配對遊戲的顏色，深色配色也看得清楚。",
+  },
   {
     version: "v4.44.0",
     date: "2026-12-25",
