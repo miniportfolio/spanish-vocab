@@ -550,8 +550,14 @@ function normalizeEs(str) {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ");
+    // v4.44.0: 標點不列入對錯(¿ ? ¡ ! . , 引號等),少打不算錯；連字號當成空格。
+    .replace(/[-\u2010-\u2015]/g, " ")
+    .replace(/[^\p{L}\p{N}\s/]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
+// 沒輸入，或只打了標點、空白
+const isBlankAnswer = (str) => normalizeEs(str || "") === "";
 
 // Some entries store alternate forms in one field, e.g. "tío / tía" or
 // "cabrón/a". Accept a match against the full string OR any "/"-separated
@@ -560,6 +566,7 @@ function normalizeEs(str) {
 // typing (e.g. "nino" for "niño") is accepted automatically.
 function checkSpellingAnswer(input, target) {
   const normInput = normalizeEs(input);
+  if (!normInput) return false;
   if (!target.includes("/")) {
     return normInput === normalizeEs(target);
   }
@@ -781,14 +788,21 @@ function isChapterUnlocked(levelKey, chapterIdx, unlockedChapters) {
   return !!unlockedChapters[`${levelKey}:${chapterIdx}`];
 }
 
-// Given an SRS record { day1Date, stepIndex }, figure out whether a review is
+// Given an SRS record { day1Date, stepIndex, lastReviewDate? }, figure out whether a review is
 // currently due. stepIndex points at the NEXT pending review in SRS_SCHEDULE
 // (0 = Day 2, 1 = Day 3, 2 = Day 7, 3 = Day 14). Once stepIndex reaches
 // SRS_SCHEDULE.length, the whole Day-1→Day-14 cycle for that record is done.
 function stageReviewStatus(rec) {
   if (!rec) return { state: "new" };
   if (rec.stepIndex >= SRS_SCHEDULE.length) return { state: "done" };
-  const dueDate = addDaysStr(rec.day1Date, SRS_SCHEDULE[rec.stepIndex]);
+  let dueDate = addDaysStr(rec.day1Date, SRS_SCHEDULE[rec.stepIndex]);
+  // v4.44.0: 晚回來複習時，下一次從「實際複習那天」往後隔原本的間隔(1、4、7 天),
+  // 不再一天內連續到期好幾次。準時複習的人日期不變(第 2、3、7、14 天)。
+  // lastReviewDate 是 v4.44.0 新增欄位，舊進度沒有這個欄位就照原本的日期算。
+  if (rec.stepIndex > 0 && rec.lastReviewDate) {
+    const spaced = addDaysStr(rec.lastReviewDate, SRS_SCHEDULE[rec.stepIndex] - SRS_SCHEDULE[rec.stepIndex - 1]);
+    if (spaced > dueDate) dueDate = spaced;
+  }
   return { state: todayStr() >= dueDate ? "due" : "waiting", dueDate, stepIndex: rec.stepIndex };
 }
 
@@ -825,9 +839,19 @@ function pickOneType(attemptNumber, skipListening) {
   return shuffle(types)[0];
 }
 
-function makeOptionQuestion(w, type, key, distractorSource) {
-  const distractorPool = distractorSource.filter((x) => x.es !== w.es);
-  const distractors = shuffle(distractorPool).slice(0, 3);
+// v4.44.0: distractorSource 湊不滿 3 個錯誤選項時，從 backupSource 補(錯題本字少時用)。
+// 中文意思相同的字不會同時出現，避免兩個選項都對。
+function makeOptionQuestion(w, type, key, distractorSource, backupSource = []) {
+  const distractors = [];
+  const addFrom = (source) => {
+    for (const x of shuffle(source)) {
+      if (distractors.length >= 3) return;
+      if ([w, ...distractors].some((y) => y.es === x.es || y.zh === x.zh)) continue;
+      distractors.push(x);
+    }
+  };
+  addFrom(distractorSource);
+  if (distractors.length < 3) addFrom(backupSource);
   const options = shuffle([w, ...distractors]);
   return { type, word: w, options, key };
 }
@@ -853,13 +877,13 @@ function makeGenderQuestion(w, key) {
   return { type: "gender", word: w, options: shuffle(["m", "f"]), key };
 }
 
-function makeQuestionFor(w, type, key, distractorSource) {
+function makeQuestionFor(w, type, key, distractorSource, backupSource) {
   if (type === "spelling") return { type: "spelling", word: w, key };
   if (type === "gender") return makeGenderQuestion(w, key);
-  return makeOptionQuestion(w, type, key, distractorSource);
+  return makeOptionQuestion(w, type, key, distractorSource, backupSource);
 }
 
-function buildQuestions(words, attemptNumber, fullPool, skipListening) {
+function buildQuestions(words, attemptNumber, fullPool, skipListening, backupSource) {
   // If this stage is too small to supply 3 wrong-answer options on its own
   // (e.g. a final stage left with only 1-2 words), pull distractors from the
   // whole level/theme word bank instead so the quiz always has real choices.
@@ -882,7 +906,7 @@ function buildQuestions(words, attemptNumber, fullPool, skipListening) {
     }
     types.forEach((type, occurrence) => {
       const key = `${w.es}-${wi}-${occurrence}`;
-      questions.push(makeQuestionFor(w, type, key, distractorSource));
+      questions.push(makeQuestionFor(w, type, key, distractorSource, backupSource));
     });
   });
 
@@ -1159,6 +1183,23 @@ function SpanishVocab() {
   // survives closing the tab / reopening the app, but is lost if the user
   // clears browser data or switches devices/browsers.
   // -----------------------------------------------------------------------
+  // v4.44.0: 今天的日期。App 開著過午夜，或隔天從背景切回來時會更新，
+  // 讓「該複習了」、錯題本、打卡、每日遊戲跟著換日，不用關掉重開。
+  const [today, setToday] = useState(todayStr);
+  useEffect(() => {
+    const refresh = () => setToday(todayStr());
+    const timer = setInterval(refresh, 30000);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("focus", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, []);
+
   const [savedState] = useState(() => {
     try {
       const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -1398,7 +1439,7 @@ function SpanishVocab() {
       map[l] = lStages.some((s) => stageReviewStatus(srs[progKeyFor("level", l, s.words)]).state === "due");
     });
     return map;
-  }, [srs]);
+  }, [srs, today]);
 
   const themeDueMap = useMemo(() => {
     const map = {};
@@ -1407,7 +1448,7 @@ function SpanishVocab() {
       map[t] = tStages.some((s) => stageReviewStatus(srs[progKeyFor("theme", t, s.words)]).state === "due");
     });
     return map;
-  }, [srs]);
+  }, [srs, today]);
 
   const chapterDueMap = useMemo(() => {
     const map = {};
@@ -1415,7 +1456,7 @@ function SpanishVocab() {
       map[c.index] = c.stages.some((s) => stageReviewStatus(srs[progKeyFor(mode, activeKey, s.words)]).state === "due");
     });
     return map;
-  }, [chapters, srs, mode, activeKey]);
+  }, [chapters, srs, mode, activeKey, today]);
 
   // -----------------------------------------------------------------------
   // Mistake-book derived data
@@ -1426,7 +1467,7 @@ function SpanishVocab() {
   );
   const dueMistakeList = useMemo(
     () => mistakeList.filter((m) => stageReviewStatus(m).state === "due"),
-    [mistakeList]
+    [mistakeList, today]
   );
   const mistakeChunks = useMemo(() => chunkArray(dueMistakeList, STAGE_SIZE), [dueMistakeList]);
   const nextMistakeDueDate = useMemo(() => {
@@ -1543,6 +1584,12 @@ function SpanishVocab() {
     setScreen("lesson");
   };
 
+  // v4.44.0: 錯題本的字不夠湊 4 個選項時的補充來源：先用學過的字，還不夠(例如剛匯入進度)才用 A1。
+  const mistakeBackupPool = () => {
+    if (activeStage.kind !== "mistake") return [];
+    return learnedWordPool.length >= STAGE_SIZE ? learnedWordPool : [...learnedWordPool, ...WORD_BANK.A1];
+  };
+
   const startQuiz = () => {
     if (activeStage.kind === "plural") {
       setQuizState({
@@ -1562,7 +1609,7 @@ function SpanishVocab() {
     const prog = progress[activeStage.key];
     const attemptNumber = (prog?.plays || 0) + 1;
     const distractorPool = activeStage.kind === "mistake" ? Object.values(mistakes).map((m) => m.word) : bank;
-    const questions = buildQuestions(activeStage.words, attemptNumber, distractorPool, skipListening);
+    const questions = buildQuestions(activeStage.words, attemptNumber, distractorPool, skipListening, mistakeBackupPool());
     setQuizState({
       questions,
       qIndex: 0,
@@ -1624,7 +1671,7 @@ function SpanishVocab() {
       });
     });
     return Array.from(pool.values());
-  }, [srs]);
+  }, [srs, today]);
 
   // 配對遊戲優先字庫 = 錯題本裡的字(答錯過) ∪ 待複習到期的字。這兩批字
   // 都必然是「已經至少完成過一次測驗」的字(mistakes 只在第14天複習後
@@ -1861,7 +1908,7 @@ function SpanishVocab() {
           const distractorPool = activeStage.kind === "mistake" ? Object.values(mistakes).map((m) => m.word) : bank;
           const distractorSource = distractorPool && distractorPool.length > activeStage.words.length ? distractorPool : activeStage.words;
           const repeatType = q.type === "gender" ? "gender" : pickOneType(prev.attemptNumber, skipListening);
-          const newQ = makeQuestionFor(q.word, repeatType, `${es}-repeat-${usedRepeats + 1}`, distractorSource);
+          const newQ = makeQuestionFor(q.word, repeatType, `${es}-repeat-${usedRepeats + 1}`, distractorSource, mistakeBackupPool());
           // Insert a few questions further along (not immediately next), so
           // the repeat isn't trivially answered right after seeing the
           // correct answer just now.
@@ -1894,7 +1941,7 @@ function SpanishVocab() {
   };
 
   const submitSpelling = () => {
-    if (quizState.showFeedback) return;
+    if (quizState.showFeedback || isBlankAnswer(quizState.inputValue)) return;
     const q = quizState.questions[quizState.qIndex];
     // v4.17.0 item ②: pluralSpelling questions ask for the PLURAL form, so
     // check against q.word.plural instead of the singular q.word.es.
@@ -1941,6 +1988,8 @@ function SpanishVocab() {
         activeStage.words.forEach((w) => {
           const rec = updatedMistakes[w.es];
           if (!rec) return;
+          // v4.44.0: 還沒到期(例如剛複習完按「再玩一次」)只算練習，不推進排程，跟一般關卡一致。
+          if (stageReviewStatus(rec).state !== "due") return;
           const wasWrong = wrongEs.includes(w.es);
           const newStepIndex = rec.stepIndex + 1;
           if (newStepIndex >= SRS_SCHEDULE.length) {
@@ -1950,7 +1999,7 @@ function SpanishVocab() {
               delete updatedMistakes[w.es];
             }
           } else {
-            updatedMistakes[w.es] = { ...rec, stepIndex: newStepIndex };
+            updatedMistakes[w.es] = { ...rec, stepIndex: newStepIndex, lastReviewDate: todayStr() };
           }
         });
         setMistakes(updatedMistakes);
@@ -1995,7 +2044,7 @@ function SpanishVocab() {
           // doesn't fast-forward the schedule.
           if (status.state === "due") {
             const newStepIndex = rec.stepIndex + 1;
-            setSrs((prev) => ({ ...prev, [activeStage.key]: { ...rec, stepIndex: newStepIndex } }));
+            setSrs((prev) => ({ ...prev, [activeStage.key]: { ...rec, stepIndex: newStepIndex, lastReviewDate: todayStr() } }));
             // Day-14 review just happened — anything still wrong today goes
             // into the mistake book and starts its own 2/3/7/14 cycle.
             if (newStepIndex >= SRS_SCHEDULE.length && wrongEs.length > 0) {
@@ -2048,6 +2097,32 @@ function SpanishVocab() {
     setLibraryTopic(null);
     setMatchState(null);
   };
+
+  // ---------------------------------------------------------------------
+  // v4.44.0: 防連點。換題或顯示對錯後，按鈕會換成別的內容，連點的第二下
+  // 會落在新按鈕上(直接答到下一題，或跳過解析)。所以畫面一換就先擋住點擊，
+  // 停手 TAP_GUARD_MS 後才接受；擋下的每一下會重新計時，連點再多下也不會漏。
+  // ---------------------------------------------------------------------
+  const TAP_GUARD_MS = 350;
+  const guardedStep =
+    screen === "quiz" ? quizState : screen === "serEstar" ? seState : screen === "rulePractice" ? artState : screen === "pronounLab" && labStep === "tier1" ? labT1 : null;
+  const tapStepKey = guardedStep
+    ? `${screen}:${guardedStep.qIndex}:${guardedStep.showFeedback}`
+    : screen === "result" || (screen === "pronounLab" && labStep === "tier1result") ? "result" : null;
+  const tapGuardUntil = React.useRef(0);
+  React.useLayoutEffect(() => {
+    tapGuardUntil.current = tapStepKey ? performance.now() + TAP_GUARD_MS : 0;
+  }, [tapStepKey]);
+  useEffect(() => {
+    const onClick = (e) => {
+      if (performance.now() >= tapGuardUntil.current) return;
+      tapGuardUntil.current = performance.now() + TAP_GUARD_MS;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    window.addEventListener("click", onClick, true); // capture: 要比 React 的 onClick 先執行
+    return () => window.removeEventListener("click", onClick, true);
+  }, []);
 
   const replayStage = () => {
     setScreen("lesson");
@@ -2882,7 +2957,6 @@ function SpanishVocab() {
   // Screen: CHECKIN (v4.9.0 item③④: daily check-in calendar + streak + points)
   // ---------------------------------------------------------------------
   if (screen === "checkin") {
-    const today = todayStr();
     const checkedInToday = !!checkins[today];
     const streak = computeStreak(checkins, today);
     const now = new Date();
@@ -3333,6 +3407,50 @@ function SpanishVocab() {
     let promptNode = null;
     let optionsNode = null;
 
+    // v4.44.0: 拼寫題(單數、複數共用)的按鈕。沒輸入時不能送出，避免誤觸就算錯；
+    // 真的想不起來，用下面的「想不起來，看答案」，照答錯處理。
+    const blankSpelling = isBlankAnswer(quizState.inputValue);
+    const spellingButtons = !quizState.showFeedback && (
+      <React.Fragment>
+        <button
+          onClick={submitSpelling}
+          disabled={blankSpelling}
+          style={{
+            marginTop: "0.8rem",
+            width: "100%",
+            padding: "0.75rem",
+            borderRadius: "0.7rem",
+            border: "none",
+            background: "var(--c-primary)",
+            color: "var(--c-onFill)",
+            fontWeight: 700,
+            cursor: blankSpelling ? "default" : "pointer",
+            opacity: blankSpelling ? 0.45 : 1,
+          }}
+        >
+          送出答案
+        </button>
+        {blankSpelling && (
+          <button
+            onClick={() => submitAnswer(false)}
+            style={{
+              marginTop: "0.4rem",
+              width: "100%",
+              padding: "0.7rem",
+              border: "none",
+              background: "transparent",
+              color: "var(--c-muted)",
+              fontSize: "0.85rem",
+              textDecoration: "underline",
+              cursor: "pointer",
+            }}
+          >
+            想不起來，看答案
+          </button>
+        )}
+      </React.Fragment>
+    );
+
     if (q.type === "zh2es") {
       promptNode = (
         <div style={{ fontSize: "1.5rem", fontWeight: 600, color: "var(--c-ink)" }}>{q.word.zh}</div>
@@ -3575,24 +3693,7 @@ function SpanishVocab() {
               )}
             </div>
           )}
-          {!quizState.showFeedback && (
-            <button
-              onClick={submitSpelling}
-              style={{
-                marginTop: "0.8rem",
-                width: "100%",
-                padding: "0.75rem",
-                borderRadius: "0.7rem",
-                border: "none",
-                background: "var(--c-primary)",
-                color: "var(--c-onFill)",
-                fontWeight: 700,
-                cursor: "pointer",
-              }}
-            >
-              送出答案
-            </button>
-          )}
+          {spellingButtons}
         </div>
       );
     } else if (q.type === "gender") {
@@ -3791,24 +3892,7 @@ function SpanishVocab() {
               )}
             </div>
           )}
-          {!quizState.showFeedback && (
-            <button
-              onClick={submitSpelling}
-              style={{
-                marginTop: "0.8rem",
-                width: "100%",
-                padding: "0.75rem",
-                borderRadius: "0.7rem",
-                border: "none",
-                background: "var(--c-primary)",
-                color: "var(--c-onFill)",
-                fontWeight: 700,
-                cursor: "pointer",
-              }}
-            >
-              送出答案
-            </button>
-          )}
+          {spellingButtons}
         </div>
       );
     }
@@ -4193,6 +4277,9 @@ function SpanishVocab() {
             會在關卡地圖上用紅點與文字標記提醒你：第 2 天、第 3 天、第 7 天、第 14 天各回來複習一次(在到期日「當天或之後」重新測驗該關卡才算完成一次複習，提前重玩不會影響排程)。
             <br />
             <br />
+            隔很久才回來也沒關係：補複習一次後，下一次會從那天往後排，不會同一天要你連續複習好幾次。
+            <br />
+            <br />
             這個提醒只會顯示在 App 畫面裡(關卡會標示「🔔
             該複習了」),App 目前不會發送通知——請養成定期打開 App 看看有沒有關卡該複習的習慣。關卡沒有鎖定機制，任何時候都可以自由重玩、複習。
           </Section>
@@ -4200,6 +4287,9 @@ function SpanishVocab() {
           <Section title="✏️ 測驗小技巧" fold>
             答錯的字會在同一次測驗中稍後重新出現一次(最多重考 2
             次、總共最多考 3 次，答對就不會再出現),讓當次測驗多一點加強練習，不會計入或取代原本的題目。
+            <br />
+            <br />
+            拼寫題不看重音和標點，少打 ¿ ? 也算對。
             <br />
             <br />
             聽力題(聽音辨義)出現時會自動播放一次發音；如果不方便開音效，也可以在關卡開始前勾選「跳過聽力題」——這個設定只在當次測驗有效，不會被記住。

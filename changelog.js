@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.43.0";
+const APP_VERSION = "v4.44.0";
 const APP_UPDATED = "2026-12-25";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.44.0",
+    date: "2026-12-25",
+    notes: "【作答與複習修正】①錯題本的字很少時，也會補滿 4 個選項。②隔很久才回來，同一關不會在一天內要連續複習好幾次，補複習後從那天往後排。③App 開著過午夜，會自動顯示當天該複習的關卡。④連點「下一題」不會再直接答到下一題。⑤拼寫題少打 ¿ ? 等標點也算對；沒輸入不能送出，想不起來可以按「想不起來，看答案」。",
+  },
   {
     version: "v4.43.0",
     date: "2026-12-25",
