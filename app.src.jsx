@@ -367,6 +367,7 @@ const SRS_SCHEDULE = [1, 2, 6, 13];
 const GOLD_TEXT = "var(--c-gold)";
 const MISTAKE_INFO = { label: "錯題本", color: "#C0392B", light: "#F5D9D4" };
 const LOCAL_STORAGE_KEY = "esVocabApp.v1";
+const PRIVACY_URL = "https://miniportfolio.github.io/privacy/"; // v4.43.0: Google Play 規定 App 內要有隱私權政策連結
 
 // ---------------------------------------------------------------------------
 // v4.29.0: 進度匯出／匯入
@@ -837,6 +838,17 @@ function makeOptionQuestion(w, type, key, distractorSource) {
 // v4.42.0: 複合詞也要算(alma gemela、área de servicio、ama de casa),所以只看第一個字。
 const EL_FEMININE = new Set(["agua", "asma", "águila", "arma", "álgebra", "área", "alma", "ama"]);
 const takesElFeminine = (w) => w.gender === "f" && EL_FEMININE.has(w.es.split(" ")[0]);
+// v4.43.0: 兩種冠詞都對的名詞，不出 el/la 二選一題(選哪個都不該算錯),卡片標「el / la」。
+// 前三行指人、陽陰同形(el/la cantante);最後一行是陰陽性依地區而異的字(el/la azúcar)。
+const BOTH_GENDERS = new Set([
+  "albañil", "amante", "antagonista", "aprendiz", "asistente", "asistente virtual", "astronauta", "auxiliar de vuelo", "canciller", "cantante", "cliente", "comandante", "cómplice", "concursante", "corresponsal", "creyente", "culturista",
+  "demandante", "dentista", "dependiente", "DJ", "electricista", "especialista", "extraterrestre", "fiel", "fiscal", "general", "gerente", "guía", "hindú", "juez", "maquinista", "médium",
+  "peatón", "pediatra", "periodista", "piloto", "presidente", "protagonista", "recepcionista", "sacerdote", "soldado", "solista", "taxista", "terapeuta", "testigo", "vidente",
+  "azúcar", "internet", "radio", "sartén", "terminal",
+]);
+const takesBothArticles = (w) => w.pos === "n." && BOTH_GENDERS.has(w.es);
+// 只有名詞才有固定的陰陽性；形容詞(contento/contenta)跟著名詞變化，不考也不標。
+const hasGenderQuestion = (w) => !!w.gender && w.pos === "n." && !takesElFeminine(w) && !takesBothArticles(w);
 function makeGenderQuestion(w, key) {
   return { type: "gender", word: w, options: shuffle(["m", "f"]), key };
 }
@@ -878,7 +890,7 @@ function buildQuestions(words, attemptNumber, fullPool, skipListening) {
   // this stage, added ON TOP of the 20 base questions above (words with no
   // gender — verbs, adverbs, etc. — are simply skipped, they contribute 0).
   words.forEach((w, wi) => {
-    if (!w.gender || takesElFeminine(w)) return;
+    if (!hasGenderQuestion(w)) return;
     questions.push(makeGenderQuestion(w, `gender-${w.es}-${wi}`));
   });
 
@@ -961,6 +973,12 @@ function ensureContrast(color, bg, toward, min = 4.5) {
 // v4.39.0: 原本米色的次要字、淡字、主色按鈕字在 v4.38 以前對比不足(1.8~3.9:1),
 // 這裡改成開頁時自動加深到 WCAG AA(一般字 4.5:1,鎖住/裝飾用 3:1)。
 const ORIG_TEXT = "#3A2E1F";
+// v4.43.0: 練習解析框「答對」的底色與框內綠字。底色原本寫死淺綠，深色配色的字也是淺色，疊在一起看不見。
+// 深色配色改用深綠底；淺色配色底色不變。okText 在答對、答錯兩種底色上都要讀得到。
+function okRoles(surface, text, wrongBg, dark) {
+  const okBg = dark ? mixHex(surface, "#7D9471", 0.28) : "#E3EEE1";
+  return { okBg, okText: ensureContrast(ensureContrast("#5B7F5A", okBg, text, 4.5), wrongBg, text, 4.5) };
+}
 const ORIGINAL_ROLES = {
   bg: "#FDF6EC", surface: "#F9F1E6", surface2: "#EFE6D0", soft: "#F4E9DC", soft2: "#F3E7D6",
   line: "#ECDFCA", line2: "#E9DFC4", line3: "#E0CFB4", border: "#D8CBA8", dashed: "#B7A688",
@@ -976,6 +994,7 @@ const ORIGINAL_ROLES = {
   blk1On: pickOn("#FFFFFF", "#E07A5F", "#3A2E1F"), blk2On: pickOn("#FFFFFF", "#7D9471", "#3A2E1F"),
   blk3On: pickOn("#FFFFFF", "#C49A3C", "#3A2E1F"), blk4On: pickOn("#FFFFFF", "#5C86A3", "#3A2E1F"),
   blk1Btn: "#E07A5F", blk2Btn: "#7D9471", blk3Btn: "#C49A3C", blk4Btn: "#5C86A3",
+  ...okRoles("#F9F1E6", ORIG_TEXT, "#F5E0D0", false),
 };
 
 // 在 bg 上挑對比最高的字色：優先用指定色，不夠 4.5 就改用白或文字色
@@ -1007,6 +1026,7 @@ function deriveRoles({ bg, surface, raised, text, muted, primary, accent, onPrim
     primaryTint: mix(surface, primary, 0.17), primaryTint2: mix(surface, primary, 0.2),
     primaryLight: mix(surface, primary, 0.28), primaryLine: mix(surface, primary, 0.5),
     ...blockRoles(surface, text, primary, dark, blocks, raised, onMin),
+    ...okRoles(surface, text, mix(surface, primary, 0.28), dark),
   };
 }
 
@@ -1099,6 +1119,9 @@ function savedColorThemeKey() {
 }
 // 腳本一載入就先套用，React 畫面出來時顏色已經是對的。
 if (typeof document !== "undefined") applyColorTheme(savedColorThemeKey());
+
+// 目前停在瀏覽器紀錄的第幾層(0 = 首頁)
+const historyDepth = () => (window.history.state && window.history.state.appDepth) || 0;
 
 function SpanishVocab() {
   // v4.29.0: 字型改為自託管(fonts/fonts.css,由 index.html 載入),不再從 Google Fonts 載入，
@@ -2033,6 +2056,70 @@ function SpanishVocab() {
   };
 
   // ---------------------------------------------------------------------
+  // v4.43.0: 手機返回鍵。畫面切換只靠 React state,瀏覽器沒有「上一頁」可退，
+  // 所以以前按返回就直接離開 App。現在每往內一層就在瀏覽器紀錄加一筆
+  // (history.state.appDepth = 第幾層),按返回時退一層，結果跟畫面左上角的箭頭一樣；
+  // 在首頁(第 0 層)按返回才離開 App。
+  //
+  // 紀錄只在使用者點進下一層時新增，不可以在返回當下「補一筆」擋住離開：
+  // Chrome 會跳過沒有使用者操作就新增的紀錄，那種寫法在 Android 上不可靠。
+  // ---------------------------------------------------------------------
+  const inPractice = (screen === "serEstar" && seState) || (screen === "rulePractice" && artState);
+  const inSubView = inPractice || (screen === "library" && libraryTopic) || screen === "pronounLab" || (screen === "lesson" && pluralPopup);
+  const navDepth =
+    screen === "map" ? (chapterUnlockPrompt ? 1 : 0) : (inSubView ? 2 : 1) + (screen === "pronounLab" && labStep !== "pick" ? 1 : 0);
+
+  const goBackOneLevel = () => {
+    if (chapterUnlockPrompt) setChapterUnlockPrompt(null);
+    else if (screen === "lesson" && pluralPopup) setPluralPopup(null);
+    else if (screen === "library" && libraryTopic) setLibraryTopic(null);
+    else if (screen === "pronounLab" && labStep !== "pick") {
+      setLabStep("pick");
+      setLabVerb(null);
+      setLabT1(null);
+    } else if (inPractice || screen === "pronounLab") {
+      setSeState(null);
+      setArtState(null);
+      setScreen("games");
+    } else backToMap();
+  };
+
+  const navRef = React.useRef({ settling: false });
+  navRef.current.depth = navDepth;
+  navRef.current.goBack = goBackOneLevel;
+
+  // 讓瀏覽器紀錄的層數跟畫面一致：畫面比較深就補紀錄，比較淺(按了畫面上的返回)就退回去。
+  const syncHistory = () => {
+    const nav = navRef.current;
+    if (nav.settling) return; // 正在等瀏覽器退完，popstate 會再同步一次
+    let at = historyDepth();
+    while (at < nav.depth) window.history.pushState({ appDepth: ++at }, "");
+    if (at > nav.depth) {
+      nav.settling = true;
+      window.history.go(nav.depth - at);
+    }
+  };
+
+  useEffect(syncHistory, [navDepth]);
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    const onPopState = () => {
+      const nav = navRef.current;
+      if (nav.settling) {
+        nav.settling = false;
+        syncHistory();
+      } else if (historyDepth() < nav.depth) {
+        nav.goBack();
+      } else {
+        syncHistory(); // 電腦版按「下一頁」:畫面內容已經清掉，退回原本那層
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // ---------------------------------------------------------------------
   // Shared style helpers
   // ---------------------------------------------------------------------
   const TopBar = ({ title, onBack }) => (
@@ -2071,7 +2158,8 @@ function SpanishVocab() {
   );
 
   const GenderBadge = ({ word }) => {
-    if (!word.gender) return null;
+    if (!word.gender || word.pos !== "n.") return null;
+    const both = takesBothArticles(word);
     const isM = word.gender === "m";
     return (
       <span
@@ -2083,12 +2171,12 @@ function SpanishVocab() {
           fontWeight: 600,
           padding: "0.1rem 0.4rem",
           borderRadius: "0.3rem",
-          background: isM ? "#DCE8EF" : "#F2DCE4",
-          color: isM ? "#36617D" : "#A13A5A",
+          background: both ? "#ECE4F1" : isM ? "#DCE8EF" : "#F2DCE4",
+          color: both ? "#6A4A82" : isM ? "#36617D" : "#A13A5A",
           marginLeft: "0.4rem",
         }}
       >
-        {isM ? "陽性 el" : takesElFeminine(word) ? "陰性 el" : "陰性 la"}
+        {both ? "陽陰皆可 el / la" : isM ? "陽性 el" : takesElFeminine(word) ? "陰性 el" : "陰性 la"}
       </span>
     );
   };
@@ -3126,7 +3214,7 @@ function SpanishVocab() {
                   boxSizing: "border-box",
                 }}
               >
-                <Play size={16} /> {activeStage.kind === "plural" ? "開始複數測驗" : `開始測驗(${activeStage.words.length * 2 + activeStage.words.filter((w) => w.gender && !takesElFeminine(w)).length} 題)`}
+                <Play size={16} /> {activeStage.kind === "plural" ? "開始複數測驗" : `開始測驗(${activeStage.words.length * 2 + activeStage.words.filter(hasGenderQuestion).length} 題)`}
               </button>
             </React.Fragment>
         </div>
@@ -4217,6 +4305,14 @@ function SpanishVocab() {
             )}
           </Section>
 
+          <Section title="🔒 隱私權政策">
+            本 App 不需要註冊，也不會上傳你的學習紀錄。完整說明請看政策頁：
+            <br />
+            <a href={PRIVACY_URL} style={{ display: "inline-block", padding: "0.6rem 0", color: "var(--c-primaryText)", fontWeight: 700 }}>
+              查看隱私權政策
+            </a>
+          </Section>
+
           <Section title="🛠️ 版本資訊">
             目前版本：<strong>{APP_VERSION}</strong>
             <br />
@@ -4913,7 +5009,7 @@ function SpanishVocab() {
                   marginTop: "1rem",
                   padding: "0.7rem 0.9rem",
                   borderRadius: "0.7rem",
-                  background: seState.selected === q.answer ? "#E3EEE1" : "var(--c-primaryLight)",
+                  background: seState.selected === q.answer ? "var(--c-okBg)" : "var(--c-primaryLight)",
                   fontSize: "0.82rem",
                   color: "var(--c-ink)",
                   lineHeight: 1.6,
@@ -5156,7 +5252,7 @@ function SpanishVocab() {
                   marginTop: "1rem",
                   padding: "0.7rem 0.9rem",
                   borderRadius: "0.7rem",
-                  background: gotIt ? "#E3EEE1" : "var(--c-primaryLight)",
+                  background: gotIt ? "var(--c-okBg)" : "var(--c-primaryLight)",
                   fontSize: "0.82rem",
                   color: "var(--c-ink)",
                   lineHeight: 1.6,
@@ -5167,7 +5263,7 @@ function SpanishVocab() {
                 {q.reason}
                 {q.type === "tf" && !q.ok && (
                   <div style={{ marginTop: "0.35rem" }}>
-                    正確寫法：<b style={{ color: "#5B7F5A" }}>{q.fix}</b>
+                    正確寫法：<b style={{ color: "var(--c-okText)" }}>{q.fix}</b>
                   </div>
                 )}
               </div>

@@ -2,10 +2,15 @@
 // App info / version (shown on the "說明" screen)
 // ---------------------------------------------------------------------------
 const APP_MAKER = "Quinny";
-const APP_VERSION = "v4.42.0";
-const APP_UPDATED = "2026-12-22";
+const APP_VERSION = "v4.43.0";
+const APP_UPDATED = "2026-12-25";
 // Add a new entry to the TOP of this array whenever you ship a new version.
 const CHANGELOG = [
+  {
+    version: "v4.43.0",
+    date: "2026-12-25",
+    notes: "【封測修正】①手機返回鍵改成回到上一層，在首頁按返回才會離開 App。②深色配色的練習解析改成深綠底，字看得清楚。③「配色與設定」新增隱私權政策連結。④網站短暫出錯時，不會再把錯誤頁存進手機。⑤陰陽性題不再考形容詞(contento),也不考 el、la 都對的字(cantante、azúcar),字卡改標「陽陰皆可 el / la」。",
+  },
   {
     version: "v4.42.0",
     date: "2026-12-22",
