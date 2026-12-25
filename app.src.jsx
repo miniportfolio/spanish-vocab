@@ -577,10 +577,10 @@ function checkSpellingAnswer(input, target) {
 
 function masteryTier(bestAccuracy) {
   if (bestAccuracy == null) return { label: "尚未挑戰", stars: 0, color: "var(--c-muted2)" };
-  if (bestAccuracy >= 100) return { label: "精通", stars: 3, color: "#D4A24C" };
-  if (bestAccuracy >= 80) return { label: "熟練", stars: 3, color: "#5B8C5A" };
+  if (bestAccuracy >= 100) return { label: "精通", stars: 3, color: GOLD_TEXT };
+  if (bestAccuracy >= 80) return { label: "熟練", stars: 3, color: "var(--c-okText)" };
   if (bestAccuracy >= 50) return { label: "略熟", stars: 2, color: GOLD_TEXT };
-  return { label: "尚未熟悉", stars: 1, color: "#A13A2F" };
+  return { label: "尚未熟悉", stars: 1, color: "var(--c-errText)" };
 }
 
 // ---------------------------------------------------------------------------
@@ -999,10 +999,18 @@ function ensureContrast(color, bg, toward, min = 4.5) {
 const ORIG_TEXT = "#3A2E1F";
 // v4.43.0: 練習解析框「答對」的底色與框內綠字。底色原本寫死淺綠，深色配色的字也是淺色，疊在一起看不見。
 // 深色配色改用深綠底；淺色配色底色不變。okText 在答對、答錯兩種底色上都要讀得到。
-function okRoles(surface, text, wrongBg, dark) {
+// v4.45.0: okText 也要在頁面底色、卡片底色上讀得到(填空題答對後的綠色答案字)。新增紅字 errText 與淡紅底 errBg，
+// 規則相同：深色配色把紅字調亮，淺色配色把紅字加深。
+const ERR_RED = "#C0392B";
+function okRoles(bg, surface, text, wrongBg, dark) {
+  const readable = (color, bgs) => bgs.reduce((c, b) => ensureContrast(c, b, text, 4.5), color);
   const okBg = dark ? mixHex(surface, "#7D9471", 0.28) : "#E3EEE1";
-  return { okBg, okText: ensureContrast(ensureContrast("#5B7F5A", okBg, text, 4.5), wrongBg, text, 4.5) };
+  const errBg = dark ? mixHex(surface, ERR_RED, 0.28) : "#F5D9D4";
+  return { okBg, okText: readable("#5B7F5A", [okBg, wrongBg, bg, surface]), errBg, errText: readable(ERR_RED, [errBg, bg, surface]) };
 }
+// v4.45.0: 答對的實心綠底。原本 #7D9471 配白字只有 3.3:1，加深後配白字 ≥4.5:1，九組配色共用。
+const OK_FILL = "#557254";
+const OK_LINE = "#41593F";
 const ORIGINAL_ROLES = {
   bg: "#FDF6EC", surface: "#F9F1E6", surface2: "#EFE6D0", soft: "#F4E9DC", soft2: "#F3E7D6",
   line: "#ECDFCA", line2: "#E9DFC4", line3: "#E0CFB4", border: "#D8CBA8", dashed: "#B7A688",
@@ -1018,7 +1026,7 @@ const ORIGINAL_ROLES = {
   blk1On: pickOn("#FFFFFF", "#E07A5F", "#3A2E1F"), blk2On: pickOn("#FFFFFF", "#7D9471", "#3A2E1F"),
   blk3On: pickOn("#FFFFFF", "#C49A3C", "#3A2E1F"), blk4On: pickOn("#FFFFFF", "#5C86A3", "#3A2E1F"),
   blk1Btn: "#E07A5F", blk2Btn: "#7D9471", blk3Btn: "#C49A3C", blk4Btn: "#5C86A3",
-  ...okRoles("#F9F1E6", ORIG_TEXT, "#F5E0D0", false),
+  ...okRoles("#FDF6EC", "#F9F1E6", ORIG_TEXT, "#F5E0D0", false),
 };
 
 // 在 bg 上挑對比最高的字色：優先用指定色，不夠 4.5 就改用白或文字色
@@ -1050,7 +1058,7 @@ function deriveRoles({ bg, surface, raised, text, muted, primary, accent, onPrim
     primaryTint: mix(surface, primary, 0.17), primaryTint2: mix(surface, primary, 0.2),
     primaryLight: mix(surface, primary, 0.28), primaryLine: mix(surface, primary, 0.5),
     ...blockRoles(surface, text, primary, dark, blocks, raised, onMin),
-    ...okRoles(surface, text, mix(surface, primary, 0.28), dark),
+    ...okRoles(bg, surface, text, mix(surface, primary, 0.28), dark),
   };
 }
 
@@ -1416,6 +1424,9 @@ function SpanishVocab() {
     return { ...ci, color: ensureContrast(ensureContrast(ci.color, ci.light, themeRoles.ink, 4.5), themeRoles.surface, themeRoles.ink, 4.5) };
   };
   const info = tintCat(mode === "level" ? LEVEL_INFO[level] : mode === "theme" ? THEME_INFO[theme] : MISTAKE_INFO);
+  // v4.45.0: 「該複習了」的紅字疊在各分類的淡底色上，依底色調到讀得清楚
+  const dueText = /^#/.test(info?.light || "") ? ensureContrast(themeRoles.errText, info.light, themeRoles.ink, 4.5) : "var(--c-errText)";
+  const mistakeInfo = tintCat(MISTAKE_INFO);
   const bank = mode === "level" ? WORD_BANK[level] : mode === "theme" ? THEME_BANK[theme] : [];
   const stages = useMemo(
     () => (mode === "theme" ? chunkStagesForTheme(theme, bank) : chunkStages(bank)),
@@ -1717,7 +1728,7 @@ function SpanishVocab() {
       const i = (isSer ? SER_FORMS : ESTAR_FORMS).indexOf(q.answer);
       const counterpart = (isSer ? ESTAR_FORMS : SER_FORMS)[i];
       const others = shuffle([...SER_FORMS, ...ESTAR_FORMS].filter((f) => f !== q.answer && f !== counterpart)).slice(0, 2);
-      return { type: "fill", cat: "se", sentence: q.sentence, zh: q.zh, answer: q.answer, options: [q.answer, counterpart, ...others], reason: q.reason };
+      return { type: "fill", cat: "se", sentence: q.sentence, gloss: q.gloss, zh: q.zh, answer: q.answer, options: [q.answer, counterpart, ...others], reason: q.reason };
     };
     const pick = (arr, cat) => shuffle(arr).slice(0, EXAM_PER_GROUP).map((q) => ({ ...q, cat }));
     return shuffle([
@@ -2726,7 +2737,7 @@ function SpanishVocab() {
                     >
                       {stageNumber}
                     </span>
-                    <span style={{ fontSize: "0.72rem", color: isDue ? "#C0392B" : isNext ? "var(--c-onFill)" : "var(--c-muted2)", fontWeight: isDue || isNext ? 700 : 400 }}>
+                    <span style={{ fontSize: "0.72rem", color: isDue ? (isNext ? "var(--c-onFill)" : dueText) : isNext ? "var(--c-onFill)" : "var(--c-muted2)", fontWeight: isDue || isNext ? 700 : 400 }}>
                       {isDue ? "🔔 該複習了" : isNext ? (nothingPlayedYet ? "從這裡開始" : "下一關") : prog ? `玩過 ${prog.plays} 次` : "未挑戰"}
                     </span>
                   </button>,
@@ -2783,8 +2794,8 @@ function SpanishVocab() {
                 </div>
                 <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.1rem" }}>錯題本總數</div>
               </div>
-              <div style={{ flex: 1, background: dueMistakeList.length > 0 ? MISTAKE_INFO.light : "var(--c-surface)", borderRadius: "0.8rem", padding: "0.7rem 0.6rem", textAlign: "center" }}>
-                <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.1rem", color: dueMistakeList.length > 0 ? MISTAKE_INFO.color : "var(--c-ink)" }}>
+              <div style={{ flex: 1, background: dueMistakeList.length > 0 ? mistakeInfo.light : "var(--c-surface)", borderRadius: "0.8rem", padding: "0.7rem 0.6rem", textAlign: "center" }}>
+                <div style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "1.1rem", color: dueMistakeList.length > 0 ? mistakeInfo.color : "var(--c-ink)" }}>
                   {dueMistakeList.length}
                 </div>
                 <div style={{ fontSize: "0.65rem", color: "var(--c-muted)", marginTop: "0.1rem" }}>今日待複習</div>
@@ -2808,8 +2819,8 @@ function SpanishVocab() {
                       key={idx}
                       onClick={() => enterMistakeReview(chunk, idx)}
                       style={{
-                        background: MISTAKE_INFO.light,
-                        border: `1.5px solid ${MISTAKE_INFO.color}`,
+                        background: mistakeInfo.light,
+                        border: `1.5px solid ${mistakeInfo.color}`,
                         borderRadius: "0.85rem",
                         padding: "0.75rem 0.5rem",
                         display: "flex",
@@ -2819,7 +2830,7 @@ function SpanishVocab() {
                         cursor: "pointer",
                       }}
                     >
-                      <span style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "0.85rem", color: MISTAKE_INFO.color }}>
+                      <span style={{ fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace", fontWeight: 700, fontSize: "0.85rem", color: mistakeInfo.color }}>
                         錯題 {idx + 1}
                       </span>
                       <span style={{ fontSize: "0.62rem", color: "var(--c-muted)" }}>{chunk.length} 個字</span>
@@ -2860,7 +2871,7 @@ function SpanishVocab() {
                             </span>
                             <span style={{ color: "var(--c-muted)", marginLeft: "0.4rem" }}>{m.word.zh}</span>
                           </div>
-                          <span style={{ color: due ? "#C0392B" : "var(--c-muted2)", fontWeight: due ? 700 : 400 }}>
+                          <span style={{ color: due ? "var(--c-errText)" : "var(--c-muted2)", fontWeight: due ? 700 : 400 }}>
                             {due ? "🔔 待複習" : `下次 ${status.dueDate}`}
                           </span>
                         </div>
@@ -2918,7 +2929,7 @@ function SpanishVocab() {
                     borderRadius: "0.6rem",
                     border: "none",
                     background: "#B98A2E",
-                    color: "var(--c-onFill)",
+                    color: "#2B2116",
                     fontWeight: 700,
                     cursor: "pointer",
                   }}
@@ -2926,7 +2937,7 @@ function SpanishVocab() {
                   花 {CHAPTER_UNLOCK_POINTS} 點解鎖
                 </button>
               ) : (
-                <div style={{ fontSize: "0.78rem", color: "#C0392B", marginTop: "1rem" }}>
+                <div style={{ fontSize: "0.78rem", color: "var(--c-errText)", marginTop: "1rem" }}>
                   還差 {CHAPTER_UNLOCK_POINTS - points} 點，再多完成幾個小關卡就有了。
                 </div>
               )}
@@ -3101,7 +3112,7 @@ function SpanishVocab() {
                     fontFamily: "'IBM Plex Mono', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', monospace",
                     fontWeight: checked || isToday ? 700 : 400,
                     background: checked ? "#B98A2E" : "var(--c-surface)",
-                    color: checked ? "var(--c-onFill)" : isToday ? "var(--c-primary)" : "var(--c-muted2)",
+                    color: checked ? "#2B2116" : isToday ? "var(--c-primary)" : "var(--c-muted2)",
                     border: isToday && !checked ? "1.5px solid var(--c-primary)" : "1.5px solid transparent",
                     boxSizing: "border-box",
                   }}
@@ -3687,7 +3698,7 @@ function SpanishVocab() {
                 <Volume2 size={14} />
               </button>
               {!isCorrect && (
-                <div style={{ fontSize: "0.85rem", color: "#C0392B" }}>
+                <div style={{ fontSize: "0.85rem", color: "var(--c-errText)" }}>
                   正確答案：<strong>{q.word.es}</strong>
                 </div>
               )}
@@ -3886,7 +3897,7 @@ function SpanishVocab() {
                 <Volume2 size={14} />
               </button>
               {!isCorrect && (
-                <div style={{ fontSize: "0.85rem", color: "#C0392B" }}>
+                <div style={{ fontSize: "0.85rem", color: "var(--c-errText)" }}>
                   正確答案：<strong>{q.word.plural}</strong>
                 </div>
               )}
@@ -3945,7 +3956,7 @@ function SpanishVocab() {
                 padding: "0.8rem",
                 borderRadius: "0.75rem",
                 border: "none",
-                background: quizState._wasCorrect ? "#7D9471" : "#C0392B",
+                background: quizState._wasCorrect ? OK_FILL : "#C0392B",
                 color: "#FFFFFF",
                 fontWeight: 700,
                 cursor: "pointer",
@@ -3979,7 +3990,7 @@ function SpanishVocab() {
     const isMatched = (idx) => matchState.matched.includes(idx);
 
     const cardStyleFor = (matched, wrong, selected) => {
-      if (matched) return { bg: "#7D9471", border: "#5B7F5A", color: "var(--c-onFill)" };
+      if (matched) return { bg: "var(--c-okBg)", border: "#7D9471", color: "var(--c-okText)" };
       if (wrong) return { bg: "#C0392B", border: "#96291D", color: "#FFFFFF" };
       if (selected) return { bg: "var(--c-primaryTint)", border: "var(--c-primary)", color: "var(--c-primaryDeep)" };
       return { bg: "var(--c-surface)", border: "var(--c-line)", color: "var(--c-ink)" };
@@ -4007,7 +4018,6 @@ function SpanishVocab() {
             fontStyle: side === "right" ? "italic" : "normal",
             fontFamily: side === "right" ? "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif" : "'Inter', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
             cursor: matched ? "default" : "pointer",
-            opacity: matched ? 0.6 : 1,
             textAlign: "center",
             transition: "background 0.15s ease, border-color 0.15s ease",
           }}
@@ -4052,7 +4062,7 @@ function SpanishVocab() {
         <TopBar title="單字配對遊戲" onBack={backToMap} />
         <div style={{ padding: "0 1.25rem" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "#7D9471", fontWeight: 700, fontSize: "0.85rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "var(--c-okText)", fontWeight: 700, fontSize: "0.85rem" }}>
               <Sparkles size={15} />
               連擊次數：{matchState.combo}
             </div>
@@ -4380,7 +4390,7 @@ function SpanishVocab() {
               </div>
             )}
             {transferMsg && (
-              <div role="status" style={{ marginTop: "0.7rem", fontWeight: 600, color: transferMsg.kind === "ok" ? "#2E7D4F" : "#B3402F" }}>
+              <div role="status" style={{ marginTop: "0.7rem", fontWeight: 600, color: transferMsg.kind === "ok" ? "var(--c-okText)" : "var(--c-errText)" }}>
                 {transferMsg.kind === "ok" ? "✔ " : "⚠ "}
                 {transferMsg.text}
               </div>
@@ -4955,7 +4965,7 @@ function SpanishVocab() {
               {seState.firstTry} / {total}
             </div>
             <div style={{ fontSize: "0.78rem", color: "var(--c-muted)", marginTop: "0.3rem" }}>第一次就答對 {pct}%</div>
-            <div style={{ fontSize: "0.85rem", color: "#5B7F5A", fontWeight: 700, marginTop: "0.9rem" }}>
+            <div style={{ fontSize: "0.85rem", color: "var(--c-okText)", fontWeight: 700, marginTop: "0.9rem" }}>
               {seState.earned > 0 ? `+${seState.earned} 點` : "今天的點數已經拿過了"}
             </div>
             <button
@@ -4980,7 +4990,6 @@ function SpanishVocab() {
 
     const q = seState.queue[seState.qIndex];
     const isLast = seState.qIndex + 1 >= seState.queue.length;
-    const [before, after] = q.sentence.split("___");
 
     const choose = (form) => {
       if (seState.showFeedback) return;
@@ -5020,9 +5029,9 @@ function SpanishVocab() {
       let color = "var(--c-ink)";
       if (seState.showFeedback) {
         if (form === q.answer) {
-          bg = "#7D9471";
-          border = "#5B7F5A";
-          color = "var(--c-bg)";
+          bg = OK_FILL;
+          border = OK_LINE;
+          color = "#FFFFFF";
         } else if (form === seState.selected) {
           bg = "#C0392B";
           border = "#96291D";
@@ -5070,22 +5079,7 @@ function SpanishVocab() {
           <div style={{ fontSize: "0.75rem", color: "var(--c-muted2)", marginBottom: "0.6rem" }}>
             {q.retry ? "再試一次" : `第 ${Math.min(seState.qIndex + 1, total)} / ${total} 題`}
           </div>
-          <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--c-ink)", lineHeight: 1.5 }}>
-            {before}
-            <span
-              style={{
-                display: "inline-block",
-                minWidth: "3.5rem",
-                borderBottom: "2px solid var(--c-primary)",
-                textAlign: "center",
-                color: seState.showFeedback ? "#5B7F5A" : "var(--c-primary)",
-              }}
-            >
-              {seState.showFeedback ? q.answer : "?"}
-            </span>
-            {after}
-          </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", margin: "0.35rem 0 1.1rem" }}>{q.zh}</div>
+          <FillSentence q={q} blank={seState.showFeedback ? q.answer : "?"} revealed={seState.showFeedback} />
 
           <div style={{ display: "flex", gap: "0.6rem" }}>
             <Column label="SER" forms={SER_FORMS} />
@@ -5177,7 +5171,7 @@ function SpanishVocab() {
               {artState.firstTry} / {total}
             </div>
             <div style={{ fontSize: "0.78rem", color: "var(--c-muted)", marginTop: "0.3rem" }}>第一次就答對 {pct}%</div>
-            <div style={{ fontSize: "0.85rem", color: "#5B7F5A", fontWeight: 700, marginTop: "0.9rem" }}>
+            <div style={{ fontSize: "0.85rem", color: "var(--c-okText)", fontWeight: 700, marginTop: "0.9rem" }}>
               {artState.earned > 0 ? `+${artState.earned} 點` : "今天的點數已經拿過了"}
             </div>
             <div style={{ marginTop: "1.2rem", display: "flex", flexDirection: "column", gap: "0.45rem", textAlign: "left" }}>
@@ -5258,7 +5252,6 @@ function SpanishVocab() {
       }));
     };
 
-    const [before, after] = q.type === "fill" ? q.sentence.split("___") : [q.sentence, ""];
     // v4.26.0: 選項排幾欄——選意思題一律單欄；選項字太長(例如 trabajadores、
     // problema económico)時改少欄，避免字被切掉。
     const longest = Math.max(...q.choices.map((c) => c.length));
@@ -5278,24 +5271,14 @@ function SpanishVocab() {
           <div style={{ fontSize: "0.75rem", color: "var(--c-muted)", marginBottom: "0.3rem" }}>
             {q.type === "fill" ? "選出空格裡正確的答案" : q.type === "mean" ? "這句話是什麼意思?" : "這句話對嗎?"}
           </div>
-          <div style={{ fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--c-ink)", lineHeight: 1.5 }}>
-            {before}
-            {q.type === "fill" && (
-              <span
-                style={{
-                  display: "inline-block",
-                  minWidth: "3.5rem",
-                  borderBottom: "2px solid var(--c-primary)",
-                  textAlign: "center",
-                  color: artState.showFeedback ? "#5B7F5A" : "var(--c-primary)",
-                }}
-              >
-                {blankText}
-              </span>
-            )}
-            {after}
-          </div>
-          <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", margin: "0.35rem 0 1.1rem" }}>{q.type === "mean" ? "\u00a0" : q.zh}</div>
+          {q.type === "fill" ? (
+            <FillSentence q={q} blank={blankText} revealed={artState.showFeedback} />
+          ) : (
+            <React.Fragment>
+              <div style={SENTENCE_STYLE}>{q.sentence}</div>
+              <div style={{ fontSize: "0.8rem", color: "var(--c-muted)", margin: "0.35rem 0 1.1rem" }}>{q.type === "mean" ? "\u00a0" : q.zh}</div>
+            </React.Fragment>
+          )}
 
           <div style={{ display: "grid", gridTemplateColumns: `repeat(${choiceCols}, minmax(0, 1fr))`, gap: "0.5rem" }}>
             {q.choices.map((c) => {
@@ -5304,9 +5287,9 @@ function SpanishVocab() {
               let color = "var(--c-ink)";
               if (artState.showFeedback) {
                 if (c === correctChoice) {
-                  bg = "#7D9471";
-                  border = "#5B7F5A";
-                  color = "var(--c-bg)";
+                  bg = OK_FILL;
+                  border = OK_LINE;
+                  color = "#FFFFFF";
                 } else if (c === artState.selected) {
                   bg = "#C0392B";
                   border = "#96291D";
@@ -5695,13 +5678,14 @@ function SpanishVocab() {
                                 padding: "0.35rem 0.4rem",
                                 borderRadius: "0.4rem",
                                 border: `1.5px solid ${ok ? "#5FA777" : bad ? "#C0392B" : "var(--c-line)"}`,
-                                background: ok ? "#E3F0E6" : bad ? "#F5D9D4" : "var(--c-bg)",
+                                background: ok ? "var(--c-okBg)" : bad ? "var(--c-errBg)" : "var(--c-bg)",
+                                color: "var(--c-ink)",
                                 fontSize: "0.75rem",
                                 textAlign: "center",
                               }}
                             />
                             {bad && (
-                              <div style={{ fontSize: "0.62rem", color: "#C0392B", textAlign: "center", marginTop: "0.1rem" }}>
+                              <div style={{ fontSize: "0.62rem", color: "var(--c-errText)", textAlign: "center", marginTop: "0.1rem" }}>
                                 {target}
                               </div>
                             )}
@@ -5750,11 +5734,12 @@ function SpanishVocab() {
                             padding: "0.4rem 0.5rem",
                             borderRadius: "0.4rem",
                             border: `1.5px solid ${ok ? "#5FA777" : bad ? "#C0392B" : "var(--c-line)"}`,
-                            background: ok ? "#E3F0E6" : bad ? "#F5D9D4" : "var(--c-bg)",
+                            background: ok ? "var(--c-okBg)" : bad ? "var(--c-errBg)" : "var(--c-bg)",
+                                color: "var(--c-ink)",
                             fontSize: "0.78rem",
                           }}
                         />
-                        {bad && <div style={{ fontSize: "0.65rem", color: "#C0392B", marginTop: "0.2rem" }}>正確答案：{item.answer}</div>}
+                        {bad && <div style={{ fontSize: "0.65rem", color: "var(--c-errText)", marginTop: "0.2rem" }}>正確答案：{item.answer}</div>}
                       </div>
                     );
                   })}
@@ -5797,15 +5782,76 @@ function SpanishVocab() {
   return null;
 }
 
+// v4.45.0: 填空題的句子——每個西文字下面對應中文，最下面再放整句翻譯。
+// gloss(grammar_bank.js)用空格分隔，依序對應西文的每個字；「早上*3」表示這個中文對應連續 3 個西文字
+// (por la mañana 這類固定片語，拆開翻反而會誤導)；___ 是空格，下面不放中文。
+const SENTENCE_STYLE = {
+  fontFamily: "'Fraunces', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif",
+  fontWeight: 600,
+  fontSize: "1.2rem",
+  color: "var(--c-ink)",
+  lineHeight: 1.5,
+};
+function glossColumns(sentence, gloss) {
+  const words = sentence.split(" ");
+  const cols = [];
+  let i = 0;
+  (gloss || "").split(" ").filter(Boolean).forEach((g) => {
+    const [, zh, n] = g.match(/^(.*?)(?:\*(\d+))?$/);
+    const len = n ? Number(n) : 1;
+    cols.push({ es: words.slice(i, i + len).join(" "), zh: zh === "___" ? "" : zh });
+    i += len;
+  });
+  // 對不齊(例如新舊版檔案混用)就不顯示逐字中文，避免中文錯位
+  return i === words.length ? cols : words.map((es) => ({ es, zh: "" }));
+}
+function FillSentence({ q, blank, revealed }) {
+  const cols = glossColumns(q.sentence, q.gloss);
+  return (
+    <div style={{ marginBottom: "1.1rem" }}>
+      <div style={{ ...SENTENCE_STYLE, display: "flex", flexWrap: "wrap", alignItems: "flex-start", columnGap: "0.5rem", rowGap: "0.45rem" }}>
+        {cols.map((c, i) => {
+          const [before, after] = c.es.split("___");
+          return (
+            <span key={i} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", maxWidth: "100%" }}>
+              <span>
+                {before}
+                {after !== undefined && (
+                  <span
+                    style={{
+                      display: "inline-block",
+                      minWidth: "3.5rem",
+                      borderBottom: "2px solid var(--c-primary)",
+                      textAlign: "center",
+                      color: revealed ? "var(--c-okText)" : "var(--c-primaryText)",
+                    }}
+                  >
+                    {blank}
+                  </span>
+                )}
+                {after}
+              </span>
+              {c.zh && (
+                <span style={{ fontFamily: "'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', 'Source Han Sans TC', sans-serif", fontWeight: 400, fontSize: "0.78rem", lineHeight: 1.35, color: "var(--c-ink2)", whiteSpace: "nowrap" }}>{c.zh}</span>
+              )}
+            </span>
+          );
+        })}
+      </div>
+      <div style={{ marginTop: "0.6rem", paddingTop: "0.5rem", borderTop: "1px solid var(--c-line)", fontSize: "0.85rem", color: "var(--c-ink2)", lineHeight: 1.5 }}>整句：{q.zh}</div>
+    </div>
+  );
+}
+
 function OptionButton({ children, onClick, showState, isCorrect, isSelected }) {
   let bg = "var(--c-surface)";
   let border = "var(--c-line)";
   let color = "var(--c-ink)";
   if (showState) {
     if (isCorrect) {
-      bg = "#7D9471";
-      border = "#5B7F5A";
-      color = "var(--c-bg)";
+      bg = OK_FILL;
+      border = OK_LINE;
+      color = "#FFFFFF";
     } else if (isSelected) {
       bg = "#C0392B";
       border = "#96291D";

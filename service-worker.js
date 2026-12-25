@@ -30,7 +30,7 @@
 //   大搬家）才需要手動改一下版本字串。平常改 word_bank.js 內容本身完全
 //   不用碰這個檔案。
 
-const CACHE_NAME = "xiwen-danci-cache-v19";
+const CACHE_NAME = "xiwen-danci-cache-v20";
 
 // App shell：開啟 App 必須要有的核心檔案，會在安裝階段預先下載存好
 // v4.43.0: 分成兩組。CORE_FILES 缺任何一個 App 就開不起來，所以要全部下載成功才換新版，
