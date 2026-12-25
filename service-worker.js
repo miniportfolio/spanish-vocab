@@ -30,10 +30,12 @@
 //   大搬家）才需要手動改一下版本字串。平常改 word_bank.js 內容本身完全
 //   不用碰這個檔案。
 
-const CACHE_NAME = "xiwen-danci-cache-v17";
+const CACHE_NAME = "xiwen-danci-cache-v18";
 
 // App shell：開啟 App 必須要有的核心檔案，會在安裝階段預先下載存好
-const APP_SHELL = [
+// v4.43.0: 分成兩組。CORE_FILES 缺任何一個 App 就開不起來，所以要全部下載成功才換新版，
+// 否則繼續用手機上的舊版；OPTIONAL_FILES(字型、圖示)少了不影響使用，抓不到就略過。
+const CORE_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
@@ -45,6 +47,8 @@ const APP_SHELL = [
   "./app.js",
   "./vendor/react-18.3.1.production.min.js",
   "./vendor/react-dom-18.3.1.production.min.js",
+];
+const OPTIONAL_FILES = [
   "./fonts/fonts.css",
   "./fonts/fraunces-latin-opsz-normal.woff2",
   "./fonts/fraunces-latin-opsz-italic.woff2",
@@ -59,18 +63,20 @@ const APP_SHELL = [
 ];
 
 // 安裝階段：把 App shell 全部存進快取
+// cache.add 遇到錯誤頁(404、500 等)會失敗，不會存進去。核心檔案失敗時安裝也跟著失敗，
+// 舊版和它的快取會留著，瀏覽器下次開啟時再試。
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      // 個別檔案抓取失敗不要讓整個安裝失敗（例如日後刪掉某張圖示）
-      return Promise.all(
-        APP_SHELL.map((url) =>
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all([
+        ...CORE_FILES.map((url) => cache.add(url)),
+        ...OPTIONAL_FILES.map((url) =>
           cache.add(url).catch((err) => {
             console.warn("[service-worker] 預先快取失敗，略過:", url, err);
           })
-        )
-      );
-    })
+        ),
+      ])
+    )
   );
   self.skipWaiting();
 });
@@ -116,7 +122,8 @@ self.addEventListener("fetch", (event) => {
       cache.match(event.request).then((cachedResponse) => {
         const networkFetch = fetch(event.request)
           .then((networkResponse) => {
-            cache.put(event.request, networkResponse.clone());
+            // v4.43.0: 只存正常的回應。以前連伺服器的錯誤頁也存，下次開啟就會先看到錯誤頁。
+            if (networkResponse.ok) cache.put(event.request, networkResponse.clone());
             return networkResponse;
           })
           .catch(() => cachedResponse); // 網路失敗就靜靜放棄，不影響已回傳的畫面
